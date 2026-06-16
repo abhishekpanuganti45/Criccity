@@ -1,6 +1,6 @@
 export default function Footer() {
   return (
-    <footer className="bg-black border-t border-gray-800">
+    <footer className="bg-[#000000] text-white">
       {/* Upper Section */}
       <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-12 lg:px-8">
         <div className="grid grid-cols-1 gap-6 md:grid-cols-2 md:gap-8">
@@ -9,10 +9,9 @@ export default function Footer() {
             <a href="/" className="text-2xl font-[family-name:var(--font-luckiest)] tracking-wider text-white">
               CRICCITY
             </a>
-            <p className="max-w-md text-sm leading-relaxed text-gray-400">
-              CricCity is where cricket fans come alive. Stats, stories, and fan culture — all in one place.
-              Stay ahead of the game with CRICCITY.
-            </p>
+               <h3 className="mb-4 text-lg font-semibold text-white"> - Your daily dose of cricket
+               </h3>
+               
           </div>
 
           {/* Right Column - Connect With Us */}
@@ -30,7 +29,7 @@ export default function Footer() {
                     <linearGradient id="instagram-gradient" x1="0%" y1="100%" x2="100%" y2="0%">
                       <stop offset="0%" stopColor="#FFDC80" />
                       <stop offset="25%" stopColor="#F77737" />
-                      <stop offset="50%" stopColor="#E1306C" />
+                      <stop offset="50%" stopColor="#b73e68" />
                       <stop offset="75%" stopColor="#C13584" />
                       <stop offset="100%" stopColor="#833AB4" />
                     </linearGradient>
@@ -101,28 +100,27 @@ export default function Footer() {
               </a>
               <span className="hidden text-gray-700 sm:inline">|</span>
               <a
-                href="#"
-                className="text-white transition-colors hover:text-gray-400"
+                href="/privacy-policy" className="text-white transition-colors hover:text-gray-400"
               >
                 Privacy Policy
               </a>
               <span className="hidden text-gray-700 sm:inline">|</span>
               <a
-                href="#"
+                href="/terms"
                 className="text-white transition-colors hover:text-gray-400"
               >
                 Terms of Use
               </a>
               <span className="hidden text-gray-700 sm:inline">|</span>
               <a
-                href="#"
+                href="/contact"
                 className="text-white transition-colors hover:text-gray-400"
               >
                 Contact Us
               </a>
               <span className="hidden text-gray-700 sm:inline">|</span>
               <a
-                href="#"
+                href="/about"
                 className="text-white transition-colors hover:text-gray-400"
               >
                 About Us

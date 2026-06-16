@@ -8,24 +8,10 @@ const _geistMono = Geist_Mono({ subsets: ["latin"] });
 const luckiestGuy = Luckiest_Guy({ weight: "400", subsets: ["latin"], variable: "--font-luckiest" });
 
 export const metadata: Metadata = {
-  title: 'CRICCITY - Cricket Analytics & Stats',
-  description: 'Your ultimate destination for cricket analytics, head-to-head records, toss stats, venue data, and more.',
-  generator: 'v0.app',
+  title: 'CricCity — Cricket Stats, Insights & Fan Culture',
+  description: 'Stats, insights, and cricket culture. CricCity is the fan-first platform for everything cricket.',
   icons: {
-    icon: [
-      {
-        url: '/icon-light-32x32.png',
-        media: '(prefers-color-scheme: light)',
-      },
-      {
-        url: '/icon-dark-32x32.png',
-        media: '(prefers-color-scheme: dark)',
-      },
-      {
-        url: '/icon.svg',
-        type: 'image/svg+xml',
-      },
-    ],
+    icon: '/favicon.ico',
     apple: '/apple-icon.png',
   },
 }
@@ -36,8 +22,8 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en" className={`bg-black ${luckiestGuy.variable}`}>
-      <body className="font-sans antialiased bg-black">
+    <html lang="en" className={luckiestGuy.variable}>
+      <body className="font-sans antialiased bg-white text-black overflow-x-hidden">
         {children}
         {process.env.NODE_ENV === 'production' && <Analytics />}
       </body>
