@@ -1,0 +1,9 @@
+# *
+User-agent: *
+Allow: /
+
+# Host
+Host: https://www.criccity.in
+
+# Sitemaps
+Sitemap: https://www.criccity.in/sitemap.xml
