@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { Geist, Geist_Mono, Luckiest_Guy } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
+import { GoogleAnalytics } from '@next/third-parties/google'
 import './globals.css'
 
 const _geist = Geist({ subsets: ["latin"] });
@@ -26,6 +27,7 @@ export default function RootLayout({
       <body className="font-sans antialiased bg-white text-black overflow-x-hidden">
         {children}
         {process.env.NODE_ENV === 'production' && <Analytics />}
+        {process.env.NODE_ENV === 'production' && <GoogleAnalytics gaId="G-J0QWVXFE5T" />}
       </body>
     </html>
   )
