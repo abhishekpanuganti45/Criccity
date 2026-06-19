@@ -118,14 +118,14 @@ export default async function BlogPostPage({ params }: Props) {
             {meta.title}
           </h1>
 
-          <div className="flex items-center justify-center gap-2 mb-8 flex-nowrap overflow-hidden px-4">
+          <div className="flex items-center justify-center gap-2 mb-8 flex-nowrap  px-4">
             <p className="text-gray-400 text-xs sm:text-sm whitespace-nowrap">
-              <span className="text-white font-bold hidden sm:inline">Written By: </span>
+              <span className="text-white font-bold">Written By: </span>
               <span className="text-yellow-400 font-bold">{meta.author}</span>
             </p>
             <span className="text-gray-600">|</span>
             <p className="text-gray-400 text-xs sm:text-sm whitespace-nowrap">
-              <span className="text-white font-bold hidden sm:inline">Published: </span>
+              <span className="text-white font-bold">Published: </span>
               <span className="text-yellow-400 font-bold">{meta.date}</span>
             </p>
             
