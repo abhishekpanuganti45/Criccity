@@ -151,3 +151,11 @@ body {
     height: auto;
   }
 }
+.prose table {
+  width: 100%;
+}
+
+.prose table td,
+.prose table th {
+  width: 50%;
+}

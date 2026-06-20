@@ -28,7 +28,7 @@ export function useMDXComponents(components: MDXComponents): MDXComponents {
       <blockquote className="border-l-4 border-yellow-400 pl-4 text-gray-500 italic my-6">{children}</blockquote>
     ),
     table: ({ children }) => (
-      <div className="overflow-x-auto my-6">
+      <div className="overflow-x-auto my-6 w-full">
         <table className="w-full text-sm text-left border border-gray-200">{children}</table>
       </div>
     ),
@@ -39,8 +39,8 @@ export function useMDXComponents(components: MDXComponents): MDXComponents {
     tr: ({ children }) => (
       <tr className="border-b border-gray-200 hover:bg-gray-50 transition-colors">{children}</tr>
     ),
-    th: ({ children }) => <th className=" bg-yellow-500 !text-black px-4 py-3 font-bold !bg-yellow-500 ">{children}</th>,
-    td: ({ children }) => <td className="px-4 py-3 text-gray-700">{children}</td>,
+    th: ({ children }) => <th className=" w-1/2 bg-yellow-500 !text-black px-4 py-3 font-bold !bg-yellow-500 ">{children}</th>,
+    td: ({ children }) => <td className=" w-1/2 px-4 py-3 text-gray-700">{children}</td>,
     ...components,
   };
 }

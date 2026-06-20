@@ -128,7 +128,7 @@ export default async function BlogPostPage({ params }: Props) {
               <span className="text-white font-bold">Published: </span>
               <span className="text-yellow-400 font-bold">{meta.date}</span>
             </p>
-            
+
           </div>
 
           {/* Stats */}
@@ -182,7 +182,7 @@ export default async function BlogPostPage({ params }: Props) {
           <article className="flex-1 min-w-0 w-full py-10 px-4 sm:px-6 lg:px-10 overflow-x-hidden">
             <div className="prose prose-lg sm:prose-xl max-w-none overflow-x-hidden
               prose-pre:overflow-x-auto prose-pre:max-w-full
-              prose-table:block prose-table:overflow-x-auto prose-table:w-full
+              
               prose-img:max-w-full prose-img:h-auto
               prose-headings:font-black prose-headings:text-gray-900
               prose-h2:text-2xl prose-h2:mt-10 prose-h2:mb-4
@@ -194,9 +194,8 @@ export default async function BlogPostPage({ params }: Props) {
               prose-blockquote:border-l-4 prose-blockquote:border-yellow-400
               prose-blockquote:bg-yellow-50 prose-blockquote:py-1 prose-blockquote:px-4
               prose-blockquote:not-italic prose-blockquote:text-gray-600
-              prose-thead:bg-gray-900 prose-th:text-white prose-th:font-semibold prose-th:px-3 prose-th:py-2
-              prose-td:px-3 prose-td:py-2 prose-td:border prose-td:border-gray-200 prose-td:text-gray-700
-              prose-tr:even:bg-gray-50
+              
+              
               prose-hr:border-gray-200">
               <MDXRemote
                 source={content}
