@@ -20,7 +20,7 @@ export default function Footer() {
             <div className="flex gap-5 md:justify-end">
               {/* Instagram */}
               <a
-                href="https://instagram.com/thecriccity"
+                href="https://instagram.com/criccity_official"
                 className="text-white"
                 aria-label="Follow us on Instagram"
               >
@@ -70,7 +70,7 @@ export default function Footer() {
 
               {/* Reddit */}
               <a
-                href="https://reddit.com/u/thecriccity"
+                href="https://reddit.com/u/criccity_official"
                 className="text-[#FF4500]"
                 aria-label="Follow us on Reddit"
               >
@@ -79,7 +79,7 @@ export default function Footer() {
                 </svg>
               </a>
               {/* YouTube */}
-              <a href="https://youtube.com/@thecriccity" className="text-[#FF0000]" aria-label="Follow us on YouTube">
+              <a href="https://youtube.com/@criccity_official" className="text-[#FF0000]" aria-label="Follow us on YouTube">
                 <svg className="h-8 w-8" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                   <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
                 </svg>
