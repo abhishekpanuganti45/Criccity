@@ -1,0 +1,84 @@
+import { SITE_URL, SITE_NAME } from "@/lib/constants"
+import type { Metadata } from "next"
+import { Suspense } from "react"
+import Navbar from "@/components/navbar"
+import Footer from "@/components/footer"
+import { PageWrapper } from "@/components/layout/page-wrapper"
+import { Container } from "@/components/layout/container"
+import { Section } from "@/components/layout/section"
+import { getAllTeams } from "@/lib/supabase/team-queries"
+import { Skeleton } from "@/components/ui/skeleton"
+import { TeamsGrid } from "./teams-grid"
+import { breadcrumbJsonLd } from "@/lib/seo"
+
+export const metadata: Metadata = {
+  title: "Cricket Teams | CricCity",
+  description: "Explore cricket teams, squads, fixtures, matches, records and team information on CricCity.",
+  alternates: { canonical: `${SITE_URL}/teams` },
+  openGraph: {
+    title: "Cricket Teams — CricCity",
+    description: "Explore cricket teams, squads, fixtures, matches, records and team information.",
+    url: `${SITE_URL}/teams`,
+    siteName: SITE_NAME,
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Cricket Teams — CricCity",
+    description: "Explore cricket teams, squads, fixtures, matches, records and team information on CricCity.",
+  },
+}
+
+function TeamsLoadingSkeleton() {
+  return (
+    <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {Array.from({ length: 9 }).map((_, i) => (
+        <div key={i} className="rounded-xl border border-border bg-surface p-4">
+          <div className="flex items-start gap-3">
+            <Skeleton className="size-11 shrink-0 rounded-lg" />
+            <div className="flex-1 space-y-2">
+              <Skeleton className="h-4 w-3/4" />
+              <Skeleton className="h-3 w-1/2" />
+            </div>
+          </div>
+          <div className="mt-3 space-y-1.5">
+            <Skeleton className="h-3 w-2/3" />
+            <Skeleton className="h-3 w-1/2" />
+          </div>
+        </div>
+      ))}
+    </div>
+  )
+}
+
+export const revalidate = 300
+
+export default async function TeamsPage() {
+  const teams = await getAllTeams()
+
+  const leagues = Array.from(new Set(teams.flatMap((t) => t.leagues))).sort()
+
+  return (
+    <PageWrapper>
+      <Navbar />
+      <Section>
+        <Container>
+          <h1 className="mb-8 flex items-center justify-center gap-0 text-h2 font-bold tracking-tight text-text-primary">Cricket Teams <span aria-hidden="true">🌍</span></h1>
+          <Suspense fallback={<TeamsLoadingSkeleton />}>
+            <TeamsGrid teams={teams} leagues={leagues} />
+          </Suspense>
+        </Container>
+      </Section>
+      <Footer />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(breadcrumbJsonLd([
+            { name: "Home", href: "/" },
+            { name: "Teams" },
+          ])),
+        }}
+      />
+    </PageWrapper>
+  )
+}

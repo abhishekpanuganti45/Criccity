@@ -1,0 +1,35 @@
+const FLAGS: Record<string, string> = {
+  IN: "\u{1F1EE}\u{1F1F3}",
+  AU: "\u{1F1E6}\u{1F1FA}",
+  GB: "\u{1F1EC}\u{1F1E7}",
+  ZA: "\u{1F1FF}\u{1F1E6}",
+  NZ: "\u{1F1F3}\u{1F1FF}",
+  PK: "\u{1F1F5}\u{1F1F0}",
+  LK: "\u{1F1F1}\u{1F1F0}",
+  BD: "\u{1F1E7}\u{1F1E9}",
+  WI: "\u{1F3DD}\u{FE0F}",
+  AF: "\u{1F1E6}\u{1F1EB}",
+  IE: "\u{1F1EE}\u{1F1EA}",
+  ZW: "\u{1F1FF}\u{1F1FC}",
+  NL: "\u{1F1F3}\u{1F1F1}",
+  SC: "\u{1F1F8}\u{1F1E8}",
+  AE: "\u{1F1E6}\u{1F1EA}",
+  NP: "\u{1F1F3}\u{1F1F5}",
+  OM: "\u{1F1F4}\u{1F1F2}",
+  US: "\u{1F1FA}\u{1F1F8}",
+  CA: "\u{1F1E8}\u{1F1E6}",
+  KE: "\u{1F1F0}\u{1F1EA}",
+  UG: "\u{1F1FA}\u{1F1EC}",
+  HK: "\u{1F1ED}\u{1F1F0}",
+  SG: "\u{1F1F8}\u{1F1EC}",
+  NA: "\u{1F1F3}\u{1F1E6}",
+  MY: "\u{1F1F2}\u{1F1FE}",
+  TH: "\u{1F1F9}\u{1F1ED}",
+  PG: "\u{1F1F5}\u{1F1EC}",
+  IT: "\u{1F1EE}\u{1F1F9}",
+  DE: "\u{1F1E9}\u{1F1EA}",
+}
+
+export function getCountryFlag(countryCode: string): string {
+  return FLAGS[countryCode.toUpperCase()] ?? "\u{1F3CF}"
+}

@@ -1,0 +1,140 @@
+import type { Metadata } from "next"
+import { notFound } from "next/navigation"
+import { SITE_URL, SITE_NAME } from "@/lib/constants"
+import { BarChart3 } from "lucide-react"
+import { Container } from "@/components/layout/container"
+import { Section } from "@/components/layout/section"
+import { EmptyState } from "@/components/ui/empty-state"
+import { getMostRunsEntries } from "@/lib/supabase/league-queries"
+import { getLeagueContext } from "../../../_lib/get-league-context"
+import { breadcrumbJsonLd } from "@/lib/seo"
+import { cn } from "@/lib/utils"
+
+export async function generateMetadata({ params }: { params: Promise<{ slug: string; season: string }> }): Promise<Metadata> {
+  const { slug, season } = await params
+  const ctx = await getLeagueContext(slug, season)
+  if (!ctx) return { title: "League not found | CricCity" }
+  const title = `${ctx.league.name} Most Runs — Top Run Scorers | CricCity`
+  const description = `Most runs leaderboard — top run scorers in ${ctx.league.name} on CricCity.`
+  const url = `${SITE_URL}${ctx.basePath}/most-runs/${ctx.currentSeason?.slug ?? ""}`
+  return {
+    title,
+    description,
+    alternates: { canonical: url },
+    openGraph: { title, description, url, siteName: SITE_NAME, type: "website" },
+    twitter: { card: "summary_large_image", title, description },
+  }
+}
+
+export default async function MostRunsPage({ params }: { params: Promise<{ slug: string; season: string }> }) {
+  const { slug, season } = await params
+  const ctx = await getLeagueContext(slug, season)
+  if (!ctx) notFound()
+
+  const entries = ctx.seasonId
+    ? await getMostRunsEntries(ctx.seasonId, 25)
+    : []
+
+  return (
+    <>
+    <Section>
+      <Container>
+        {entries.length === 0 ? (
+          <EmptyState
+            icon={<BarChart3 />}
+            title="Statistics aren't available yet"
+            description="Batting stats will appear here once matches have been played this season."
+          />
+        ) : (
+          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {entries.map((entry, i) => {
+              const rank = i + 1
+              const isFirst = rank === 1
+              return (
+                <div
+                  key={entry.player.id}
+                  className={cn(
+                    "flex flex-col rounded-xl border bg-surface",
+                    "border-orange-cap/40"
+                  )}
+                >
+                  <div className="flex items-center gap-3 px-4 pt-4 pb-3">
+                    <div
+                      className={cn(
+                        "flex size-11 shrink-0 items-center justify-center rounded-full text-body-lg font-bold",
+                        isFirst
+                          ? "bg-orange-cap text-white"
+                          : "bg-background-secondary text-text-muted"
+                      )}
+                    >
+                      {rank}
+                    </div>
+                    <div className="min-w-0 flex-1">
+                      <p className="truncate text-body font-bold text-text-primary">
+                        {entry.player.full_name}
+                      </p>
+                      <div className="mt-0.5 flex items-center gap-1.5">
+                        {entry.team?.logo_url && (
+                          <div className="flex size-5 shrink-0 items-center justify-center overflow-hidden rounded-full">
+                            {/* eslint-disable-next-line @next/next/no-img-element */}
+                            <img
+                              src={entry.team.logo_url}
+                              alt={entry.team.short_name ?? ""}
+                              width={20}
+                              height={20}
+                              className="size-full object-contain"
+                            />
+                          </div>
+                        )}
+                        <span className="text-body-sm text-text-muted">
+                          {entry.team?.short_name ?? ""}
+                        </span>
+                      </div>
+                    </div>
+                    <div className="shrink-0 text-right">
+                      <p className="text-h3 font-bold tabular-nums text-orange-cap">
+                        {entry.runs}
+                      </p>
+                      <p className="text-caption text-text-muted">Runs</p>
+                    </div>
+                  </div>
+
+                  <div className="flex border-t border-border/50 px-4 py-3">
+                    {[
+                      { label: "Mat", value: entry.matches },
+                      { label: "Inn", value: entry.innings },
+                      { label: "Avg", value: entry.average != null ? Number(entry.average).toFixed(2) : "-" },
+                      { label: "SR", value: entry.strike_rate != null ? Number(entry.strike_rate).toFixed(1) : "-" },
+                    ].map((s) => (
+                      <div key={s.label} className="flex-1 text-center">
+                        <p className="text-[10px] font-semibold uppercase tracking-wider text-text-muted">
+                          {s.label}
+                        </p>
+                        <p className="mt-0.5 text-body-sm font-bold tabular-nums text-text-primary">
+                          {s.value}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )
+            })}
+          </div>
+        )}
+      </Container>
+    </Section>
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{
+        __html: JSON.stringify(breadcrumbJsonLd([
+          { name: "Home", href: "/" },
+          { name: "Leagues", href: "/leagues" },
+          { name: ctx.league.name, href: ctx.basePath },
+          { name: season },
+          { name: "Most Runs" },
+        ])),
+      }}
+    />
+    </>
+  )
+}

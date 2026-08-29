@@ -1,0 +1,64 @@
+import { Suspense } from "react"
+import type { Metadata } from "next"
+import { notFound } from "next/navigation"
+import { SITE_URL, SITE_NAME } from "@/lib/constants"
+import { Container } from "@/components/layout/container"
+import { Section } from "@/components/layout/section"
+import { getSeasonAllMatches } from "@/lib/supabase/league-queries"
+import { getLeagueContext } from "../../../_lib/get-league-context"
+import { breadcrumbJsonLd } from "@/lib/seo"
+import { FixturesContent, FixturesLoadingSkeleton } from "./fixtures-content"
+
+export async function generateMetadata({ params }: { params: Promise<{ slug: string; season: string }> }): Promise<Metadata> {
+  const { slug, season } = await params
+  const ctx = await getLeagueContext(slug, season)
+  if (!ctx) return { title: "League not found | CricCity" }
+  const title = `${ctx.league.name} Fixtures & Schedule — ${ctx.currentSeason?.label ?? ""} | CricCity`
+  const description = `Full fixtures, schedule, and results for ${ctx.league.name} ${ctx.currentSeason?.label ?? ""} on CricCity.`
+  const url = `${SITE_URL}${ctx.basePath}/fixtures/${ctx.currentSeason?.slug ?? ""}`
+  return {
+    title,
+    description,
+    alternates: { canonical: url },
+    openGraph: { title, description, url, siteName: SITE_NAME, type: "website" },
+    twitter: { card: "summary_large_image", title, description },
+  }
+}
+
+export default async function FixturesPage({ params }: { params: Promise<{ slug: string; season: string }> }) {
+  const { slug, season } = await params
+  const ctx = await getLeagueContext(slug, season)
+  if (!ctx) notFound()
+
+  const matches = ctx.seasonId
+    ? await getSeasonAllMatches(ctx.seasonId)
+    : []
+
+  return (
+    <>
+    <Section>
+      <Container>
+        <div>
+          <Suspense fallback={<FixturesLoadingSkeleton />}>
+            <FixturesContent
+              matches={matches}
+            />
+          </Suspense>
+        </div>
+      </Container>
+    </Section>
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{
+        __html: JSON.stringify(breadcrumbJsonLd([
+          { name: "Home", href: "/" },
+          { name: "Leagues", href: "/leagues" },
+          { name: ctx.league.name, href: ctx.basePath },
+          { name: season },
+          { name: "Fixtures" },
+        ])),
+      }}
+    />
+    </>
+  )
+}

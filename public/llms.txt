@@ -1,0 +1,55 @@
+# CricCity
+
+> Stats, insights, and cricket culture. CricCity is a fan-first platform for everything cricket.
+
+Website: https://www.criccity.in
+Contact: teamcriccity@gmail.com
+
+## What CricCity Provides
+
+CricCity is a cricket information website covering leagues, teams, venues, match data, news, and blog content. Data is sourced from a Supabase-backed database populated from Cricsheet datasets. The site does not offer live scores or real-time match tracking.
+
+## Main Sections
+
+- Homepage: https://www.criccity.in
+- Leagues: https://www.criccity.in/leagues
+- Teams: https://www.criccity.in/teams
+- Venues: https://www.criccity.in/venues
+- News: https://www.criccity.in/news
+- Blog: https://www.criccity.in/blog
+- About: https://www.criccity.in/about
+- Contact: https://www.criccity.in/contact
+- Privacy Policy: https://www.criccity.in/privacy-policy
+- Terms of Use: https://www.criccity.in/terms
+
+## League Coverage
+
+Each league has pages for: overview, fixtures, matches, match scorecards, points table, most runs, most wickets, team stats, venue stats, head-to-head comparisons, league history, and league-specific news.
+
+Currently active leagues:
+- SA20: https://www.criccity.in/leagues/sa20
+- ILT20: https://www.criccity.in/leagues/ilt20
+
+## Team Pages
+
+Each team page includes: overview, squad, fixtures, match history, records, stats, and head-to-head comparisons against other teams.
+
+## Venue Pages
+
+Each venue page includes: overview, match history, stats, and records.
+
+## Blog
+
+Editorial blog posts in MDX format covering cricket leagues, tournaments, schedules, player leaderboards, and cricket culture. Available at https://www.criccity.in/blog.
+
+## Structured Data
+
+Pages include JSON-LD structured data (Organization, WebSite with SearchAction, breadcrumbs, and article schema on blog/news posts). OpenGraph and Twitter Card metadata are present on all pages.
+
+## Sitemap
+
+https://www.criccity.in/sitemap.xml
+
+## Detailed Information
+
+For a more detailed breakdown: https://www.criccity.in/llms-full.txt

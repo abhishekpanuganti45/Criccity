@@ -1,0 +1,80 @@
+import type { Metadata } from "next"
+import { notFound } from "next/navigation"
+import { SITE_URL, SITE_NAME } from "@/lib/constants"
+import { MapPin } from "lucide-react"
+import { Container } from "@/components/layout/container"
+import { Section } from "@/components/layout/section"
+import { VenueCard } from "@/components/cricket/venue-card"
+import { EmptyState } from "@/components/ui/empty-state"
+import { getSeasonVenues } from "@/lib/supabase/league-queries"
+import { getLeagueContext } from "../../../_lib/get-league-context"
+import { breadcrumbJsonLd } from "@/lib/seo"
+
+export async function generateMetadata({ params }: { params: Promise<{ slug: string; season: string }> }): Promise<Metadata> {
+  const { slug, season } = await params
+  const ctx = await getLeagueContext(slug, season)
+  if (!ctx) return { title: "League not found | CricCity" }
+  const title = `${ctx.league.name} Venues & Grounds | CricCity`
+  const description = `All venues and grounds hosting ${ctx.league.name} matches on CricCity.`
+  const url = `${SITE_URL}${ctx.basePath}/venues`
+  return {
+    title,
+    description,
+    alternates: { canonical: url },
+    openGraph: { title, description, url, siteName: SITE_NAME, type: "website" },
+    twitter: { card: "summary_large_image", title, description },
+  }
+}
+
+export default async function VenuesPage({ params }: { params: Promise<{ slug: string; season: string }> }) {
+  const { slug, season } = await params
+  const ctx = await getLeagueContext(slug, season)
+  if (!ctx) notFound()
+
+  const venues = ctx.seasonId
+    ? await getSeasonVenues(ctx.seasonId)
+    : []
+
+  return (
+    <>
+    <Section>
+      <Container>
+        {venues.length === 0 ? (
+          <EmptyState
+            className="mt-5"
+            icon={<MapPin />}
+            title="No venues available"
+            description="Venues hosting matches for this league will show up here."
+          />
+        ) : (
+          <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {venues.map((venue) => (
+              <VenueCard
+                key={venue.id}
+                name={venue.name}
+                city={venue.city ?? ""}
+                country={venue.country ?? undefined}
+                capacity={venue.capacity ?? undefined}
+                imageUrl={venue.image_url ?? undefined}
+                href={`/venues/${venue.slug}`}
+              />
+            ))}
+          </div>
+        )}
+      </Container>
+    </Section>
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{
+        __html: JSON.stringify(breadcrumbJsonLd([
+          { name: "Home", href: "/" },
+          { name: "Leagues", href: "/leagues" },
+          { name: ctx.league.name, href: ctx.basePath },
+          { name: season },
+          { name: "Venues" },
+        ])),
+      }}
+    />
+    </>
+  )
+}

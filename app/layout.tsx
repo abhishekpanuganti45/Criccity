@@ -1,19 +1,81 @@
 import type { Metadata } from 'next'
-import { Geist, Geist_Mono, Luckiest_Guy } from 'next/font/google'
+import { Inter, Luckiest_Guy } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
-import { GoogleAnalytics } from '@next/third-parties/google'
+import { ThemeProvider } from '@/components/theme-provider'
+import { AnalyticsLoader } from '@/components/analytics-loader'
+import { CookieConsent } from '@/components/cookie-consent'
+import { SITE_URL, SITE_NAME, SITE_DESCRIPTION, GA_ID, TWITTER_HANDLE, SOCIAL_URLS, CONTACT_EMAIL } from '@/lib/constants'
 import './globals.css'
 
-const _geist = Geist({ subsets: ["latin"] });
-const _geistMono = Geist_Mono({ subsets: ["latin"] });
-const luckiestGuy = Luckiest_Guy({ weight: "400", subsets: ["latin"], variable: "--font-luckiest" });
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": `${SITE_URL}/#organization`,
+      name: SITE_NAME,
+      url: SITE_URL,
+      logo: {
+        "@type": "ImageObject",
+        url: `${SITE_URL}/web-app-manifest-512x512.png`,
+        width: 512,
+        height: 512,
+      },
+      sameAs: [
+        SOCIAL_URLS.twitter,
+        SOCIAL_URLS.instagram,
+        SOCIAL_URLS.facebook,
+        SOCIAL_URLS.youtube,
+        SOCIAL_URLS.reddit,
+      ],
+      contactPoint: {
+        "@type": "ContactPoint",
+        email: CONTACT_EMAIL,
+        contactType: "customer support",
+      },
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${SITE_URL}/#website`,
+      url: SITE_URL,
+      name: SITE_NAME,
+      description: SITE_DESCRIPTION,
+      publisher: { "@id": `${SITE_URL}/#organization` },
+      inLanguage: "en",
+      potentialAction: {
+        "@type": "SearchAction",
+        target: {
+          "@type": "EntryPoint",
+          urlTemplate: `${SITE_URL}/news?q={search_term_string}`,
+        },
+        "query-input": "required name=search_term_string",
+      },
+    },
+  ],
+}
+
+const inter = Inter({ subsets: ['latin'], variable: '--font-inter' })
+const luckiestGuy = Luckiest_Guy({ weight: '400', subsets: ['latin'], variable: '--font-luckiest' })
 
 export const metadata: Metadata = {
-  title: 'CricCity — Cricket Stats, Insights & Fan Culture',
-  description: 'Stats, insights, and cricket culture. CricCity is the fan-first platform for everything cricket.',
+  title: 'Cricket Stats, Leagues & Match Analysis | CricCity',
+  description: SITE_DESCRIPTION,
+  metadataBase: new URL(SITE_URL),
   icons: {
     icon: '/favicon.ico',
     apple: '/apple-icon.png',
+  },
+  openGraph: {
+    title: 'Cricket Stats, Leagues & Match Analysis | CricCity',
+    description: SITE_DESCRIPTION,
+    url: SITE_URL,
+    siteName: SITE_NAME,
+    type: 'website',
+    locale: 'en_IN',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    site: TWITTER_HANDLE,
   },
 }
 
@@ -23,11 +85,27 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en" className={luckiestGuy.variable}>
-      <body className="font-sans antialiased bg-white text-black overflow-x-hidden">
-        {children}
+    <html lang="en" className={`${inter.variable} ${luckiestGuy.variable}`} suppressHydrationWarning>
+      <head>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
+      </head>
+      <body className="font-sans antialiased overflow-x-hidden">
+
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[9999] focus:rounded-lg focus:bg-brand focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-brand-text focus:shadow-lg"
+        >
+          Skip to main content
+        </a>
+        <ThemeProvider attribute="class" defaultTheme="light" forcedTheme="light" disableTransitionOnChange>
+          {children}
+        </ThemeProvider>
         {process.env.NODE_ENV === 'production' && <Analytics />}
-        {process.env.NODE_ENV === 'production' && <GoogleAnalytics gaId="G-J0QWVXFE5T" />}
+        {process.env.NODE_ENV === 'production' && GA_ID && <AnalyticsLoader gaId={GA_ID} />}
+        <CookieConsent />
       </body>
     </html>
   )

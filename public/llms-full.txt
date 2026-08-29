@@ -1,0 +1,140 @@
+# CricCity — Full Reference for LLMs
+
+> Stats, insights, and cricket culture. CricCity is a fan-first platform for everything cricket.
+
+Website: https://www.criccity.in
+Contact: teamcriccity@gmail.com
+Twitter: https://twitter.com/criccityupdates
+Instagram: https://instagram.com/criccityupdates
+YouTube: https://youtube.com/@criccityupdates
+Reddit: https://reddit.com/u/criccity
+Facebook: https://facebook.com/thecriccity
+
+---
+
+## Overview
+
+CricCity is a cricket information website built with Next.js. It covers cricket leagues, teams, venues, match data, news articles, and editorial blog posts. Match-level data (scorecards, player stats, records) is sourced from Cricsheet datasets and stored in a Supabase (PostgreSQL) database. The site does not provide live scores, real-time ball-by-ball updates, or AI-powered analysis.
+
+---
+
+## Site Structure
+
+### Static Pages
+
+| Page | URL |
+|---|---|
+| Homepage | https://www.criccity.in |
+| Leagues listing | https://www.criccity.in/leagues |
+| Teams listing | https://www.criccity.in/teams |
+| Venues listing | https://www.criccity.in/venues |
+| News listing | https://www.criccity.in/news |
+| Blog listing | https://www.criccity.in/blog |
+| About | https://www.criccity.in/about |
+| Contact | https://www.criccity.in/contact |
+| Privacy Policy | https://www.criccity.in/privacy-policy |
+| Terms of Use | https://www.criccity.in/terms |
+
+### Dynamic Pages (Database-Driven)
+
+#### Leagues (/leagues/{slug})
+
+Currently active leagues:
+- SA20: https://www.criccity.in/leagues/sa20
+- ILT20: https://www.criccity.in/leagues/ilt20
+
+Each league has sub-pages per season:
+- /leagues/{slug} — Overview with key stats, recent matches, points table snapshot
+- /leagues/{slug}/fixtures/{season} — Season fixtures
+- /leagues/{slug}/matches/{season} — Completed matches with results
+- /leagues/{slug}/matches/{season}/{match-slug} — Individual match detail
+- /leagues/{slug}/matches/{season}/{match-slug}/scorecard — Full scorecard
+- /leagues/{slug}/points-table/{season} — Points table with NRR
+- /leagues/{slug}/most-runs/{season} — Top run scorers
+- /leagues/{slug}/most-wickets/{season} — Top wicket takers
+- /leagues/{slug}/teams/{season} — Teams in that season
+- /leagues/{slug}/teams/{season}/{team-slug} — Team detail within league context
+- /leagues/{slug}/venues/{season} — Venues used in that season
+- /leagues/{slug}/venues/{season}/{venue-slug} — Venue detail within league context
+- /leagues/{slug}/records/{season} — Season records
+- /leagues/{slug}/stats/{format}/{season} — Detailed stats
+- /leagues/{slug}/news/{season} — League-related news articles
+- /leagues/{slug}/news/{season}/{article-slug} — Individual news article
+- /leagues/{slug}/head-to-head — Head-to-head matchup listings
+- /leagues/{slug}/head-to-head/{matchup} — Specific team vs team comparison
+- /leagues/{slug}/history — League history across seasons
+
+#### Teams (/teams/{slug})
+
+Each team page includes:
+- /teams/{slug} — Overview with squad snapshot, recent results, key stats
+- /teams/{slug}/squad — Current squad listing
+- /teams/{slug}/fixtures — Upcoming fixtures
+- /teams/{slug}/matches — Match history
+- /teams/{slug}/records — Team records (batting, bowling, fielding)
+- /teams/{slug}/stats — Detailed team statistics
+- /teams/{slug}/head-to-head/{opponent} — Head-to-head vs specific opponent
+
+Teams currently in the database (from sitemap):
+- MI Cape Town, Joburg Super Kings, Paarl Royals, Pretoria Capitals, Sunrisers Eastern Cape, Durban's Super Giants (SA20)
+- Abu Dhabi Knight Riders, Desert Vipers, Dubai Capitals, Gulf Giants, MI Emirates, Sharjah Warriorz (ILT20)
+
+#### Venues (/venues/{venue-slug})
+
+Each venue page includes:
+- /venues/{venue-slug} — Overview with location, capacity, hosted teams
+- /venues/{venue-slug}/matches — Matches played at the venue
+- /venues/{venue-slug}/stats — Venue statistics
+- /venues/{venue-slug}/records — Venue records
+
+Venues currently in the database (from sitemap):
+- Boland Park (Paarl), Kingsmead (Durban), Newlands (Cape Town), St George's Park (Gqeberha), SuperSport Park (Centurion), The Wanderers Stadium (Johannesburg) — SA20
+- Dubai International Cricket Stadium, Sharjah Cricket Stadium, Zayed Cricket Stadium (Abu Dhabi) — ILT20
+
+#### News (/news)
+
+Editorially curated cricket news articles stored in Supabase. Each article has a title, summary, author, published date, cover image, and structured body content.
+- /news — All published articles
+- /news/{article-slug} — Individual article
+
+#### Blog (/blog)
+
+File-based MDX blog posts stored in content/posts/. Each post has frontmatter with title, description, date, category, author, cover image, and optional related posts.
+- /blog — All blog posts
+- /blog/{slug} — Individual blog post
+
+Current blog posts:
+- Cricket in Olympics 2028 Qualification Rules
+- ESPNcricinfo Renamed to Cricinfo
+- ETPL 2026 Schedule, Fixtures, Teams, Venues
+- India vs Zimbabwe T20I 2026 Schedule & Squads
+- TG20 2026: Final Teams, Playoffs, Points Table, Orange Cap, Purple Cap, Prize Money, Ticket Booking, Winner, Auction, Schedule, League Guide
+
+---
+
+## Data Sources
+
+Match data is ingested from Cricsheet (https://cricsheet.org), an open cricket data project. Cricsheet provides ball-by-ball match data in structured formats. CricCity processes this data into its Supabase database for display on league, team, and venue pages. Blog content is authored editorially in MDX files.
+
+---
+
+## Technical Details
+
+- Framework: Next.js (App Router) with React, TypeScript, Tailwind CSS
+- Hosting: Vercel
+- Database: Supabase (PostgreSQL) with Row Level Security
+- Content: MDX (blog), Supabase (news, leagues, teams, venues, matches)
+- SEO: Per-page metadata (title, description, canonical, OpenGraph, Twitter Cards), JSON-LD structured data (Organization, WebSite, breadcrumbs, articles), auto-generated sitemap via next-sitemap
+- Sitemap: https://www.criccity.in/sitemap.xml
+- Robots: https://www.criccity.in/robots.txt
+
+---
+
+## Limitations
+
+- No live scores or real-time match data
+- No ball-by-ball commentary
+- No player profile/biography pages (players appear in squad lists and stats tables)
+- League coverage is currently limited to SA20 and ILT20 (more leagues planned)
+- Rankings pages exist in the codebase but are currently redirected to the homepage (not publicly accessible)
+- No public API (the /api/ path is disallowed in robots.txt)

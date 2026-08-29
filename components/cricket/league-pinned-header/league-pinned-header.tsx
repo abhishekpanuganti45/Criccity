@@ -1,0 +1,280 @@
+"use client"
+
+import { useCallback, useEffect, useRef, useState } from "react"
+import Link from "next/link"
+import { useRouter, usePathname, useSearchParams } from "next/navigation"
+import { Calendar, ChevronDown, ArrowLeft } from "lucide-react"
+import { cn, focusRing } from "@/lib/utils"
+import { Container } from "@/components/layout/container"
+
+interface Tab {
+  segment: string
+  label: string
+  matchTab?: boolean
+}
+
+const baseTabs: Tab[] = [
+  { segment: "", label: "Overview" },
+  { segment: "/fixtures", label: "Fixtures" },
+  { segment: "/matches", label: "Matches" },
+  { segment: "/teams", label: "Teams" },
+  { segment: "/points-table", label: "Points Table" },
+  { segment: "/head-to-head", label: "Head to Head" },
+  { segment: "/most-runs", label: "Most Runs" },
+  { segment: "/most-wickets", label: "Most Wickets" },
+  { segment: "/stats", label: "Stats" },
+  { segment: "/venues", label: "Venues" },
+  { segment: "/news", label: "News" },
+  { segment: "/history", label: "History" },
+]
+
+const matchExtraTabs: Tab[] = [
+  { segment: "/info", label: "Info", matchTab: true },
+  { segment: "/scorecard", label: "Scorecard", matchTab: true },
+]
+
+interface SeasonOption {
+  label: string
+  slug: string
+  dates: string | null
+}
+
+interface Props {
+  leagueName: string
+  seasonLabel: string
+  seasonSlug: string
+  seasonDates: string | null
+  basePath: string
+  rank?: number
+  seasons?: SeasonOption[]
+}
+
+export function LeaguePinnedHeader({
+  leagueName,
+  seasonLabel,
+  seasonSlug,
+  seasonDates,
+  basePath,
+  rank = 1,
+  seasons = [],
+}: Props) {
+  const router = useRouter()
+  const pathname = usePathname()
+  const searchParams = useSearchParams()
+  const headerRef = useRef<HTMLDivElement>(null)
+  const navRef = useRef<HTMLElement>(null)
+  const [height, setHeight] = useState(180)
+
+  // On the overview page, the season can be overridden via ?season= query param
+  const seasonOverride = searchParams.get("season")
+  const overriddenSeason = seasonOverride ? seasons.find((s) => s.slug === seasonOverride) : null
+  const effectiveSlug = overriddenSeason?.slug ?? seasonSlug
+  const effectiveLabel = overriddenSeason?.label ?? seasonLabel
+  const effectiveDates = overriddenSeason?.dates ?? seasonDates
+
+  useEffect(() => {
+    const el = headerRef.current
+    if (!el) return
+
+    const update = () => setHeight(el.offsetHeight)
+    update()
+
+    const observer = new ResizeObserver(update)
+    observer.observe(el)
+    window.addEventListener("resize", update)
+    return () => {
+      observer.disconnect()
+      window.removeEventListener("resize", update)
+    }
+  }, [])
+
+  const scrollToActive = useCallback(() => {
+    const nav = navRef.current
+    if (!nav) return
+    const activeTab = nav.querySelector("[data-active]") as HTMLElement | null
+    if (!activeTab) return
+    const left = activeTab.offsetLeft - nav.offsetWidth / 2 + activeTab.offsetWidth / 2
+    nav.scrollTo({ left: Math.max(0, left), behavior: "instant" as ScrollBehavior })
+  }, [])
+
+  useEffect(() => {
+    scrollToActive()
+    const raf1 = requestAnimationFrame(scrollToActive)
+    const raf2 = requestAnimationFrame(() => requestAnimationFrame(scrollToActive))
+    const timer = setTimeout(scrollToActive, 100)
+    return () => {
+      cancelAnimationFrame(raf1)
+      cancelAnimationFrame(raf2)
+      clearTimeout(timer)
+    }
+  }, [pathname, scrollToActive])
+
+  const displayName = effectiveLabel ? `${leagueName} ${effectiveLabel.match(/\d{4}(?:\/\d{2,4})?/)?.[0] ?? ""}`.trim() : leagueName
+
+  const seasonlessSegments = new Set(["/history", "/head-to-head"])
+
+  // Detect match detail pages: /leagues/{slug}/matches/{season}/{match-slug}[/scorecard]
+  const matchDetailMatch = pathname.match(
+    new RegExp(`^${basePath.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}/matches/([^/]+)/([^/]+)`)
+  )
+  const isMatchDetail = !!matchDetailMatch
+  const matchBasePath = matchDetailMatch
+    ? `${basePath}/matches/${matchDetailMatch[1]}/${matchDetailMatch[2]}`
+    : ""
+
+  // Insert Info + Scorecard after Matches when on a match detail page
+  const tabs: Tab[] = isMatchDetail
+    ? [
+        ...baseTabs.slice(0, 3), // Overview, Fixtures, Matches
+        ...matchExtraTabs,       // Info, Scorecard
+        ...baseTabs.slice(3),    // Teams, Points Table, ...
+      ]
+    : baseTabs
+
+  function tabHref(tab: Tab) {
+    if (tab.matchTab) {
+      return tab.segment === "/info" ? matchBasePath : `${matchBasePath}${tab.segment}`
+    }
+    if (tab.segment === "") return basePath
+    if (seasonlessSegments.has(tab.segment)) return `${basePath}${tab.segment}`
+    return effectiveSlug ? `${basePath}${tab.segment}/${effectiveSlug}` : `${basePath}${tab.segment}`
+  }
+
+  function isActiveTab(tab: Tab) {
+    if (tab.matchTab) {
+      if (tab.segment === "/info") {
+        return pathname === matchBasePath || pathname === matchBasePath + "/"
+      }
+      return pathname.startsWith(matchBasePath + tab.segment)
+    }
+    const tabPath = basePath + tab.segment
+    if (tab.segment === "") {
+      return pathname === basePath || pathname === basePath + "/"
+    }
+    if (tab.segment === "/matches" && isMatchDetail) return false
+    return pathname.startsWith(tabPath)
+  }
+
+  return (
+    <>
+      <div
+        ref={headerRef}
+        className="fixed inset-x-0 top-0 z-[60] bg-background"
+        style={{ paddingTop: "env(safe-area-inset-top, 0px)" }}
+      >
+        {/* Row 1: back + rank */}
+        <Container>
+          <div className="flex h-10 items-center justify-between gap-4">
+            <button
+              onClick={() => router.back()}
+              className={cn(
+                "inline-flex items-center gap-1 text-caption font-medium text-text-muted transition-colors hover:text-text-primary",
+                focusRing
+              )}
+            >
+              <ArrowLeft className="size-4" />
+              Back
+            </button>
+            {/* CC RANK badge — MVP: hidden until post-launch */}
+            {false && (
+            <span className="inline-flex shrink-0 items-center gap-1 rounded-full border border-border bg-surface px-2 py-0.5 text-[10px] tracking-wide">
+              <span className="font-medium text-text-muted">CC RANK</span>
+              <span className="font-bold text-text-primary">#{rank}</span>
+            </span>
+            )}
+          </div>
+        </Container>
+
+        {/* Row 2: title + date + season selector */}
+        <Container>
+          <div className="pb-3 pt-1">
+            <h1 className="text-h3 font-bold tracking-tight text-text-primary sm:text-h2">
+              {displayName}
+            </h1>
+            <div className="mt-1 flex items-center gap-3">
+              {effectiveDates && (
+                <div className="flex items-center gap-1.5 text-body-sm text-text-secondary">
+                  <Calendar className="size-3.5" />
+                  <span>{effectiveDates}</span>
+                </div>
+              )}
+              {seasons.length > 0 && (
+                <div className="relative">
+                  <select
+                    value={effectiveSlug}
+                    onChange={(e) => {
+                      const selected = e.target.value
+                      const rest = pathname.replace(basePath, "").replace(/^\//, "")
+                      const section = rest.split("/")[0]
+
+                      if (!section || section === "") {
+                        router.push(`${basePath}?season=${selected}`)
+                      } else if (seasonlessSegments.has(`/${section}`)) {
+                        router.push(`${basePath}/${section}`)
+                      } else if (section === "stats") {
+                        const parts = rest.split("/")
+                        const statSlug = parts.length >= 3 ? parts[1] : null
+                        router.push(statSlug
+                          ? `${basePath}/stats/${statSlug}/${selected}`
+                          : `${basePath}/stats/${selected}`)
+                      } else {
+                        router.push(`${basePath}/${section}/${selected}`)
+                      }
+                    }}
+                    className={cn(
+                      "appearance-none cursor-pointer rounded-full border border-border bg-surface py-0.5 pl-2.5 pr-6 text-xs font-semibold tabular-nums text-text-primary transition-colors hover:bg-surface-hover",
+                      focusRing
+                    )}
+                  >
+                    {seasons.map((s) => (
+                      <option key={s.slug} value={s.slug}>
+                        {s.label}
+                      </option>
+                    ))}
+                  </select>
+                  <ChevronDown className="pointer-events-none absolute right-1.5 top-1/2 size-3 -translate-y-1/2 text-text-muted" />
+                </div>
+              )}
+            </div>
+          </div>
+        </Container>
+
+        {/* Row 3: tabs */}
+        <div>
+          <Container>
+            <nav
+              ref={navRef}
+              aria-label="League sections"
+              className="flex items-center gap-0 overflow-x-auto scrollbar-none"
+            >
+              {tabs.map((tab) => {
+                const active = isActiveTab(tab)
+                return (
+                  <Link
+                    key={tab.matchTab ? `match-${tab.segment}` : tab.segment}
+                    href={tabHref(tab)}
+                    scroll={false}
+                    data-active={active || undefined}
+                    className={cn(
+                      "relative flex h-10 shrink-0 items-center whitespace-nowrap px-3 text-nav font-medium transition-colors duration-fast ease-default",
+                      active ? "text-brand" : "text-text-secondary hover:text-text-primary",
+                      focusRing
+                    )}
+                  >
+                    {tab.label}
+                    {active && (
+                      <span className="absolute inset-x-0 bottom-0 h-0.5 rounded-full bg-brand" />
+                    )}
+                  </Link>
+                )
+              })}
+            </nav>
+          </Container>
+        </div>
+      </div>
+
+      {/* Spacer to offset page content by header height */}
+      <div style={{ height: height + 8 }} aria-hidden="true" />
+    </>
+  )
+}
