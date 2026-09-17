@@ -23,6 +23,10 @@ import { formatDismissalLabel } from "@/lib/cricket-utils"
 
 export const revalidate = 86400
 
+export function generateStaticParams() {
+  return []
+}
+
 interface PageProps {
   params: Promise<{ slug: string; season: string; "match-slug": string }>
 }

@@ -24,6 +24,10 @@ import { H2HVenueBreakdown } from "./h2h-venue-breakdown"
 
 export const revalidate = 86400
 
+export function generateStaticParams() {
+  return []
+}
+
 interface PageProps {
   params: Promise<{ slug: string; matchup: string }>
 }

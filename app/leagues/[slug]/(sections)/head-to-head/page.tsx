@@ -12,6 +12,10 @@ import { H2HMatchupCard } from "./h2h-matchup-card"
 
 export const revalidate = 86400
 
+export function generateStaticParams() {
+  return []
+}
+
 export async function generateMetadata({
   params,
 }: {

@@ -23,6 +23,10 @@ import { TeamLogo } from "@/components/cricket/team-logo/team-logo"
 
 export const revalidate = 86400
 
+export function generateStaticParams() {
+  return []
+}
+
 /* ─── helpers ─── */
 
 function StatCard({ label, value, sub }: { label: string; value: string | number | null; sub?: string }) {

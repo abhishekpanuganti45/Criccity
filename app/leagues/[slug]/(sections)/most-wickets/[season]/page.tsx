@@ -12,6 +12,10 @@ import { cn } from "@/lib/utils"
 
 export const revalidate = 86400
 
+export function generateStaticParams() {
+  return []
+}
+
 export async function generateMetadata({ params }: { params: Promise<{ slug: string; season: string }> }): Promise<Metadata> {
   const { slug, season } = await params
   const ctx = await getLeagueContext(slug, season)

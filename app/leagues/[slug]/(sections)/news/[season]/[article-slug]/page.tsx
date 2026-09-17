@@ -4,6 +4,10 @@ import { redirect } from "next/navigation"
 
 export const revalidate = 86400
 
+export function generateStaticParams() {
+  return []
+}
+
 export async function generateMetadata({
   params,
 }: {

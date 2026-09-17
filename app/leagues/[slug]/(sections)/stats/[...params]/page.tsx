@@ -27,6 +27,10 @@ import { StatLeaderboard } from "./stat-leaderboard"
 
 export const revalidate = 86400
 
+export function generateStaticParams() {
+  return []
+}
+
 type Params = Promise<{ slug: string; params: string[] }>
 
 function parseParams(params: string[]): { season: string; statSlug: string | null } | null {

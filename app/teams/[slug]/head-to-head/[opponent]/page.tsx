@@ -21,6 +21,10 @@ import { HeadToHeadMatchHistory } from "@/components/cricket/head-to-head/head-t
 
 export const revalidate = 86400
 
+export function generateStaticParams() {
+  return []
+}
+
 interface PageProps {
   params: Promise<{ slug: string; opponent: string }>
 }
