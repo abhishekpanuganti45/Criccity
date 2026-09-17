@@ -53,14 +53,11 @@ export function generateStaticParams() {
 
 export async function generateMetadata({
   params,
-  searchParams,
 }: {
   params: Promise<{ slug: string }>
-  searchParams: Promise<{ season?: string }>
 }): Promise<Metadata> {
   const { slug } = await params
-  const { season } = await searchParams
-  const ctx = await getLeagueContext(slug, season)
+  const ctx = await getLeagueContext(slug)
   if (!ctx) return { title: "League not found | CricCity" }
   const { league } = ctx
   return {
@@ -210,14 +207,11 @@ function formatSeasonDates(start: string | null, end: string | null): string {
 
 export default async function LeagueOverviewPage({
   params,
-  searchParams,
 }: {
   params: Promise<{ slug: string }>
-  searchParams: Promise<{ season?: string }>
 }) {
   const { slug } = await params
-  const { season } = await searchParams
-  const ctx = await getLeagueContext(slug, season)
+  const ctx = await getLeagueContext(slug)
   if (!ctx) notFound()
 
   const { league, seasons, currentSeason, seasonId, basePath } = ctx
