@@ -4,6 +4,7 @@ import { RankingsNav } from "@/components/cricket/rankings-nav"
 import { PlayerRankingsTable } from "@/components/cricket/player-rankings-table"
 import { fetchPlayerRankings } from "@/lib/rankings/queries"
 import { breadcrumbJsonLd } from "@/lib/seo"
+export const revalidate = 86400
 
 export const metadata: Metadata = {
   title: "ICC Men's ODI Bowling Rankings | CricCity",

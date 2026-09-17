@@ -80,7 +80,7 @@ const features = [
   },
 ]
 
-export const revalidate = 3600
+export const revalidate = 86400
 
 export default async function HomePage() {
   const latestPosts = getLatestPosts(3)

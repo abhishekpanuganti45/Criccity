@@ -21,6 +21,8 @@ import {
 } from "@/components/cricket/match-scorecard"
 import { formatDismissalLabel } from "@/lib/cricket-utils"
 
+export const revalidate = 86400
+
 interface PageProps {
   params: Promise<{ slug: string; season: string; "match-slug": string }>
 }

@@ -49,6 +49,8 @@ function formatScore(runs: number, wickets: number, overs: string | null): strin
   return score
 }
 
+export const revalidate = 86400
+
 export async function generateMetadata({
   params,
 }: {

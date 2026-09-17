@@ -11,6 +11,8 @@ import { LeagueNewsCard } from "@/components/cricket/league-news-card"
 import { getPublishedArticles } from "@/lib/supabase/news-queries"
 import { breadcrumbJsonLd } from "@/lib/seo"
 
+export const revalidate = 86400
+
 export const metadata: Metadata = {
   title: "Cricket News & Updates | CricCity",
   description: "Latest cricket news, match reports, and updates on CricCity.",

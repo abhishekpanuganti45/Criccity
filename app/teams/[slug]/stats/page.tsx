@@ -12,6 +12,8 @@ import {
 } from "@/lib/supabase/team-queries"
 import { breadcrumbJsonLd } from "@/lib/seo"
 
+export const revalidate = 86400
+
 export async function generateMetadata({
   params,
 }: {

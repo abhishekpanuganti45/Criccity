@@ -22,6 +22,8 @@ import {
 } from "@/lib/supabase/league-queries"
 import type { InningsRow } from "@/lib/supabase/league-queries"
 
+export const revalidate = 86400
+
 type Params = Promise<{ slug: string; season: string; "team-slug": string }>
 
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {

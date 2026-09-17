@@ -12,15 +12,16 @@ export interface VenueCardProps {
   imageUrl?: string
   href?: string
   className?: string
+  priority?: boolean
 }
 
 /** Card displaying venue info with optional image. */
-export function VenueCard({ name, city, country, capacity, imageUrl, href, className }: VenueCardProps) {
+export function VenueCard({ name, city, country, capacity, imageUrl, href, className, priority = false }: VenueCardProps) {
   const content = (
     <Card variant="interactive" className={cn("flex h-full items-center gap-3 overflow-hidden p-2.5 sm:flex-col sm:items-stretch sm:gap-0 sm:p-0", className)}>
       {imageUrl ? (
         <div className="relative aspect-square size-16 shrink-0 overflow-hidden rounded-md sm:size-auto sm:aspect-video sm:rounded-none">
-          <Image src={imageUrl} alt={name} fill className="object-cover transition-transform duration-moderate ease-default group-hover:scale-[1.02]" loading="lazy" />
+          <Image src={imageUrl} alt={name} fill sizes="(max-width: 640px) 64px, (max-width: 1024px) 50vw, 33vw" className="object-cover transition-transform duration-moderate ease-default group-hover:scale-[1.02]" loading={priority ? "eager" : "lazy"} priority={priority} />
         </div>
       ) : (
         <div className="flex aspect-square size-16 shrink-0 items-center justify-center rounded-md bg-background-secondary sm:size-auto sm:aspect-video sm:rounded-none">

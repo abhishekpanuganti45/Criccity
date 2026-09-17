@@ -2,6 +2,8 @@ import type { Metadata } from "next"
 import { SITE_URL } from "@/lib/constants"
 import { redirect } from "next/navigation"
 
+export const revalidate = 86400
+
 export async function generateMetadata({
   params,
 }: {

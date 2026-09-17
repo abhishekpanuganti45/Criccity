@@ -12,6 +12,8 @@ import { parseArticleBody } from "@/lib/news-content"
 import { formatArticleDate } from "@/lib/article-date"
 import { breadcrumbJsonLd } from "@/lib/seo"
 
+export const revalidate = 86400
+
 export async function generateMetadata({
   params,
 }: {

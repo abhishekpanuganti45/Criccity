@@ -2,7 +2,7 @@
  * Run StatsService for all completed matches that have scorecard entries.
  *
  * Usage:
- *   npx tsx lib/ingestion/refresh-all-stats.ts [--dry-run] [--match-id <uuid>]
+ *   npx tsx lib/ingestion/refresh-all-stats.ts [--dry-run] [--match-id <uuid>] [--league <slug>]
  *
  * Phases 17-19: Derives all aggregate statistics, records, and league history
  * from the raw scorecard data via existing PL/pgSQL refresh functions.
@@ -17,16 +17,33 @@ async function main() {
   const dryRun = args.includes("--dry-run")
   const matchIdIdx = args.indexOf("--match-id")
   const specificMatchId = matchIdIdx >= 0 ? args[matchIdIdx + 1] : null
+  const leagueIdx = args.indexOf("--league")
+  const leagueSlug = leagueIdx >= 0 ? args[leagueIdx + 1] : null
 
   const db = getSupabase()
 
-  log.section(`Refresh All Stats${dryRun ? " [DRY RUN]" : ""}`)
+  log.section(`Refresh All Stats${dryRun ? " [DRY RUN]" : ""}${leagueSlug ? ` [league=${leagueSlug}]` : ""}`)
+
+  // If filtering by league, resolve season IDs first
+  let seasonIds: string[] | null = null
+  if (leagueSlug) {
+    const { data: league } = await db.from("leagues").select("id").eq("slug", leagueSlug).single()
+    if (!league) {
+      log.error(`League not found: ${leagueSlug}`)
+      process.exit(1)
+    }
+    const { data: seasons } = await db.from("seasons").select("id").eq("league_id", league.id)
+    seasonIds = seasons?.map((s) => s.id) ?? []
+    log.info(`Found ${seasonIds.length} seasons for ${leagueSlug}`)
+  }
 
   // Find matches that have batting entries (i.e., scorecards are populated)
   let matchQuery = db.from("matches").select("id, slug, match_number, status")
 
   if (specificMatchId) {
     matchQuery = matchQuery.eq("id", specificMatchId)
+  } else if (seasonIds) {
+    matchQuery = matchQuery.in("season_id", seasonIds)
   }
 
   const { data: matches, error } = await matchQuery.order("match_date")

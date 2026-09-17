@@ -9,6 +9,8 @@ import { getLeagueContext } from "../../../_lib/get-league-context"
 import { breadcrumbJsonLd } from "@/lib/seo"
 import { MatchesContent, MatchesLoadingSkeleton } from "./matches-content"
 
+export const revalidate = 86400
+
 export async function generateMetadata({ params }: { params: Promise<{ slug: string; season: string }> }): Promise<Metadata> {
   const { slug, season } = await params
   const ctx = await getLeagueContext(slug, season)

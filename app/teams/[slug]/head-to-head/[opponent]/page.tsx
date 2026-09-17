@@ -19,6 +19,8 @@ import { HeadToHeadHeader } from "@/components/cricket/head-to-head/head-to-head
 import { HeadToHeadStats } from "@/components/cricket/head-to-head/head-to-head-stats"
 import { HeadToHeadMatchHistory } from "@/components/cricket/head-to-head/head-to-head-match-history"
 
+export const revalidate = 86400
+
 interface PageProps {
   params: Promise<{ slug: string; opponent: string }>
 }

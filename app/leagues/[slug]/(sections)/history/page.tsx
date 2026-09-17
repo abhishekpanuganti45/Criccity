@@ -15,6 +15,8 @@ import { TrophyCabinet } from "@/components/cricket/league-history/trophy-cabine
 import { LeagueRecords } from "@/components/cricket/league-history/league-records"
 import { SeasonHistory } from "@/components/cricket/league-history/season-history"
 
+export const revalidate = 86400
+
 export async function generateMetadata({
   params,
 }: {

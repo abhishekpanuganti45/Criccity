@@ -106,11 +106,11 @@ export function VenuesGrid({
         />
       ) : (
         <div className="mt-6 space-y-10">
-          {grouped.map(([countryKey, countryVenues]) => (
+          {grouped.map(([countryKey, countryVenues], groupIdx) => (
             <section key={countryKey}>
               <CountrySectionHeader country={countryKey} />
               <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-                {countryVenues.map((venue) => (
+                {countryVenues.map((venue, idx) => (
                   <VenueCard
                     key={venue.id}
                     name={venue.name}
@@ -119,6 +119,7 @@ export function VenuesGrid({
                     capacity={venue.capacity ?? undefined}
                     imageUrl={venue.image_url ?? undefined}
                     href={`/venues/${venue.slug}`}
+                    priority={groupIdx === 0 && idx < 3}
                   />
                 ))}
               </div>

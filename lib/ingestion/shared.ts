@@ -443,7 +443,8 @@ export function inferCompetitionType(eventName: string | undefined): "league" | 
   if (!eventName) return "tournament"
   const lower = eventName.toLowerCase()
   if (lower.includes("premier league") || lower.includes("ipl") ||
-      lower.includes("bbl") || lower.includes("psl") || lower.includes("cpl"))
+      lower.includes("bbl") || lower.includes("psl") || lower.includes("cpl") ||
+      lower.includes("major league cricket"))
     return "league"
   if (lower.includes("series") || lower.includes("tour") || lower.includes("tri"))
     return "bilateral_series"

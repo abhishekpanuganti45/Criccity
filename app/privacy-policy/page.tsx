@@ -5,6 +5,7 @@ import type { Metadata } from "next";
 import { PageWrapper } from "@/components/layout/page-wrapper";
 import { SITE_URL, SITE_NAME, CONTACT_EMAIL } from "@/lib/constants";
 import { breadcrumbJsonLd } from "@/lib/seo";
+export const revalidate = 86400
 
 export const metadata: Metadata = {
   title: "Privacy Policy | CricCity",

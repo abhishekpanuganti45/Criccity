@@ -113,6 +113,8 @@ function getPositionSuffix(pos: number): string {
   return "th"
 }
 
+export const revalidate = 86400
+
 export async function generateMetadata({
   params,
 }: {

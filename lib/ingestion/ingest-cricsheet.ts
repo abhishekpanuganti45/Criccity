@@ -453,7 +453,7 @@ async function upsertSeasons(
       continue
     }
 
-    const label = `${league.short_name} ${sk.season}`
+    const label = `${league.short_name} ${seasonSlug}`
     const { data, error } = await db
       .from("seasons")
       .upsert({

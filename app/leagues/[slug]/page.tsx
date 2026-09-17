@@ -45,6 +45,8 @@ import { getLeagueContext } from "./_lib/get-league-context"
 import { breadcrumbJsonLd } from "@/lib/seo"
 import { formatMatchResult, formatDate } from "./_lib/helpers"
 
+export const revalidate = 86400
+
 export async function generateMetadata({
   params,
   searchParams,

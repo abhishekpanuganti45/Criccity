@@ -21,6 +21,8 @@ import { breadcrumbJsonLd } from "@/lib/seo"
 import { SectionHeader, formatDate } from "../../../../_lib/helpers"
 import { TeamLogo } from "@/components/cricket/team-logo/team-logo"
 
+export const revalidate = 86400
+
 /* ─── helpers ─── */
 
 function StatCard({ label, value, sub }: { label: string; value: string | number | null; sub?: string }) {

@@ -14,6 +14,8 @@ import { getAllLeagues } from "@/lib/supabase/league-queries"
 import { breadcrumbJsonLd } from "@/lib/seo"
 import { Trophy } from "lucide-react"
 
+export const revalidate = 86400
+
 export const metadata: Metadata = {
   title: "Cricket Leagues & Tournaments | CricCity",
   description: "Explore cricket leagues and tournaments from around the world — IPL, BBL, PSL, CPL, and more on CricCity.",

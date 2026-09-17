@@ -11,6 +11,7 @@ import { ArticleLayout } from "@/components/article"
 import { breadcrumbJsonLd, articleJsonLd } from "@/lib/seo"
 import { SITE_URL, SITE_NAME } from "@/lib/constants"
 import { getAllSlugs, getPostMeta, getPostContent } from "@/lib/posts"
+export const revalidate = 86400
 
 const mdxComponents = getMDXComponents({})
 

@@ -16,6 +16,8 @@ import { PlayingXISection } from "./playing-xi"
 import { TeamCard } from "@/components/cricket/team-card"
 import { Users } from "lucide-react"
 
+export const revalidate = 86400
+
 export async function generateMetadata({ params }: { params: Promise<{ slug: string; season: string; "match-slug": string }> }): Promise<Metadata> {
   const { slug, season, "match-slug": matchSlug } = await params
   const ctx = await getLeagueContext(slug, season)

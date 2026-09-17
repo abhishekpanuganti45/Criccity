@@ -8,6 +8,8 @@ import { getVenueBySlug, getVenueStats } from "@/lib/supabase/venue-queries"
 import { breadcrumbJsonLd } from "@/lib/seo"
 import { SITE_URL, SITE_NAME } from "@/lib/constants"
 
+export const revalidate = 86400
+
 export async function generateMetadata({
   params,
 }: {

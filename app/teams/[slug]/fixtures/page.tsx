@@ -18,6 +18,8 @@ function formatMatchTime(time: string): string {
   return `${hour12}:${String(m).padStart(2, "0")} ${suffix}`
 }
 
+export const revalidate = 86400
+
 export async function generateMetadata({
   params,
 }: {
