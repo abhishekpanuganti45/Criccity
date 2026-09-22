@@ -159,9 +159,9 @@ export default async function HomePage() {
                   <VenueCard
                     key={venue.id}
                     name={venue.name}
-                    city={venue.city}
-                    country={venue.country}
-                    imageUrl={venue.image_url}
+                    city={venue.city ?? ""}
+                    country={venue.country ?? undefined}
+                    imageUrl={venue.image_url ?? undefined}
                     href={`/venues/${venue.slug}`}
                   />
                 ))}

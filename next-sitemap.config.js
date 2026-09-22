@@ -15,13 +15,10 @@ const LEAGUE_SEASON_SECTIONS = [
   'most-wickets',
   'teams',
   'venues',
-  'records',
-  'stats',
-  'news',
 ]
 
-const TEAM_SUB_PAGES = ['squad', 'fixtures', 'matches', 'records', 'stats']
-const VENUE_SUB_PAGES = ['matches', 'stats', 'records']
+const TEAM_SUB_PAGES = ['fixtures', 'matches']
+const VENUE_SUB_PAGES = ['matches']
 
 async function getDynamicPaths() {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL
@@ -179,71 +176,9 @@ async function getDynamicPaths() {
       priority: 0.5,
       lastmod,
     })
-    paths.push({
-      loc: `/leagues/${league.slug}/matches/${season.slug}/${m.slug}/scorecard`,
-      changefreq: 'monthly',
-      priority: 0.4,
-      lastmod,
-    })
   }
 
-  // ── 6. League season team pages ─────────────────────────────────────
-
-  // Track which teams played in which league/season
-  const leagueSeasonTeams = new Map()
-  for (const m of matchList) {
-    const season = seasonById.get(m.season_id)
-    if (!season) continue
-    const league = leagueById.get(season.league_id)
-    if (!league) continue
-    const key = `${league.slug}/${season.slug}`
-    if (!leagueSeasonTeams.has(key)) leagueSeasonTeams.set(key, new Set())
-    const s = leagueSeasonTeams.get(key)
-    s.add(m.team_a_id)
-    s.add(m.team_b_id)
-  }
-
-  for (const [key, teamIds] of leagueSeasonTeams) {
-    for (const tid of teamIds) {
-      const team = teamById.get(tid)
-      if (!team) continue
-      paths.push({
-        loc: `/leagues/${key.split('/')[0]}/teams/${key.split('/')[1]}/${team.slug}`,
-        changefreq: 'weekly',
-        priority: 0.5,
-        lastmod: now,
-      })
-    }
-  }
-
-  // ── 7. League season venue pages ────────────────────────────────────
-
-  const leagueSeasonVenues = new Map()
-  for (const m of matchList) {
-    if (!m.venue_id) continue
-    const season = seasonById.get(m.season_id)
-    if (!season) continue
-    const league = leagueById.get(season.league_id)
-    if (!league) continue
-    const key = `${league.slug}/${season.slug}`
-    if (!leagueSeasonVenues.has(key)) leagueSeasonVenues.set(key, new Set())
-    leagueSeasonVenues.get(key).add(m.venue_id)
-  }
-
-  for (const [key, venueIds] of leagueSeasonVenues) {
-    for (const vid of venueIds) {
-      const venue = venueById.get(vid)
-      if (!venue) continue
-      paths.push({
-        loc: `/leagues/${key.split('/')[0]}/venues/${key.split('/')[1]}/${venue.slug}`,
-        changefreq: 'weekly',
-        priority: 0.4,
-        lastmod: now,
-      })
-    }
-  }
-
-  // ── 8. Team overview + sub-pages ────────────────────────────────────
+  // ── 6. Team overview + sub-pages ────────────────────────────────────
 
   for (const t of teamList) {
     paths.push({ loc: `/teams/${t.slug}`, changefreq: 'weekly', priority: 0.7, lastmod: now })
@@ -268,7 +203,6 @@ async function getDynamicPaths() {
   for (const pair of playedPairs) {
     const [slugA, slugB] = pair.split('|')
     paths.push({ loc: `/teams/${slugA}/head-to-head/${slugB}`, changefreq: 'weekly', priority: 0.4, lastmod: now })
-    paths.push({ loc: `/teams/${slugB}/head-to-head/${slugA}`, changefreq: 'weekly', priority: 0.4, lastmod: now })
   }
 
   // ── 10. Venue overview + sub-pages ──────────────────────────────────
