@@ -4,7 +4,7 @@ import { SITE_URL, SITE_NAME } from "@/lib/constants"
 import { Users } from "lucide-react"
 import { Container } from "@/components/layout/container"
 import { Section } from "@/components/layout/section"
-import { TeamCard } from "@/components/cricket/team-card"
+import { TeamCoverCard } from "@/components/team-cover-card"
 import { EmptyState } from "@/components/ui/empty-state"
 import { getSeasonTeams } from "@/lib/supabase/league-queries"
 import { getLeagueContext } from "../../../_lib/get-league-context"
@@ -53,14 +53,20 @@ export default async function TeamsPage({ params }: { params: Promise<{ slug: st
             description="Teams participating in this league will show up here."
           />
         ) : (
-          <div className="mt-5 grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
+          <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {teams.map((team) => (
-              <TeamCard
+              <TeamCoverCard
                 key={team.id}
+                slug={team.slug}
                 name={team.name}
                 shortName={team.short_name}
-                logoUrl={team.logo_url ?? undefined}
-                href={`/teams/${team.slug}`}
+                logoUrl={team.logo_url}
+                city={team.city}
+                country={team.country}
+                leagues={[]}
+                primaryColor={team.primary_color}
+                secondaryColor={team.secondary_color}
+                compact
               />
             ))}
           </div>

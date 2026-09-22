@@ -83,7 +83,7 @@ export default function Navbar() {
 
   return (
     <>
-      <div className="sticky top-0 z-[var(--z-navbar)] w-full px-2 pt-2 sm:px-4 sm:pt-4 lg:px-6">
+      <div className="sticky top-0 z-[var(--z-navbar)] w-full px-2 pt-1 pb-0 sm:px-4 sm:pt-4 lg:px-6">
         <header
           className={cn(
             "mx-auto max-w-[1440px] rounded-2xl border border-border bg-surface/95 backdrop-blur-md transition-shadow duration-moderate ease-default",
@@ -91,7 +91,7 @@ export default function Navbar() {
           )}
         >
           <nav
-            className="flex h-14 items-center gap-3 px-4 lg:h-[60px] lg:gap-4 lg:px-5"
+            className="relative flex h-14 items-center gap-3 px-4 lg:h-[60px] lg:gap-4 lg:px-5"
             aria-label="Main"
           >
             {/* Mobile hamburger — left side on mobile */}
@@ -109,10 +109,10 @@ export default function Navbar() {
               <Menu className="size-5" />
             </button>
 
-            {/* Logo */}
+            {/* Logo — centered on mobile, inline on desktop */}
             <Link
               href="/"
-              className={cn("flex shrink-0 items-center gap-0", focusRing)}
+              className={cn("absolute left-1/2 -translate-x-1/2 flex shrink-0 items-center gap-0 lg:relative lg:left-auto lg:translate-x-0", focusRing)}
             >
               <Image
                 src="/icon1.png"
@@ -269,86 +269,42 @@ export default function Navbar() {
         aria-label="Quick navigation"
       >
         {[
-          { href: "/", label: "Home", icon: (active: boolean) => (
-            <svg viewBox="0 0 24 24" className="size-[22px]" fill={active ? "currentColor" : "none"} stroke="currentColor" strokeWidth={active ? "0" : "2"} strokeLinecap="round" strokeLinejoin="round">
-              {active ? (
-                <path d="M12 2.1L1 12h3v9a1 1 0 001 1h5v-6h4v6h5a1 1 0 001-1v-9h3L12 2.1z" />
-              ) : (
-                <>
-                  <path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
-                </>
-              )}
+          { href: "/", label: "Home", icon: () => (
+            <svg viewBox="0 0 24 24" className="size-[22px]" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
             </svg>
           )},
-          { href: "/leagues", label: "Leagues", icon: (active: boolean) => (
-            <svg viewBox="0 0 24 24" className="size-[22px]" fill={active ? "currentColor" : "none"} stroke={active ? "none" : "currentColor"} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-              {active ? (
-                <path d="M12 2C9.2 2 7 4.7 7 8c0 .4 0 .7.1 1H4a2 2 0 00-2 2c0 1.7 1.3 3 3 3h.6C6.8 16.4 9.1 18 12 18s5.2-1.6 6.4-4H19c1.7 0 3-1.3 3-3a2 2 0 00-2-2h-3.1c.1-.3.1-.6.1-1 0-3.3-2.2-6-5-6zM9 20h6M10 22h4" />
-              ) : (
-                <>
-                  <path d="M6 9H4.5a2.5 2.5 0 010-5C7 4 6 9 6 9z" />
-                  <path d="M18 9h1.5a2.5 2.5 0 000-5C17 4 18 9 18 9z" />
-                  <path d="M4 22h16" />
-                  <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20 7 22" />
-                  <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20 17 22" />
-                  <path d="M18 2H6v7a6 6 0 1012 0V2z" />
-                </>
-              )}
+          { href: "/leagues", label: "Leagues", icon: () => (
+            <svg viewBox="0 0 24 24" className="size-[22px]" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M6 9H4.5a2.5 2.5 0 010-5C7 4 6 9 6 9z" />
+              <path d="M18 9h1.5a2.5 2.5 0 000-5C17 4 18 9 18 9z" />
+              <path d="M4 22h16" />
+              <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20 7 22" />
+              <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20 17 22" />
+              <path d="M18 2H6v7a6 6 0 1012 0V2z" />
             </svg>
           )},
-          { href: "/teams", label: "Teams", icon: (active: boolean) => (
-            <svg viewBox="0 0 24 24" className="size-[22px]" fill={active ? "currentColor" : "none"} stroke={active ? "none" : "currentColor"} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-              {active ? (
-                <>
-                  <circle cx="9" cy="7" r="4" />
-                  <path d="M2 21v-2a5 5 0 015-5h4a5 5 0 015 5v2H2z" />
-                  <circle cx="18" cy="8" r="3" />
-                  <path d="M22 21v-1.5a4 4 0 00-3-3.9" />
-                </>
-              ) : (
-                <>
-                  <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2" />
-                  <circle cx="9" cy="7" r="4" />
-                  <path d="M23 21v-2a4 4 0 00-3-3.87" />
-                  <path d="M16 3.13a4 4 0 010 7.75" />
-                </>
-              )}
+          { href: "/teams", label: "Teams", icon: () => (
+            <svg viewBox="0 0 24 24" className="size-[22px]" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2" />
+              <circle cx="9" cy="7" r="4" />
+              <path d="M23 21v-2a4 4 0 00-3-3.87" />
+              <path d="M16 3.13a4 4 0 010 7.75" />
             </svg>
           )},
-          { href: "/venues", label: "Venues", icon: (active: boolean) => (
-            <svg viewBox="0 0 24 24" className="size-[22px]" fill={active ? "currentColor" : "none"} stroke={active ? "none" : "currentColor"} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-              {active ? (
-                <>
-                  <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z" />
-                  <circle cx="12" cy="9" r="2.5" fill="white" />
-                </>
-              ) : (
-                <>
-                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z" />
-                  <circle cx="12" cy="10" r="3" />
-                </>
-              )}
+          { href: "/venues", label: "Venues", icon: () => (
+            <svg viewBox="0 0 24 24" className="size-[22px]" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z" />
+              <circle cx="12" cy="10" r="3" />
             </svg>
           )},
-          { href: "/news", label: "News", icon: (active: boolean) => (
-            <svg viewBox="0 0 24 24" className="size-[22px]" fill={active ? "currentColor" : "none"} stroke={active ? "none" : "currentColor"} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-              {active ? (
-                <>
-                  <path d="M19 3H7a2 2 0 00-2 2v14a2 2 0 002 2h12a2 2 0 002-2V5a2 2 0 00-2-2z" />
-                  <rect x="9" y="7" width="8" height="4" rx="1" fill="white" />
-                  <path d="M9 14h8" stroke="white" strokeWidth="1.5" />
-                  <path d="M9 17h5" stroke="white" strokeWidth="1.5" />
-                  <path d="M5 8v11a2 2 0 01-2-2V10a2 2 0 012-2z" />
-                </>
-              ) : (
-                <>
-                  <path d="M19 3H7a2 2 0 00-2 2v14a2 2 0 002 2h12a2 2 0 002-2V5a2 2 0 00-2-2z" />
-                  <path d="M5 8v11a2 2 0 01-2-2V10a2 2 0 012-2z" />
-                  <rect x="9" y="7" width="8" height="4" rx="1" />
-                  <path d="M9 14h8" />
-                  <path d="M9 17h5" />
-                </>
-              )}
+          { href: "/news", label: "News", icon: () => (
+            <svg viewBox="0 0 24 24" className="size-[22px]" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M19 3H7a2 2 0 00-2 2v14a2 2 0 002 2h12a2 2 0 002-2V5a2 2 0 00-2-2z" />
+              <path d="M5 8v11a2 2 0 01-2-2V10a2 2 0 012-2z" />
+              <rect x="9" y="7" width="8" height="4" rx="1" />
+              <path d="M9 14h8" />
+              <path d="M9 17h5" />
             </svg>
           )},
         ].map((item) => {
@@ -359,12 +315,12 @@ export default function Navbar() {
               href={item.href}
               className={cn(
                 "flex flex-col items-center gap-0.5 px-3 py-2 text-[10px] font-semibold transition-colors duration-200",
-                active ? "text-brand" : "text-text-muted hover:text-text-primary",
+                active ? "text-text-primary" : "text-text-muted",
                 focusRing,
               )}
               aria-current={active ? "page" : undefined}
             >
-              {item.icon(active)}
+              {item.icon()}
               {item.label}
             </Link>
           )

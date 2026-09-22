@@ -90,6 +90,10 @@ export interface TeamRow {
   short_name: string
   logo_url: string | null
   slug: string
+  primary_color: string | null
+  secondary_color: string | null
+  city: string | null
+  country: string | null
 }
 
 export interface VenueRow {
@@ -149,8 +153,13 @@ export const getLeagueSeasons = unstable_cache(
       .from("seasons")
       .select("id, slug, label, start_date, end_date, is_current, number_of_teams, current_champion_id, status")
       .eq("league_id", leagueId)
-      .order("start_date", { ascending: false })
-    return (data ?? []) as SeasonRow[]
+    const rows = (data ?? []) as SeasonRow[]
+    rows.sort((a, b) => {
+      const da = a.start_date ?? a.slug
+      const db = b.start_date ?? b.slug
+      return da > db ? -1 : da < db ? 1 : 0
+    })
+    return rows
   },
   ["league-seasons"],
   { revalidate: 300 }
@@ -296,7 +305,7 @@ export const getSeasonTeams = unstable_cache(
     const supabase = createServerClient()
     const { data } = await supabase
       .from("season_teams")
-      .select("team:teams!team_id(id, name, short_name, logo_url, slug)")
+      .select("team:teams!team_id(id, name, short_name, logo_url, slug, primary_color, secondary_color, city, country)")
       .eq("season_id", seasonId)
     return (data ?? []).map((row) => (row as unknown as { team: TeamRow }).team)
   },
@@ -315,7 +324,7 @@ export const getAllLeagueTeams = unstable_cache(
     if (seasonIds.length === 0) return []
     const { data } = await supabase
       .from("season_teams")
-      .select("team:teams!team_id(id, name, short_name, logo_url, slug)")
+      .select("team:teams!team_id(id, name, short_name, logo_url, slug, primary_color, secondary_color, city, country)")
       .in("season_id", seasonIds)
     const teamMap = new Map<string, TeamRow>()
     for (const row of (data ?? []) as unknown as { team: TeamRow }[]) {
