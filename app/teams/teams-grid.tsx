@@ -1,46 +1,11 @@
 "use client"
 
 import { useState, useMemo } from "react"
-import Image from "next/image"
-import Link from "next/link"
 import { Users, X } from "lucide-react"
-import { cn, focusRing } from "@/lib/utils"
-import { Card } from "@/components/ui/card"
+import { TeamCoverCard } from "@/components/team-cover-card"
 import { EmptyState } from "@/components/ui/empty-state"
 import { getCountryFlag, getCountryDisplayName } from "@/lib/country-flags"
 import type { TeamListItem } from "@/lib/supabase/team-queries"
-
-function TeamListing({ team }: { team: TeamListItem }) {
-  return (
-    <Link
-      href={`/teams/${team.slug}`}
-      className={cn("group block h-full", focusRing)}
-    >
-      <Card variant="interactive" className="flex h-full items-center gap-3 p-2.5 sm:flex-col sm:items-stretch sm:gap-0 sm:p-0">
-        {team.logo_url ? (
-          <div className="relative aspect-square size-16 shrink-0 overflow-hidden rounded-md sm:size-auto sm:aspect-video sm:rounded-none">
-            <Image
-              src={team.logo_url}
-              alt={team.name}
-              fill
-              className="object-contain p-4 transition-transform duration-moderate ease-default group-hover:scale-[1.02] sm:p-6"
-            />
-          </div>
-        ) : (
-          <div className="flex aspect-square size-16 shrink-0 items-center justify-center rounded-md bg-background-secondary sm:size-auto sm:aspect-video sm:rounded-none">
-            <Users className="size-6 text-text-muted sm:size-8" aria-hidden="true" />
-          </div>
-        )}
-        <div className="flex min-w-0 flex-1 flex-col gap-0.5 sm:gap-1 sm:p-4">
-          <h3 className="text-body font-semibold text-text-primary line-clamp-1 sm:text-h4 sm:line-clamp-none">
-            {team.name}
-          </h3>
-          <p className="text-caption text-text-muted">{team.short_name}</p>
-        </div>
-      </Card>
-    </Link>
-  )
-}
 
 function CountrySectionHeader({ country }: { country: string }) {
   const flag = getCountryFlag(country)
@@ -146,7 +111,19 @@ export function TeamsGrid({
               <CountrySectionHeader country={country} />
               <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
                 {countryTeams.map((team) => (
-                  <TeamListing key={team.id} team={team} />
+                  <TeamCoverCard
+                    key={team.id}
+                    slug={team.slug}
+                    name={team.name}
+                    shortName={team.short_name}
+                    logoUrl={team.logo_url}
+                    city={team.city}
+                    country={team.country}
+                    leagues={team.leagues}
+                    primaryColor={team.primary_color}
+                    secondaryColor={team.secondary_color}
+                    compact
+                  />
                 ))}
               </div>
             </section>

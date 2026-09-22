@@ -430,7 +430,8 @@ export function deriveMatchSlug(
 
 // ─── Format Mapping ──────────────────────────────────────────────────────
 
-export function mapFormat(cricsheetType: string | undefined): "T20" | "ODI" {
+export function mapFormat(cricsheetType: string | undefined, ballsPerOver?: number): "T20" | "ODI" | "100b" {
+  if (ballsPerOver === 5) return "100b"
   if (!cricsheetType) return "T20"
   const t = cricsheetType.toUpperCase()
   if (t === "ODI" || t === "ODM") return "ODI"
@@ -444,7 +445,7 @@ export function inferCompetitionType(eventName: string | undefined): "league" | 
   const lower = eventName.toLowerCase()
   if (lower.includes("premier league") || lower.includes("ipl") ||
       lower.includes("bbl") || lower.includes("psl") || lower.includes("cpl") ||
-      lower.includes("major league cricket"))
+      lower.includes("major league cricket") || lower.includes("the hundred"))
     return "league"
   if (lower.includes("series") || lower.includes("tour") || lower.includes("tri"))
     return "bilateral_series"

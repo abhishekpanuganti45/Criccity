@@ -39,8 +39,33 @@ interface SeasonOption {
   dates: string | null
 }
 
+const LEAGUE_COLORS: Record<string, string> = {
+  sa20: "#00A651",
+  ilt20: "#1B5EB8",
+  lpl: "#E31837",
+  mlc: "#002B5C",
+  npl: "#003DA5",
+  "european-t20-premier-league": "#0055A4",
+  "the-hundred": "#6B2D8B",
+}
+
+function lighten(hex: string, amount: number): string {
+  const r = Math.min(255, parseInt(hex.slice(1, 3), 16) + amount)
+  const g = Math.min(255, parseInt(hex.slice(3, 5), 16) + amount)
+  const b = Math.min(255, parseInt(hex.slice(5, 7), 16) + amount)
+  return `#${r.toString(16).padStart(2, "0")}${g.toString(16).padStart(2, "0")}${b.toString(16).padStart(2, "0")}`
+}
+
+function darken(hex: string, amount: number): string {
+  const r = Math.max(0, parseInt(hex.slice(1, 3), 16) - amount)
+  const g = Math.max(0, parseInt(hex.slice(3, 5), 16) - amount)
+  const b = Math.max(0, parseInt(hex.slice(5, 7), 16) - amount)
+  return `#${r.toString(16).padStart(2, "0")}${g.toString(16).padStart(2, "0")}${b.toString(16).padStart(2, "0")}`
+}
+
 interface Props {
   leagueName: string
+  leagueSlug?: string
   seasonLabel: string
   seasonSlug: string
   seasonDates: string | null
@@ -51,6 +76,7 @@ interface Props {
 
 export function LeaguePinnedHeader({
   leagueName,
+  leagueSlug,
   seasonLabel,
   seasonSlug,
   seasonDates,
@@ -111,6 +137,11 @@ export function LeaguePinnedHeader({
 
   const displayName = effectiveLabel ? `${leagueName} ${effectiveLabel.match(/\d{4}(?:\/\d{2,4})?/)?.[0] ?? ""}`.trim() : leagueName
 
+  const base = LEAGUE_COLORS[leagueSlug ?? ""] ?? "#374151"
+  const light = lighten(base, 30)
+  const dark = darken(base, 50)
+  const headerBg = `linear-gradient(135deg, ${light} 0%, ${base} 50%, ${dark} 100%)`
+
   const seasonlessSegments = new Set(["/history", "/head-to-head"])
 
   // Detect match detail pages: /leagues/{slug}/matches/{season}/{match-slug}[/scorecard]
@@ -159,8 +190,8 @@ export function LeaguePinnedHeader({
     <>
       <div
         ref={headerRef}
-        className="fixed inset-x-0 top-0 z-[60] bg-background"
-        style={{ paddingTop: "env(safe-area-inset-top, 0px)" }}
+        className="fixed inset-x-0 top-0 z-[60]"
+        style={{ paddingTop: "env(safe-area-inset-top, 0px)", background: headerBg }}
       >
         {/* Row 1: back + rank */}
         <Container>
@@ -168,7 +199,7 @@ export function LeaguePinnedHeader({
             <button
               onClick={() => router.back()}
               className={cn(
-                "inline-flex items-center gap-1 text-caption font-medium text-text-muted transition-colors hover:text-text-primary",
+                "inline-flex items-center gap-1 text-caption font-medium text-white/70 transition-colors hover:text-white",
                 focusRing
               )}
             >
@@ -188,12 +219,12 @@ export function LeaguePinnedHeader({
         {/* Row 2: title + date + season selector */}
         <Container>
           <div className="pb-3 pt-1">
-            <h1 className="text-h3 font-bold tracking-tight text-text-primary sm:text-h2">
+            <h1 className="text-h3 font-bold tracking-tight text-white sm:text-h2">
               {displayName}
             </h1>
             <div className="mt-1 flex items-center gap-3">
               {effectiveDates && (
-                <div className="flex items-center gap-1.5 text-body-sm text-text-secondary">
+                <div className="flex items-center gap-1.5 text-body-sm text-white/80">
                   <Calendar className="size-3.5" />
                   <span>{effectiveDates}</span>
                 </div>
@@ -222,7 +253,7 @@ export function LeaguePinnedHeader({
                       }
                     }}
                     className={cn(
-                      "appearance-none cursor-pointer rounded-full border border-border bg-surface py-0.5 pl-2.5 pr-6 text-xs font-semibold tabular-nums text-text-primary transition-colors hover:bg-surface-hover",
+                      "appearance-none cursor-pointer rounded-full border border-white/30 bg-white/15 py-0.5 pl-2.5 pr-6 text-xs font-semibold tabular-nums text-white backdrop-blur-sm transition-colors hover:bg-white/25",
                       focusRing
                     )}
                   >
@@ -232,7 +263,7 @@ export function LeaguePinnedHeader({
                       </option>
                     ))}
                   </select>
-                  <ChevronDown className="pointer-events-none absolute right-1.5 top-1/2 size-3 -translate-y-1/2 text-text-muted" />
+                  <ChevronDown className="pointer-events-none absolute right-1.5 top-1/2 size-3 -translate-y-1/2 text-white/70" />
                 </div>
               )}
             </div>
@@ -257,13 +288,13 @@ export function LeaguePinnedHeader({
                     data-active={active || undefined}
                     className={cn(
                       "relative flex h-10 shrink-0 items-center whitespace-nowrap px-3 text-nav font-medium transition-colors duration-fast ease-default",
-                      active ? "text-brand" : "text-text-secondary hover:text-text-primary",
+                      active ? "text-white" : "text-white/60 hover:text-white/90",
                       focusRing
                     )}
                   >
                     {tab.label}
                     {active && (
-                      <span className="absolute inset-x-0 bottom-0 h-0.5 rounded-full bg-brand" />
+                      <span className="absolute inset-x-0 bottom-0 h-0.5 rounded-full bg-white" />
                     )}
                   </Link>
                 )

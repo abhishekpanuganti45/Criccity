@@ -2,7 +2,9 @@ import Navbar from "@/components/navbar"
 import Footer from "@/components/footer"
 import Link from "next/link"
 import Image from "next/image"
-import { ArrowRight, Trophy, Users, MapPin, Newspaper, BookOpen, BarChart3, Cake, TrendingUp, Globe, CalendarDays, HelpCircle, Medal } from "lucide-react"
+import { ArrowRight, Trophy, Users, MapPin, Newspaper, BookOpen, BarChart3, Cake, TrendingUp, Globe, CalendarDays, HelpCircle, Medal, ChevronRight } from "lucide-react"
+import { LeagueCoverCard } from "@/components/league-cover-card"
+import { TeamCoverCard } from "@/components/team-cover-card"
 import { PageWrapper } from "@/components/layout/page-wrapper"
 import { Container } from "@/components/layout/container"
 import { Section } from "@/components/layout/section"
@@ -80,6 +82,29 @@ const features = [
   },
 ]
 
+function pickDiverseTeams(teams: Awaited<ReturnType<typeof getAllTeams>>, count: number) {
+  const byLeague = new Map<string, typeof teams>()
+  for (const t of teams) {
+    const league = t.leagues[0] ?? "other"
+    if (!byLeague.has(league)) byLeague.set(league, [])
+    byLeague.get(league)!.push(t)
+  }
+  const picked: typeof teams = []
+  const leagueKeys = Array.from(byLeague.keys())
+  let round = 0
+  while (picked.length < count && round < 10) {
+    for (const key of leagueKeys) {
+      const pool = byLeague.get(key)!
+      if (round < pool.length) {
+        picked.push(pool[round])
+        if (picked.length >= count) break
+      }
+    }
+    round++
+  }
+  return picked
+}
+
 export const revalidate = 86400
 
 export default async function HomePage() {
@@ -95,7 +120,7 @@ export default async function HomePage() {
       <Navbar />
 
       {/* Hero */}
-      <Section className="py-16 md:py-24">
+      <Section className="!pt-2 pb-8 md:!pt-24 md:pb-24">
         <Container className="text-center">
           <span className="inline-flex items-center rounded-full border border-border bg-brand-subtle px-4 py-1.5 text-overline font-semibold uppercase tracking-widest text-text-secondary">
             Your home for cricket
@@ -129,26 +154,31 @@ export default async function HomePage() {
               View Features
             </a>
           </div>
-          {/* Quick Nav */}
-          <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
-            {[
-              { label: "Leagues", href: "/leagues", icon: Trophy },
-              { label: "Teams", href: "/teams", icon: Users },
-              { label: "Venues", href: "/venues", icon: MapPin },
-              { label: "News", href: "/news", icon: Newspaper },
-              { label: "Blog", href: "/blog", icon: BookOpen },
-            ].map((item) => (
-              <Link
-                key={item.label}
-                href={item.href}
-                className={cn("group block", focusRing)}
-              >
-                <Card variant="interactive" className="flex size-20 flex-col items-center justify-center gap-1.5 p-2 sm:size-24">
-                  <item.icon className="size-5 text-brand sm:size-6" aria-hidden="true" />
-                  <span className="text-caption font-semibold text-text-primary sm:text-body-sm">{item.label}</span>
-                </Card>
-              </Link>
-            ))}
+          {/* Quick Nav — BigBasket-style pills */}
+          <div className="mt-10 flex justify-center">
+            <div className="flex gap-2.5 overflow-x-auto px-1 pb-1 scrollbar-hide sm:gap-3">
+              {[
+                { label: "Leagues", href: "/leagues", icon: Trophy, bg: "bg-blue-600", hoverBg: "hover:bg-blue-700" },
+                { label: "Teams", href: "/teams", icon: Users, bg: "bg-emerald-600", hoverBg: "hover:bg-emerald-700" },
+                { label: "Venues", href: "/venues", icon: MapPin, bg: "bg-violet-600", hoverBg: "hover:bg-violet-700" },
+                { label: "News", href: "/news", icon: Newspaper, bg: "bg-amber-500", hoverBg: "hover:bg-amber-600" },
+                { label: "Blog", href: "/blog", icon: BookOpen, bg: "bg-rose-600", hoverBg: "hover:bg-rose-700" },
+              ].map((item) => (
+                <Link
+                  key={item.label}
+                  href={item.href}
+                  className={cn(
+                    "group flex shrink-0 items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-all duration-200 ease-out hover:shadow-md hover:scale-[1.03] active:scale-[0.97]",
+                    item.bg,
+                    item.hoverBg,
+                    focusRing,
+                  )}
+                >
+                  <item.icon className="size-4 sm:size-[18px]" aria-hidden="true" />
+                  <span>{item.label}</span>
+                </Link>
+              ))}
+            </div>
           </div>
         </Container>
       </Section>
@@ -165,7 +195,7 @@ export default async function HomePage() {
             </h2>
           </div>
 
-          {/* Leagues row */}
+          {/* Leagues grid — BigBasket-style cover cards */}
           {leagues.length > 0 && (
             <div className="mt-10">
               <div className="flex items-center justify-between gap-4">
@@ -184,36 +214,16 @@ export default async function HomePage() {
                   <ArrowRight className="size-3.5" aria-hidden="true" />
                 </Link>
               </div>
-              <div className="mt-4 flex gap-3 overflow-x-auto pb-2 scrollbar-hide">
+              <div className="mt-4 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
                 {leagues.map((league) => (
-                  <Link
+                  <LeagueCoverCard
                     key={league.id}
-                    href={`/leagues/${league.slug}`}
-                    className={cn("group block shrink-0", focusRing)}
-                  >
-                    <Card variant="interactive" className="flex w-72 items-center gap-3 p-2.5 sm:w-80">
-                      {league.logo_url ? (
-                        <div className="relative aspect-square size-16 shrink-0 overflow-hidden rounded-md">
-                          <Image
-                            src={league.logo_url}
-                            alt={league.name}
-                            fill
-                            className="object-contain p-4 transition-transform duration-moderate ease-default group-hover:scale-[1.02]"
-                          />
-                        </div>
-                      ) : (
-                        <div className="flex aspect-square size-16 shrink-0 items-center justify-center rounded-md bg-background-secondary">
-                          <Trophy className="size-6 text-text-muted" aria-hidden="true" />
-                        </div>
-                      )}
-                      <div className="flex min-w-0 flex-1 flex-col gap-0.5">
-                        <span className="text-body font-semibold text-text-primary line-clamp-1">{league.name}</span>
-                        {league.country && (
-                          <span className="text-caption text-text-muted">{league.country}</span>
-                        )}
-                      </div>
-                    </Card>
-                  </Link>
+                    slug={league.slug}
+                    name={league.name}
+                    shortName={league.short_name ?? league.slug.toUpperCase()}
+                    country={league.country}
+                    format={league.format}
+                  />
                 ))}
               </div>
             </div>
@@ -238,34 +248,20 @@ export default async function HomePage() {
                   <ArrowRight className="size-3.5" aria-hidden="true" />
                 </Link>
               </div>
-              <div className="mt-4 flex gap-3 overflow-x-auto pb-2 scrollbar-hide">
-                {teams.slice(0, 12).map((team) => (
-                  <Link
+              <div className="mt-4 grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 lg:grid-cols-4">
+                {pickDiverseTeams(teams, 12).map((team) => (
+                  <TeamCoverCard
                     key={team.id}
-                    href={`/teams/${team.slug}`}
-                    className={cn("group block shrink-0", focusRing)}
-                  >
-                    <Card variant="interactive" className="flex w-72 items-center gap-3 p-2.5 sm:w-80">
-                      {team.logo_url ? (
-                        <div className="relative aspect-square size-16 shrink-0 overflow-hidden rounded-md">
-                          <Image
-                            src={team.logo_url}
-                            alt={team.name}
-                            fill
-                            className="object-contain p-4 transition-transform duration-moderate ease-default group-hover:scale-[1.02]"
-                          />
-                        </div>
-                      ) : (
-                        <div className="flex aspect-square size-16 shrink-0 items-center justify-center rounded-md bg-background-secondary">
-                          <Users className="size-6 text-text-muted" aria-hidden="true" />
-                        </div>
-                      )}
-                      <div className="flex min-w-0 flex-1 flex-col gap-0.5">
-                        <span className="text-body font-semibold text-text-primary line-clamp-1">{team.name}</span>
-                        <span className="text-caption text-text-muted">{team.short_name}</span>
-                      </div>
-                    </Card>
-                  </Link>
+                    slug={team.slug}
+                    name={team.name}
+                    shortName={team.short_name}
+                    logoUrl={team.logo_url}
+                    city={team.city}
+                    country={team.country}
+                    leagues={team.leagues}
+                    primaryColor={team.primary_color}
+                    secondaryColor={team.secondary_color}
+                  />
                 ))}
               </div>
             </div>

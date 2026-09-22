@@ -91,6 +91,8 @@ export interface TeamListItem {
   country: string | null
   home_venue_name: string | null
   leagues: string[]
+  primary_color: string | null
+  secondary_color: string | null
 }
 
 export const getAllTeams = unstable_cache(
@@ -98,7 +100,7 @@ export const getAllTeams = unstable_cache(
     const supabase = createServerClient()
 
     const [teamsResult, seasonTeamsResult, matchVenueResult] = await Promise.all([
-      supabase.from("teams").select("id, slug, name, short_name, logo_url, home_venue_id, country, city").order("name"),
+      supabase.from("teams").select("id, slug, name, short_name, logo_url, home_venue_id, country, city, primary_color, secondary_color").order("name"),
       supabase.from("season_teams").select("team_id, season:seasons!season_id(league:leagues!league_id(name, country))"),
       supabase.from("matches").select("team_a_id, team_b_id, venue:venues!venue_id(country)"),
     ])
@@ -177,6 +179,8 @@ export const getAllTeams = unstable_cache(
         country: deriveCountry(teamId, row),
         home_venue_name: venue?.name ?? null,
         leagues: Array.from(leagueMap.get(teamId) ?? []),
+        primary_color: (row.primary_color as string) ?? null,
+        secondary_color: (row.secondary_color as string) ?? null,
       }
     })
   },

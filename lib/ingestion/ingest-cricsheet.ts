@@ -155,7 +155,7 @@ function collectReferenceData(files: CricsheetJSON[]): CollectedData {
     if (eventName) {
       data.leagues.set(eventName, {
         name: eventName,
-        format: mapFormat(info.match_type),
+        format: mapFormat(info.match_type, (info as Record<string, unknown>).balls_per_over as number | undefined),
         competitionType: inferCompetitionType(eventName),
       })
     }
@@ -611,7 +611,7 @@ async function processFile(
   const toss = info.toss
   const outcome = info.outcome
   const officials = info.officials
-  const format = mapFormat(info.match_type)
+  const format = mapFormat(info.match_type, (info as Record<string, unknown>).balls_per_over as number | undefined)
 
   let winnerId: string | null = null
   let winByRuns: number | null = null
@@ -782,6 +782,7 @@ async function processFile(
       }
     }
 
+    const bpo = (info as Record<string, unknown>).balls_per_over as number ?? 6
     const inningsRow: Record<string, unknown> = {
       match_id: matchId,
       innings_number: inningsNumber,
@@ -793,6 +794,7 @@ async function processFile(
       wides, no_balls: noBalls, byes, leg_byes: legByes,
       penalty_runs: penaltyRuns,
       is_super_over: isSuperOver,
+      balls_per_over: bpo,
     }
 
     // DLS / revised target

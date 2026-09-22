@@ -62,6 +62,7 @@ export default async function LeagueLayout({
     <PageWrapper>
       <LeaguePinnedHeader
         leagueName={league.name}
+        leagueSlug={league.slug}
         seasonLabel={currentSeason?.label ?? ""}
         seasonDates={
           currentSeason?.start_date

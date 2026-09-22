@@ -61,7 +61,7 @@ export default async function TeamsPage() {
   return (
     <PageWrapper>
       <Navbar />
-      <Section>
+      <Section className="!pt-2 md:!pt-12">
         <Container>
           <h1 className="mb-8 flex items-center justify-center gap-0 text-h2 font-bold tracking-tight text-text-primary">Cricket Teams <span aria-hidden="true">🌍</span></h1>
           <Suspense fallback={<TeamsLoadingSkeleton />}>

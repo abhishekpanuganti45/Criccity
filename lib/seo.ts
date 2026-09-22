@@ -6,10 +6,11 @@ export interface BreadcrumbEntry {
 }
 
 export function breadcrumbJsonLd(items: BreadcrumbEntry[]) {
+  const filtered = items.filter((item, i) => i === items.length - 1 || item.href)
   return {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
-    itemListElement: items.map((item, i) => ({
+    itemListElement: filtered.map((item, i) => ({
       "@type": "ListItem",
       position: i + 1,
       name: item.name,

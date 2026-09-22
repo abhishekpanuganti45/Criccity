@@ -46,7 +46,7 @@ export default async function NewsPage() {
   return (
     <PageWrapper>
       <Navbar />
-      <Section>
+      <Section className="!pt-2 md:!pt-12">
         <Container>
           <h1 className="text-h1 font-bold text-text-primary">News</h1>
           <p className="mt-2 text-body text-text-secondary">

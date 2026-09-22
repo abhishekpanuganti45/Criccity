@@ -74,6 +74,7 @@ async function generateForInnings(
   cache: EntityCache,
   inningsId: string,
   dryRun: boolean,
+  matchBpo?: number,
 ): Promise<{ battingCount: number; bowlingCount: number }> {
   // Fetch deliveries for this innings
   const { data: deliveries, error } = await db
@@ -222,7 +223,7 @@ async function generateForInnings(
       if (!b) continue
       let maidens = 0
       for (const [, ov] of overs) {
-        if (ov.legalBalls >= 6 && ov.runs === 0) maidens++
+        if (ov.legalBalls >= (matchBpo ?? 6) && ov.runs === 0) maidens++
       }
       b.maidens = maidens
     }
@@ -265,6 +266,7 @@ async function generateForInnings(
       maidens: b.maidens,
       runs_conceded: b.runsConceded,
       wickets: b.wickets,
+      balls_per_over: matchBpo ?? 6,
     }))
 
   if (bowlingRows.length > 0 && !dryRun) {
@@ -307,21 +309,31 @@ async function main() {
 
   log.section(`Generate Scorecards${dryRun ? " [DRY RUN]" : ""}`)
 
-  // Find innings that have deliveries
-  let query = db
-    .from("innings")
-    .select("id, match_id, innings_number")
-
-  if (specificMatchId) {
-    query = query.eq("match_id", specificMatchId)
+  // Find innings that have deliveries (paginate past Supabase 1000-row default)
+  const allInnings: Array<{ id: string; match_id: string; innings_number: number; balls_per_over: number | null }> = []
+  const PAGE = 1000
+  let from = 0
+  while (true) {
+    let query = db
+      .from("innings")
+      .select("id, match_id, innings_number, balls_per_over")
+    if (specificMatchId) {
+      query = query.eq("match_id", specificMatchId)
+    }
+    const { data, error: innErr } = await query
+      .order("match_id")
+      .order("innings_number")
+      .range(from, from + PAGE - 1)
+    if (innErr) {
+      log.error(`Fetch innings: ${innErr.message}`)
+      process.exit(1)
+    }
+    if (!data || data.length === 0) break
+    allInnings.push(...data)
+    if (data.length < PAGE) break
+    from += PAGE
   }
-
-  const { data: inningsRows, error: innErr } = await query.order("match_id").order("innings_number")
-
-  if (innErr) {
-    log.error(`Fetch innings: ${innErr.message}`)
-    process.exit(1)
-  }
+  const inningsRows = allInnings
 
   let totalBatting = 0
   let totalBowling = 0
@@ -338,7 +350,7 @@ async function main() {
 
     log.info(`Innings ${inn.innings_number} of match ${inn.match_id} (${count} deliveries)`)
 
-    const { battingCount, bowlingCount } = await generateForInnings(db, cache, inn.id, dryRun)
+    const { battingCount, bowlingCount } = await generateForInnings(db, cache, inn.id, dryRun, inn.balls_per_over ?? 6)
     totalBatting += battingCount
     totalBowling += bowlingCount
     processedInnings++
