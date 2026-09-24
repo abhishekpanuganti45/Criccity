@@ -262,7 +262,7 @@ export function LeaguePinnedHeader({
                 </div>
               )}
               {seasons.length > 0 && (
-                <div className="relative" ref={seasonRef}>
+                <div className="relative ml-auto" ref={seasonRef}>
                   <button
                     type="button"
                     onClick={() => setSeasonOpen((v) => !v)}
@@ -274,7 +274,10 @@ export function LeaguePinnedHeader({
                   </button>
 
                   {seasonOpen && (
-                    <div className="absolute right-0 top-full z-[80] mt-1.5 min-w-[10rem] overflow-hidden rounded-lg border border-white/20 bg-white/15 shadow-lg backdrop-blur-xl">
+                    <div
+                      className="absolute right-0 top-full z-[80] mt-1.5 min-w-[10rem] overflow-hidden rounded-lg border border-white/15 shadow-lg backdrop-blur-xl"
+                      style={{ backgroundColor: darken(base, 30) + "e6" }}
+                    >
                       {seasons.map((s) => {
                         const selected = s.slug === effectiveSlug
                         return (
