@@ -14,7 +14,7 @@ export function PageWrapper({
     <main
       id="main-content"
       className={cn(
-        "flex min-h-screen flex-col bg-background text-text-primary",
+        "flex min-h-screen flex-col bg-background text-text-primary pb-16 lg:pb-0",
         className
       )}
       {...props}

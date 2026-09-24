@@ -327,8 +327,6 @@ export default function Navbar() {
         })}
       </nav>
 
-      {/* Bottom padding spacer for fixed bottom nav */}
-      <div className="h-16 lg:hidden" />
     </>
   )
 }
