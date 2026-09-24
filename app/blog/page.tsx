@@ -42,7 +42,7 @@ export default function BlogPage() {
     <PageWrapper>
       <Navbar />
 
-      <Section className="flex-1 py-12">
+      <Section className="flex-1 pt-4 pb-12 md:pt-12">
         <Container className="max-w-5xl">
           {posts.length === 0 ? (
             <EmptyState

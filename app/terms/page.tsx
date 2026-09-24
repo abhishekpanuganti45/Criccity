@@ -42,7 +42,7 @@ export default function TermsOfUsePage() {
       />
       <Navbar />
 
-      <article className="flex-1 mx-auto max-w-3xl w-full px-4 py-12 sm:px-6 lg:px-8">
+      <article className="flex-1 mx-auto max-w-3xl w-full px-4 pt-4 pb-12 sm:px-6 md:pt-12 lg:px-8">
         <h1 className="text-h2 font-bold text-text-primary mb-2 text-center">Terms of Use</h1>
         <p className="text-text-muted text-sm mb-10 text-center">Last Updated: August 28, 2026</p>
 

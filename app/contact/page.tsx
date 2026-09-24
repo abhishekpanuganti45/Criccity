@@ -44,7 +44,7 @@ export default function ContactPage() {
       />
       <Navbar />
 
-      <article className="flex-1 mx-auto max-w-3xl w-full px-4 py-12 sm:px-6 lg:px-8">
+      <article className="flex-1 mx-auto max-w-3xl w-full px-4 pt-4 pb-12 sm:px-6 md:pt-12 lg:px-8">
         <h1 className="text-h2 font-bold text-text-primary mb-2 text-center">Contact Us</h1>
         <p className="text-text-secondary leading-relaxed mb-10 text-center">
           Have a question, found an error, or want to get in touch? We&apos;d like to hear from you.
