@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react"
 import Link from "next/link"
 import { useRouter, usePathname, useSearchParams } from "next/navigation"
-import { Calendar, ChevronDown, ArrowLeft } from "lucide-react"
+import { Calendar, ChevronDown, ArrowLeft, Check } from "lucide-react"
 import { cn, focusRing } from "@/lib/utils"
 import { Container } from "@/components/layout/container"
 
@@ -90,6 +90,8 @@ export function LeaguePinnedHeader({
   const headerRef = useRef<HTMLDivElement>(null)
   const navRef = useRef<HTMLElement>(null)
   const [height, setHeight] = useState(180)
+  const [seasonOpen, setSeasonOpen] = useState(false)
+  const seasonRef = useRef<HTMLDivElement>(null)
 
   // On the overview page, the season can be overridden via ?season= query param
   const seasonOverride = searchParams.get("season")
@@ -134,6 +136,36 @@ export function LeaguePinnedHeader({
       clearTimeout(timer)
     }
   }, [pathname, scrollToActive])
+
+  useEffect(() => {
+    if (!seasonOpen) return
+    function handleClick(e: MouseEvent) {
+      if (seasonRef.current && !seasonRef.current.contains(e.target as Node)) {
+        setSeasonOpen(false)
+      }
+    }
+    document.addEventListener("mousedown", handleClick)
+    return () => document.removeEventListener("mousedown", handleClick)
+  }, [seasonOpen])
+
+  function navigateToSeason(selected: string) {
+    setSeasonOpen(false)
+    const rest = pathname.replace(basePath, "").replace(/^\//, "")
+    const section = rest.split("/")[0]
+    if (!section || section === "") {
+      router.push(`${basePath}?season=${selected}`)
+    } else if (seasonlessSegments.has(`/${section}`)) {
+      router.push(`${basePath}/${section}`)
+    } else if (section === "stats") {
+      const parts = rest.split("/")
+      const statSlug = parts.length >= 3 ? parts[1] : null
+      router.push(statSlug
+        ? `${basePath}/stats/${statSlug}/${selected}`
+        : `${basePath}/stats/${selected}`)
+    } else {
+      router.push(`${basePath}/${section}/${selected}`)
+    }
+  }
 
   const displayName = effectiveLabel ? `${leagueName} ${effectiveLabel.match(/\d{4}(?:\/\d{2,4})?/)?.[0] ?? ""}`.trim() : leagueName
 
@@ -230,40 +262,39 @@ export function LeaguePinnedHeader({
                 </div>
               )}
               {seasons.length > 0 && (
-                <div className="relative">
-                  <select
-                    value={effectiveSlug}
-                    onChange={(e) => {
-                      const selected = e.target.value
-                      const rest = pathname.replace(basePath, "").replace(/^\//, "")
-                      const section = rest.split("/")[0]
-
-                      if (!section || section === "") {
-                        router.push(`${basePath}?season=${selected}`)
-                      } else if (seasonlessSegments.has(`/${section}`)) {
-                        router.push(`${basePath}/${section}`)
-                      } else if (section === "stats") {
-                        const parts = rest.split("/")
-                        const statSlug = parts.length >= 3 ? parts[1] : null
-                        router.push(statSlug
-                          ? `${basePath}/stats/${statSlug}/${selected}`
-                          : `${basePath}/stats/${selected}`)
-                      } else {
-                        router.push(`${basePath}/${section}/${selected}`)
-                      }
-                    }}
-                    className={cn(
-                      "appearance-none cursor-pointer rounded-full border border-white/30 bg-white/15 py-0.5 pl-2.5 pr-6 text-xs font-semibold tabular-nums text-white backdrop-blur-sm transition-colors hover:bg-white/25",
-                      focusRing
-                    )}
+                <div className="relative" ref={seasonRef}>
+                  <button
+                    type="button"
+                    onClick={() => setSeasonOpen((v) => !v)}
+                    style={{ WebkitTapHighlightColor: "transparent" }}
+                    className="inline-flex items-center gap-1 rounded-full border border-white/30 bg-white/15 py-0.5 pl-2.5 pr-1.5 text-xs font-semibold tabular-nums text-white backdrop-blur-sm outline-none"
                   >
-                    {seasons.map((s) => (
-                      <option key={s.slug} value={s.slug}>
-                        {s.label}
-                      </option>
-                    ))}
-                  </select>
-                  <ChevronDown className="pointer-events-none absolute right-1.5 top-1/2 size-3 -translate-y-1/2 text-white/70" />
+                    {seasons.find((s) => s.slug === effectiveSlug)?.label ?? effectiveLabel}
+                    <ChevronDown className={cn("size-3 text-white/70 transition-transform duration-200", seasonOpen && "rotate-180")} />
+                  </button>
+
+                  {seasonOpen && (
+                    <div className="absolute right-0 top-full z-[80] mt-1.5 min-w-[10rem] overflow-hidden rounded-lg border border-white/20 bg-white/15 shadow-lg backdrop-blur-xl">
+                      {seasons.map((s) => {
+                        const selected = s.slug === effectiveSlug
+                        return (
+                          <button
+                            key={s.slug}
+                            type="button"
+                            onClick={() => navigateToSeason(s.slug)}
+                            style={{ WebkitTapHighlightColor: "transparent" }}
+                            className={cn(
+                              "flex w-full items-center gap-2 px-3 py-2 text-left text-xs font-medium tabular-nums text-white/90 transition-colors",
+                              selected ? "bg-white/20 text-white" : "hover:bg-white/10 active:bg-white/10"
+                            )}
+                          >
+                            <span className="flex-1">{s.label}</span>
+                            {selected && <Check className="size-3 text-white" />}
+                          </button>
+                        )
+                      })}
+                    </div>
+                  )}
                 </div>
               )}
             </div>
