@@ -185,7 +185,7 @@ export function ArticleLayout({
   className,
 }: ArticleLayoutProps) {
   return (
-    <article className={cn("mx-auto w-full max-w-3xl px-4 sm:px-6 py-8 md:py-12", className)}>
+    <article className={cn("mx-auto w-full max-w-3xl px-4 sm:px-6 pt-2 pb-8 md:pt-4 md:pb-12", className)}>
       <div className="flex flex-col gap-4">
         {coverImageUrl && (
           <ArticleCover src={coverImageUrl} alt={coverImageAlt ?? title} />

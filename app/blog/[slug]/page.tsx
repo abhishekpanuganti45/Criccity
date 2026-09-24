@@ -67,7 +67,7 @@ export default async function BlogPostPage({ params }: Props) {
     <PageWrapper>
       <Navbar />
 
-      <div className="flex w-full px-4 sm:px-6 pt-4 pb-2">
+      <div className="flex w-full px-4 sm:px-6 pt-2 pb-2">
         <BackButton
           label="Back to Blog"
           fallbackHref="/blog"
