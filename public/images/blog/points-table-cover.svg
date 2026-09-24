@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="630" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#064e3b"/>
+      <stop offset="50%" stop-color="#022c22"/>
+      <stop offset="100%" stop-color="#011a14"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <!-- Table graphic -->
+  <g opacity="0.2">
+    <rect x="700" y="120" width="420" height="380" rx="12" fill="#fff"/>
+    <rect x="700" y="120" width="420" height="50" rx="12" fill="#10b981"/>
+  </g>
+  <!-- NRR formula -->
+  <rect x="700" y="140" width="400" height="50" rx="8" fill="#10b981" opacity="0.35"/>
+  <text x="900" y="172" text-anchor="middle" fill="#fff" font-family="Inter,system-ui,sans-serif" font-size="16" font-weight="700">NRR = Bat RR − Bowl RR</text>
+  <!-- Mock standings rows -->
+  <g opacity="0.55" font-family="Inter,system-ui,sans-serif" font-size="14">
+    <text x="720" y="220" font-weight="700" fill="#34d399">1.</text><text x="745" y="220" fill="#fff" font-weight="600">Team A</text><text x="920" y="220" fill="#fff" font-weight="700">14</text><text x="1000" y="220" fill="#34d399" font-weight="700">+1.245</text>
+    <text x="720" y="270" font-weight="700" fill="#34d399">2.</text><text x="745" y="270" fill="#fff" font-weight="600">Team B</text><text x="920" y="270" fill="#fff" font-weight="700">12</text><text x="1000" y="270" fill="#34d399" font-weight="700">+0.882</text>
+    <text x="720" y="320" font-weight="700" fill="#fbbf24">3.</text><text x="745" y="320" fill="#fff" font-weight="600">Team C</text><text x="920" y="320" fill="#fff" font-weight="700">12</text><text x="1000" y="320" fill="#fbbf24" font-weight="700">+0.341</text>
+    <text x="720" y="370" font-weight="700" fill="#fbbf24">4.</text><text x="745" y="370" fill="#fff" font-weight="600">Team D</text><text x="920" y="370" fill="#fff" font-weight="700">10</text><text x="1000" y="370" fill="#f87171" font-weight="700">-0.156</text>
+    <text x="720" y="420" font-weight="700" fill="#94a3b8">5.</text><text x="745" y="420" fill="#fff" font-weight="600">Team E</text><text x="920" y="420" fill="#fff" font-weight="700">8</text><text x="1000" y="420" fill="#f87171" font-weight="700">-0.920</text>
+    <text x="720" y="470" font-weight="700" fill="#94a3b8">6.</text><text x="745" y="470" fill="#fff" font-weight="600">Team F</text><text x="920" y="470" fill="#fff" font-weight="700">4</text><text x="1000" y="470" fill="#f87171" font-weight="700">-1.392</text>
+  </g>
+  <!-- Table row lines -->
+  <g opacity="0.1" stroke="#fff" stroke-width="1">
+    <line x1="712" y1="235" x2="1108" y2="235"/><line x1="712" y1="285" x2="1108" y2="285"/>
+    <line x1="712" y1="335" x2="1108" y2="335"/><line x1="712" y1="385" x2="1108" y2="385"/>
+    <line x1="712" y1="435" x2="1108" y2="435"/>
+  </g>
+  <!-- Qualification line -->
+  <line x1="700" y1="340" x2="1100" y2="340" stroke="#fbbf24" stroke-width="2" stroke-dasharray="8 4" opacity="0.6"/>
+  <text x="1105" y="345" fill="#fbbf24" font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="700" opacity="0.8">CUTOFF</text>
+  <!-- Title -->
+  <text x="80" y="240" fill="#fff" font-family="Inter,system-ui,sans-serif" font-size="48" font-weight="800" letter-spacing="-1">Points Tables,</text>
+  <text x="80" y="300" fill="#fff" font-family="Inter,system-ui,sans-serif" font-size="48" font-weight="800" letter-spacing="-1">NRR &amp;</text>
+  <text x="80" y="360" fill="#fff" font-family="Inter,system-ui,sans-serif" font-size="48" font-weight="800" letter-spacing="-1">Tiebreakers</text>
+  <!-- Subtitle -->
+  <text x="80" y="410" fill="#fff" font-family="Inter,system-ui,sans-serif" font-size="20" font-weight="600" opacity="0.85">How qualification is decided in cricket leagues</text>
+  <!-- Accent bar -->
+  <rect x="80" y="440" width="120" height="4" rx="2" fill="#34d399"/>
+  <!-- CricCity branding -->
+  <text x="80" y="560" fill="#fff" font-family="Inter,system-ui,sans-serif" font-size="18" font-weight="700" letter-spacing="2" opacity="0.4">CRICCITY</text>
+</svg>

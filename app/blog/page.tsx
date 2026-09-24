@@ -65,6 +65,7 @@ export default function BlogPage() {
                         alt={post.title}
                         fill
                         className="object-cover transition-transform duration-moderate ease-default group-hover:scale-[1.02]"
+                        {...(post.coverImage.endsWith(".svg") && { unoptimized: true })}
                       />
                     </div>
                   )}

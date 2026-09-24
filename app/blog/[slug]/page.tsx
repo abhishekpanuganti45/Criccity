@@ -27,8 +27,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params
   const meta = getPostMeta(slug)
   if (!meta) return {}
-  const ogImages = meta.coverImage
-    ? [{ url: meta.coverImage.startsWith("http") ? meta.coverImage : `${SITE_URL}${meta.coverImage}`, width: 1200, height: 630, alt: meta.title }]
+  const ogCover = meta.coverImage && !meta.coverImage.endsWith(".svg") ? meta.coverImage : null
+  const ogImages = ogCover
+    ? [{ url: ogCover.startsWith("http") ? ogCover : `${SITE_URL}${ogCover}`, width: 1200, height: 630, alt: meta.title }]
     : undefined
 
   return {

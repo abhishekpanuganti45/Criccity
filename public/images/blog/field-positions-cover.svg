@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="630" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#14532d"/>
+      <stop offset="50%" stop-color="#052e16"/>
+      <stop offset="100%" stop-color="#021a0d"/>
+    </linearGradient>
+    <radialGradient id="field" cx="850" cy="350" r="250" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#22c55e" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#22c55e" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect width="1200" height="630" fill="url(#field)"/>
+  <!-- Cricket field circle -->
+  <circle cx="850" cy="340" r="220" fill="none" stroke="#4ade80" stroke-width="2" opacity="0.3"/>
+  <!-- 30 yard circle -->
+  <circle cx="850" cy="340" r="130" fill="none" stroke="#fff" stroke-width="1.5" opacity="0.2" stroke-dasharray="6 4"/>
+  <!-- Pitch -->
+  <rect x="840" y="300" width="20" height="80" rx="2" fill="#d4a76a" opacity="0.4"/>
+  <!-- Fielder dots with labels -->
+  <g font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="700">
+    <!-- Slip -->
+    <circle cx="870" cy="285" r="6" fill="#f59e0b"/>
+    <text x="887" y="282" fill="#fde68a">Slip</text>
+    <!-- Gully -->
+    <circle cx="915" cy="268" r="6" fill="#f59e0b"/>
+    <text x="927" y="265" fill="#fde68a">Gully</text>
+    <!-- Point -->
+    <circle cx="965" cy="298" r="6" fill="#60a5fa"/>
+    <text x="977" y="295" fill="#93c5fd">Point</text>
+    <!-- Cover -->
+    <circle cx="985" cy="345" r="6" fill="#60a5fa"/>
+    <text x="997" y="342" fill="#93c5fd">Cover</text>
+    <!-- Mid-off -->
+    <circle cx="925" cy="405" r="6" fill="#60a5fa"/>
+    <text x="937" y="410" fill="#93c5fd">Mid-off</text>
+    <!-- Mid-on -->
+    <circle cx="775" cy="405" r="6" fill="#34d399"/>
+    <text x="720" y="410" fill="#6ee7b7">Mid-on</text>
+    <!-- Midwicket -->
+    <circle cx="715" cy="345" r="6" fill="#34d399"/>
+    <text x="645" y="342" fill="#6ee7b7">Midwicket</text>
+    <!-- Square leg -->
+    <circle cx="735" cy="298" r="6" fill="#34d399"/>
+    <text x="672" y="295" fill="#6ee7b7">Sq Leg</text>
+    <!-- Fine leg -->
+    <circle cx="770" cy="195" r="6" fill="#c084fc"/>
+    <text x="710" y="192" fill="#d8b4fe">Fine Leg</text>
+    <!-- Third man -->
+    <circle cx="930" cy="195" r="6" fill="#c084fc"/>
+    <text x="942" y="192" fill="#d8b4fe">3rd Man</text>
+    <!-- Long on -->
+    <circle cx="775" cy="500" r="6" fill="#f87171"/>
+    <text x="725" y="518" fill="#fca5a5">Long On</text>
+    <!-- Long off -->
+    <circle cx="925" cy="500" r="6" fill="#f87171"/>
+    <text x="937" y="518" fill="#fca5a5">Long Off</text>
+    <!-- Deep midwicket -->
+    <circle cx="650" cy="425" r="6" fill="#f87171"/>
+    <text x="575" y="440" fill="#fca5a5">Deep MW</text>
+    <!-- Deep cover -->
+    <circle cx="1050" cy="345" r="6" fill="#f87171"/>
+    <text x="1062" y="342" fill="#fca5a5">Deep Cov</text>
+  </g>
+  <!-- Batter -->
+  <circle cx="850" cy="312" r="7" fill="#fff" opacity="0.8"/>
+  <!-- WK -->
+  <circle cx="850" cy="278" r="6" fill="#fff" opacity="0.6"/>
+  <!-- Legend -->
+  <g font-family="Inter,system-ui,sans-serif" font-size="12" font-weight="700" opacity="0.8">
+    <circle cx="660" cy="575" r="5" fill="#60a5fa"/><text x="672" y="579" fill="#93c5fd">Off side</text>
+    <circle cx="750" cy="575" r="5" fill="#34d399"/><text x="762" y="579" fill="#6ee7b7">Leg side</text>
+    <circle cx="845" cy="575" r="5" fill="#c084fc"/><text x="857" y="579" fill="#d8b4fe">Behind</text>
+    <circle cx="930" cy="575" r="5" fill="#f87171"/><text x="942" y="579" fill="#fca5a5">Boundary</text>
+  </g>
+  <!-- Title -->
+  <text x="80" y="220" fill="#fff" font-family="Inter,system-ui,sans-serif" font-size="48" font-weight="800" letter-spacing="-1">Cricket Field</text>
+  <text x="80" y="280" fill="#fff" font-family="Inter,system-ui,sans-serif" font-size="48" font-weight="800" letter-spacing="-1">Positions</text>
+  <text x="80" y="340" fill="#fff" font-family="Inter,system-ui,sans-serif" font-size="48" font-weight="800" letter-spacing="-1">Explained</text>
+  <!-- Subtitle -->
+  <text x="80" y="395" fill="#fff" font-family="Inter,system-ui,sans-serif" font-size="20" font-weight="600" opacity="0.85">Every fielding position, role &amp; placement</text>
+  <!-- Accent bar -->
+  <rect x="80" y="420" width="120" height="4" rx="2" fill="#4ade80"/>
+  <!-- CricCity branding -->
+  <text x="80" y="560" fill="#fff" font-family="Inter,system-ui,sans-serif" font-size="18" font-weight="700" letter-spacing="2" opacity="0.4">CRICCITY</text>
+</svg>

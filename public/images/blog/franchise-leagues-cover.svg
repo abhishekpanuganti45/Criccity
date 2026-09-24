@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="630" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#4a1d6e"/>
+      <stop offset="50%" stop-color="#2d1048"/>
+      <stop offset="100%" stop-color="#1a0a2e"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <!-- Auction paddle graphics -->
+  <g opacity="0.12">
+    <rect x="750" y="100" width="80" height="120" rx="8" fill="#fff" transform="rotate(-15 790 160)"/>
+    <rect x="770" y="220" width="20" height="80" rx="4" fill="#fff" transform="rotate(-15 780 260)"/>
+    <rect x="950" y="130" width="80" height="120" rx="8" fill="#fff" transform="rotate(10 990 190)"/>
+    <rect x="970" y="250" width="20" height="80" rx="4" fill="#fff" transform="rotate(10 980 290)"/>
+  </g>
+  <!-- Money/purse graphic -->
+  <g opacity="0.2">
+    <circle cx="900" cy="420" r="100" fill="none" stroke="#fbbf24" stroke-width="2.5"/>
+    <text x="900" y="410" text-anchor="middle" fill="#fbbf24" font-family="Inter,system-ui,sans-serif" font-size="60" font-weight="800">₹</text>
+    <text x="900" y="455" text-anchor="middle" fill="#fbbf24" font-family="Inter,system-ui,sans-serif" font-size="16" font-weight="700">SALARY CAP</text>
+  </g>
+  <!-- League badges row -->
+  <g font-family="Inter,system-ui,sans-serif" font-size="13" font-weight="800">
+    <rect x="700" y="150" width="60" height="32" rx="6" fill="#0051A8" opacity="0.8"/>
+    <text x="730" y="172" text-anchor="middle" fill="#fff">IPL</text>
+    <rect x="775" y="150" width="70" height="32" rx="6" fill="#00A651" opacity="0.8"/>
+    <text x="810" y="172" text-anchor="middle" fill="#fff">SA20</text>
+    <rect x="860" y="150" width="60" height="32" rx="6" fill="#00843D" opacity="0.8"/>
+    <text x="890" y="172" text-anchor="middle" fill="#fff">PSL</text>
+    <rect x="935" y="150" width="60" height="32" rx="6" fill="#E31837" opacity="0.8"/>
+    <text x="965" y="172" text-anchor="middle" fill="#fff">BBL</text>
+    <rect x="1010" y="150" width="65" height="32" rx="6" fill="#F7B731" opacity="0.8"/>
+    <text x="1042" y="172" text-anchor="middle" fill="#1a0a2e">CPL</text>
+    <rect x="1090" y="150" width="70" height="32" rx="6" fill="#6B2D8B" opacity="0.8"/>
+    <text x="1125" y="172" text-anchor="middle" fill="#fff">100</text>
+  </g>
+  <!-- Title -->
+  <text x="80" y="220" fill="#fff" font-family="Inter,system-ui,sans-serif" font-size="48" font-weight="800" letter-spacing="-1">Franchise Cricket</text>
+  <text x="80" y="280" fill="#fff" font-family="Inter,system-ui,sans-serif" font-size="48" font-weight="800" letter-spacing="-1">Leagues: How</text>
+  <text x="80" y="340" fill="#fff" font-family="Inter,system-ui,sans-serif" font-size="48" font-weight="800" letter-spacing="-1">They Work</text>
+  <!-- Subtitle -->
+  <text x="80" y="395" fill="#fff" font-family="Inter,system-ui,sans-serif" font-size="20" font-weight="600" opacity="0.85">Auctions, salary caps, retention &amp; drafts</text>
+  <!-- Accent bar -->
+  <rect x="80" y="420" width="120" height="4" rx="2" fill="#c084fc"/>
+  <!-- Key terms -->
+  <g font-family="Inter,system-ui,sans-serif" font-size="13" font-weight="700">
+    <rect x="80" y="455" width="90" height="30" rx="15" fill="#fff" opacity="0.15"/>
+    <text x="125" y="475" text-anchor="middle" fill="#fff" opacity="0.9">Auction</text>
+    <rect x="185" y="455" width="70" height="30" rx="15" fill="#fff" opacity="0.15"/>
+    <text x="220" y="475" text-anchor="middle" fill="#fff" opacity="0.9">Draft</text>
+    <rect x="270" y="455" width="60" height="30" rx="15" fill="#fff" opacity="0.15"/>
+    <text x="300" y="475" text-anchor="middle" fill="#fff" opacity="0.9">RTM</text>
+    <rect x="345" y="455" width="105" height="30" rx="15" fill="#fff" opacity="0.15"/>
+    <text x="397" y="475" text-anchor="middle" fill="#fff" opacity="0.9">Retention</text>
+    <rect x="465" y="455" width="80" height="30" rx="15" fill="#fff" opacity="0.15"/>
+    <text x="505" y="475" text-anchor="middle" fill="#fff" opacity="0.9">Trade</text>
+  </g>
+  <!-- CricCity branding -->
+  <text x="80" y="560" fill="#fff" font-family="Inter,system-ui,sans-serif" font-size="18" font-weight="700" letter-spacing="2" opacity="0.4">CRICCITY</text>
+</svg>

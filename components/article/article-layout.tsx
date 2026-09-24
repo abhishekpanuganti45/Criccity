@@ -49,6 +49,7 @@ function ArticleCover({
         sizes="(max-width: 768px) 100vw, 720px"
         className="object-cover"
         priority
+        {...(src.endsWith(".svg") && { unoptimized: true })}
       />
     </div>
   )

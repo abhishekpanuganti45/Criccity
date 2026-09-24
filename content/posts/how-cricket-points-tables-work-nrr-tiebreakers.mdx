@@ -1,0 +1,222 @@
+---
+title: "How Cricket Points Tables Work: NRR, Tiebreakers & Qualification Rules Explained"
+description: "Learn how cricket league points tables work, including how Net Run Rate is calculated, what happens when teams are tied on points, and how playoff qualification is decided."
+slug: "how-cricket-points-tables-work-nrr-tiebreakers"
+date: "September 18, 2026"
+category: "Cricket Guide"
+author: "Abhishek Panuganti"
+coverImage: "/images/blog/points-table-cover.svg"
+excerpt: "Every cricket league uses a points table to rank teams, but how exactly is NRR calculated? What breaks a tie? How do teams qualify for playoffs? Here's the complete breakdown."
+tags: ["Points Table", "Net Run Rate", "NRR", "Cricket Rules", "Tiebreakers", "Playoffs"]
+---
+
+Every cricket league — IPL, SA20, BBL, CPL, PSL, or any other franchise tournament — uses a points table to rank teams during the group stage. While wins and losses are straightforward, the tiebreaker system, especially Net Run Rate, confuses even regular cricket fans. This guide explains everything from the basics to the edge cases.
+
+## How Points Are Awarded
+
+Most T20 and ODI leagues follow a standard points system:
+
+| Result | Points |
+|---|---|
+| Win | 2 |
+| Loss | 0 |
+| Tie (before Super Over) | 1 each |
+| No Result (rain/abandonment) | 1 each |
+| Super Over win (after tie) | 2 (winner), 0 (loser) in most leagues |
+
+Some leagues award **bonus points** for specific achievements. For example, the BBL has used a system where teams earn a bonus point for leading at the halfway mark of the second innings.
+
+The **World Test Championship (WTC)** uses a percentage-of-points system, where the points earned are divided by the maximum points available in each series, to account for teams playing different numbers of series.
+
+---
+
+## What Is Net Run Rate (NRR)?
+
+Net Run Rate is the primary tiebreaker when two or more teams finish on equal points. It measures how quickly a team scores relative to how quickly they concede runs across the tournament.
+
+### The Formula
+
+```
+NRR = (Total runs scored ÷ Total overs faced) − (Total runs conceded ÷ Total overs bowled)
+```
+
+In simpler terms:
+
+**NRR = Batting run rate across all matches − Bowling run rate across all matches**
+
+### Worked Example
+
+Imagine a team has played 3 matches:
+
+**Batting:**
+
+| Match | Runs Scored | Overs Faced |
+|---|---|---|
+| Match 1 | 180 | 20 |
+| Match 2 | 165 | 18.4 |
+| Match 3 | 145 | 20 |
+| **Total** | **490** | **58.4** |
+
+18.4 overs = 18 overs and 4 balls = 18.667 overs (since 4 balls = 4/6 of an over)
+
+58.4 overs = 58.667 overs in decimal
+
+**Batting run rate** = 490 ÷ 58.667 = **8.352**
+
+**Bowling:**
+
+| Match | Runs Conceded | Overs Bowled |
+|---|---|---|
+| Match 1 | 170 | 20 |
+| Match 2 | 140 | 17.2 |
+| Match 3 | 155 | 20 |
+| **Total** | **465** | **57.2** |
+
+57.2 overs = 57.333 overs in decimal
+
+**Bowling run rate** = 465 ÷ 57.333 = **8.112**
+
+**NRR** = 8.352 − 8.112 = **+0.240**
+
+A **positive NRR** means the team is scoring faster than they're conceding. A **negative NRR** means the opposite.
+
+### Converting Balls to Decimal Overs
+
+This is where many people get confused. Cricket overs have 6 balls, so the decimal conversion is:
+
+| Balls | Decimal |
+|---|---|
+| 14.1 overs | 14.167 |
+| 14.2 overs | 14.333 |
+| 14.3 overs | 14.500 |
+| 14.4 overs | 14.667 |
+| 14.5 overs | 14.833 |
+| 15.0 overs | 15.000 |
+
+Always divide the remaining balls by 6, not by 10.
+
+---
+
+## How NRR Handles Special Cases
+
+### When a Team Is Bowled Out
+
+If a team is bowled out before completing their full allocation of overs, the **full quota of overs** is used for the NRR calculation — not the actual overs in which they were bowled out.
+
+**Example:** Team A is bowled out for 120 in 16.3 overs in a 20-over match. For NRR purposes, the bowling team's calculation uses **20 overs** (not 16.3), because the batting team consumed their full innings by getting out.
+
+This rule exists to prevent teams from benefiting from bowling out the opposition quickly while the batting team's own collapses would be calculated at their actual overs.
+
+### DLS-Adjusted Matches
+
+In rain-affected matches where DLS is applied, the NRR calculation uses the **revised target and revised overs** as the baseline. The specifics vary slightly by tournament, but the principle is that the adjusted target is treated as the effective total for the innings.
+
+### No Result Matches
+
+Abandoned or no-result matches are **excluded entirely** from NRR calculations. They don't affect the runs scored, runs conceded, or overs faced/bowled tallies.
+
+### Super Over Matches
+
+Most leagues treat the Super Over as a separate tiebreaker — the balls bowled in the Super Over are **not included** in the NRR calculation. Only the main innings count.
+
+---
+
+## The Tiebreaker Hierarchy
+
+When teams finish on equal points, leagues apply tiebreakers in a specific order. While the exact order varies between tournaments, this is the most common hierarchy:
+
+### Standard Tiebreaker Order (Used by Most T20 Leagues)
+
+1. **Points** — highest total wins
+2. **Net Run Rate** — highest NRR among tied teams
+3. **Head-to-head record** — result of matches between the tied teams
+4. **Head-to-head NRR** — NRR in matches between the tied teams only
+5. **Most wins** — total number of wins in the tournament
+6. **Fewer losses** — team with fewer losses ranks higher
+7. **Coin toss or drawing of lots** — last resort
+
+### IPL-Specific Rules
+
+The IPL uses this order:
+1. Points
+2. Net Run Rate
+3. Head-to-head (if only two teams are tied)
+4. If three or more teams are tied, the head-to-head becomes complex — it's evaluated among all tied teams, not just pairwise
+
+### ICC Tournament Rules
+
+ICC events (T20 World Cup, ODI World Cup) typically prioritize:
+1. Points
+2. Net Run Rate
+3. Head-to-head in the group stage
+4. If still tied, the team that finished higher in the most recent ICC rankings at the tournament cutoff date
+
+---
+
+## How Playoff Qualification Works
+
+Most cricket leagues use a variation of two playoff systems:
+
+### Top-4 Playoff System (IPL Model)
+
+Used by IPL, PSL, SA20, and many other leagues:
+
+- **Qualifier 1:** 1st vs 2nd (winner goes to the Final)
+- **Eliminator:** 3rd vs 4th (loser is eliminated)
+- **Qualifier 2:** Loser of Q1 vs Winner of Eliminator (winner goes to the Final)
+- **Final:** Winner of Q1 vs Winner of Q2
+
+This system rewards the top two teams by giving them **two chances** to reach the final, while the third and fourth teams get only one.
+
+### Top-2 Knockout System
+
+Used in smaller leagues or formats with fewer teams:
+
+- Top 2 teams play the final directly
+- Sometimes with a "best of 3" final series
+
+### Round-Robin + Semi-Finals
+
+Used in ICC World Cups and some leagues:
+
+- Teams split into groups, play round-robin within their group
+- Top teams from each group advance to semi-finals or Super 8/Super 6 stages
+- Semi-finals followed by the final
+
+---
+
+## NRR Strategy: Can Teams Manipulate It?
+
+While teams don't usually "play for NRR," there are situations where it matters strategically:
+
+### When NRR Helps
+
+- **Winning big** (by large margins and with overs to spare) boosts NRR
+- **Chasing quickly** improves NRR more than batting first and defending, because the overs faced are fewer
+- **Bowling teams out cheaply** improves the bowling run rate since the full over quota is used
+
+### When NRR Hurts
+
+- **Close losses** don't hurt NRR as much as heavy defeats
+- **Being bowled out cheaply** is the worst scenario — full overs are attributed, and the runs scored are low
+- **Losing while chasing** with many overs remaining doesn't penalize as much as it might seem, because the overs faced are only counted up to the point of the last wicket (unless all out, which uses full quota)
+
+### Real-World Scenario
+
+On the final group stage match day, if two teams are tied on points and one team knows the other's result, the captain might choose to bat aggressively to boost NRR, or might even choose to bowl first (to chase and potentially finish in fewer overs) to maximize the NRR swing.
+
+---
+
+## Quick Reference: NRR Dos and Don'ts
+
+| Scenario | NRR Impact |
+|---|---|
+| Win by large margin batting first | Moderate positive |
+| Win chasing with overs to spare | Strong positive |
+| Bowl opponent out cheaply | Positive (full overs used for opponent) |
+| Lose narrowly | Small negative |
+| Get bowled out cheaply | Strong negative |
+| No result / abandoned | No impact |
+| Super Over | Not included in NRR |
+
+Understanding NRR and tiebreakers turns every match — not just the result but the margin — into a strategic contest. It's what makes the final weeks of any league's group stage so compelling.
