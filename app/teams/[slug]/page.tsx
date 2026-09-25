@@ -24,6 +24,7 @@ import {
   getTeamAchievements,
   getTeamRunnersUp,
   getTeamLeagues,
+  getOtherTeamsInLeagues,
 } from "@/lib/supabase/team-queries"
 
 function IconInstagram({ className }: { className?: string }) {
@@ -159,6 +160,8 @@ export default async function TeamOverviewPage({
     getTeamRunnersUp(team.id),
     getTeamLeagues(team.id),
   ])
+
+  const otherTeams = await getOtherTeamsInLeagues(team.id, leagues.map((l) => l.id))
 
   return (
     <>
@@ -510,6 +513,40 @@ export default async function TeamOverviewPage({
                   <div className="min-w-0 flex-1">
                     <p className="truncate text-body font-semibold text-text-primary">{league.name}</p>
                   </div>
+                  <ArrowRight className="size-4 shrink-0 text-text-muted" />
+                </Link>
+              ))}
+            </div>
+          </Container>
+        </Section>
+      )}
+
+      {/* ═══════ OTHER TEAMS ═══════ */}
+      {otherTeams.length > 0 && (
+        <Section className="py-6 md:py-10">
+          <Container>
+            <SectionHeading title="Other Teams" />
+            <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              {otherTeams.map((t) => (
+                <Link
+                  key={t.id}
+                  href={`/teams/${t.slug}`}
+                  className={cn(
+                    "flex items-center gap-3 rounded-xl border border-border bg-surface p-4 transition-all duration-moderate ease-default hover:border-border-hover hover:bg-surface-hover hover:-translate-y-px",
+                    focusRing
+                  )}
+                >
+                  {t.logo_url ? (
+                    <div className="flex size-8 shrink-0 items-center justify-center overflow-hidden rounded-full">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img src={t.logo_url} alt={t.name} className="size-full object-contain" />
+                    </div>
+                  ) : (
+                    <div className="flex size-8 shrink-0 items-center justify-center rounded-full border border-border bg-background-secondary">
+                      <Shield className="size-4 text-text-muted" />
+                    </div>
+                  )}
+                  <p className="min-w-0 flex-1 truncate text-body font-semibold text-text-primary">{t.name}</p>
                   <ArrowRight className="size-4 shrink-0 text-text-muted" />
                 </Link>
               ))}

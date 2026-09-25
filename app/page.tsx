@@ -16,6 +16,7 @@ import { getLatestPosts } from "@/lib/posts"
 import { getAllLeagues } from "@/lib/supabase/league-queries"
 import { getAllTeams } from "@/lib/supabase/team-queries"
 import { getAllVenues } from "@/lib/supabase/venue-queries"
+import { getPublishedArticles } from "@/lib/supabase/news-queries"
 import type { Metadata } from "next"
 import { SITE_URL, SITE_NAME } from "@/lib/constants"
 
@@ -65,10 +66,11 @@ export const revalidate = 86400
 
 export default async function HomePage() {
   const latestPosts = getLatestPosts(3)
-  const [leagues, teams, venues] = await Promise.all([
+  const [leagues, teams, venues, newsArticles] = await Promise.all([
     getAllLeagues(),
     getAllTeams(),
     getAllVenues(),
+    getPublishedArticles(6),
   ])
 
   return (
@@ -255,6 +257,80 @@ export default async function HomePage() {
         </Section>
       )}
 
+
+      {/* Latest News */}
+      {newsArticles.length > 0 && (
+        <Section>
+          <Container>
+            <div className="flex items-end justify-between gap-4">
+              <div>
+                <span className="text-overline font-semibold uppercase tracking-widest text-text-muted">
+                  Latest updates
+                </span>
+                <h2 className="mt-2 text-h1 font-bold tracking-tight text-text-primary">
+                  News
+                </h2>
+              </div>
+              <Link
+                href="/news"
+                className={cn(
+                  "hidden shrink-0 items-center gap-1.5 sm:inline-flex",
+                  "h-10 rounded-md border border-border bg-transparent px-4 text-button font-medium text-text-primary transition-colors duration-fast ease-default hover:bg-surface-hover active:bg-surface-active",
+                  focusRing
+                )}
+              >
+                View all
+                <ArrowRight className="size-4" aria-hidden="true" />
+              </Link>
+            </div>
+
+            <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              {newsArticles.map((article) => (
+                <Link href={`/news/${article.slug}`} key={article.id} className="group">
+                  <Card variant="interactive" className="flex h-full flex-col overflow-hidden p-0">
+                    {article.cover_image_url && (
+                      <div className="relative h-40 w-full overflow-hidden">
+                        <Image
+                          src={article.cover_image_url}
+                          alt={article.title}
+                          fill
+                          className="object-cover transition-transform duration-moderate ease-default group-hover:scale-[1.02]"
+                        />
+                      </div>
+                    )}
+                    <div className="flex flex-1 flex-col p-4 md:p-5">
+                      {article.category && (
+                        <Badge variant="warning" className="w-fit bg-warning-subtle text-warning-text">
+                          {article.category}
+                        </Badge>
+                      )}
+                      <h3 className="mt-3 flex-1 text-h4 font-semibold text-text-primary">
+                        {article.title}
+                      </h3>
+                      {article.summary && (
+                        <p className="mt-2 line-clamp-2 text-body-sm text-text-muted">{article.summary}</p>
+                      )}
+                    </div>
+                  </Card>
+                </Link>
+              ))}
+            </div>
+
+            <div className="mt-8 text-center sm:hidden">
+              <Link
+                href="/news"
+                className={cn(
+                  "inline-flex h-10 items-center gap-1.5 rounded-md border border-border bg-transparent px-4 text-button font-medium text-text-primary transition-colors duration-fast ease-default hover:bg-surface-hover",
+                  focusRing
+                )}
+              >
+                View all news
+                <ArrowRight className="size-4" aria-hidden="true" />
+              </Link>
+            </div>
+          </Container>
+        </Section>
+      )}
 
       {/* Coming Soon */}
       <Section className="!py-0">

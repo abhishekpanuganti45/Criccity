@@ -528,6 +528,35 @@ export async function getTeamRunnersUp(teamId: string) {
   return (data ?? []) as unknown as Row[]
 }
 
+export async function getOtherTeamsInLeagues(teamId: string, leagueIds: string[]): Promise<{ id: string; slug: string; name: string; short_name: string; logo_url: string | null }[]> {
+  if (leagueIds.length === 0) return []
+  const supabase = createServerClient()
+
+  const { data: seasons } = await supabase
+    .from("seasons")
+    .select("id")
+    .in("league_id", leagueIds)
+
+  const seasonIds = (seasons ?? []).map((s) => (s as { id: string }).id)
+  if (seasonIds.length === 0) return []
+
+  const { data } = await supabase
+    .from("season_teams")
+    .select("team:teams!team_id(id, slug, name, short_name, logo_url)")
+    .in("season_id", seasonIds)
+    .neq("team_id", teamId)
+
+  type Row = { team: { id: string; slug: string; name: string; short_name: string; logo_url: string | null } | null }
+  const rows = (data ?? []) as unknown as Row[]
+  const teamMap = new Map<string, { id: string; slug: string; name: string; short_name: string; logo_url: string | null }>()
+  for (const r of rows) {
+    if (r.team && !teamMap.has(r.team.id)) {
+      teamMap.set(r.team.id, r.team)
+    }
+  }
+  return Array.from(teamMap.values()).sort((a, b) => a.name.localeCompare(b.name))
+}
+
 export async function getTeamLeagues(teamId: string) {
   const supabase = createServerClient()
   const { data } = await supabase
