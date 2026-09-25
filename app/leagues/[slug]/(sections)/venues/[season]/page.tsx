@@ -20,9 +20,9 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug, season } = await params
   const ctx = await getLeagueContext(slug, season)
   if (!ctx) return { title: "League not found | CricCity" }
-  const title = `${ctx.league.name} Venues & Grounds | CricCity`
-  const description = `All venues and grounds hosting ${ctx.league.name} matches on CricCity.`
-  const url = `${SITE_URL}${ctx.basePath}/venues`
+  const title = `${ctx.league.name} Venues & Grounds ${ctx.currentSeason?.label ?? ""} | CricCity`
+  const description = `All venues and grounds hosting ${ctx.league.name} ${ctx.currentSeason?.label ?? ""} matches on CricCity.`
+  const url = `${SITE_URL}${ctx.basePath}/venues/${ctx.currentSeason?.slug ?? ""}`
   return {
     title,
     description,
