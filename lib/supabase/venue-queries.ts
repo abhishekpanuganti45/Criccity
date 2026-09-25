@@ -393,6 +393,18 @@ export async function getVenueStats(venueId: string) {
   }
 }
 
+export async function getVenuesByCountry(country: string, excludeVenueId: string): Promise<Pick<VenueProfile, "id" | "slug" | "name" | "city">[]> {
+  const supabase = createServerClient()
+  const { data } = await supabase
+    .from("venues")
+    .select("id, slug, name, city")
+    .eq("country", country)
+    .neq("id", excludeVenueId)
+    .order("name")
+
+  return (data ?? []) as { id: string; slug: string; name: string; city: string | null }[]
+}
+
 export async function getVenueHomeTeams(venueId: string): Promise<VenueHomeTeam[]> {
   const supabase = createServerClient()
   const { data } = await supabase

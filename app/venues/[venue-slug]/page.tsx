@@ -16,6 +16,7 @@ import {
   getVenueLeagues,
   getVenueStats,
   getVenueHomeTeams,
+  getVenuesByCountry,
 } from "@/lib/supabase/venue-queries"
 
 function InfoRow({ label, value }: { label: string; value: React.ReactNode }) {
@@ -95,11 +96,12 @@ export default async function VenueOverviewPage({
   const venue = await getVenueBySlug(venueSlug)
   if (!venue) notFound()
 
-  const [recentMatches, leagues, stats, homeTeams] = await Promise.all([
+  const [recentMatches, leagues, stats, homeTeams, countryVenues] = await Promise.all([
     getVenueMatches(venue.id, 5),
     getVenueLeagues(venue.id),
     getVenueStats(venue.id),
     getVenueHomeTeams(venue.id),
+    venue.country ? getVenuesByCountry(venue.country, venue.id) : Promise.resolve([]),
   ])
 
   const completedMatches = recentMatches.filter((m) => m.status === "completed")
@@ -413,6 +415,33 @@ export default async function VenueOverviewPage({
                   )}
                   <div className="min-w-0 flex-1">
                     <p className="truncate text-body font-semibold text-text-primary">{league.name}</p>
+                  </div>
+                  <ArrowRight className="size-4 shrink-0 text-text-muted" />
+                </Link>
+              ))}
+            </div>
+          </Container>
+        </Section>
+      )}
+
+      {/* ═══════ MORE GROUNDS IN COUNTRY ═══════ */}
+      {countryVenues.length > 0 && venue.country && (
+        <Section className="py-6 md:py-10">
+          <Container>
+            <SectionHeading title={`More Grounds in ${venue.country}`} />
+            <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              {countryVenues.map((v) => (
+                <Link
+                  key={v.id}
+                  href={`/venues/${v.slug}`}
+                  className={cn(
+                    "flex items-center gap-4 rounded-xl border border-border bg-surface p-4 transition-all duration-moderate ease-default hover:border-border-hover hover:bg-surface-hover hover:-translate-y-px",
+                    focusRing
+                  )}
+                >
+                  <div className="min-w-0 flex-1">
+                    <p className="truncate text-body font-semibold text-text-primary">{v.name}</p>
+                    {v.city && <p className="mt-0.5 text-body-sm text-text-muted">{v.city}</p>}
                   </div>
                   <ArrowRight className="size-4 shrink-0 text-text-muted" />
                 </Link>
