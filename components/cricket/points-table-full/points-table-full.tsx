@@ -116,7 +116,7 @@ export function PointsTableFull({
         <span><strong className="font-semibold text-emerald-600">W</strong> — Won</span>
         <span><strong className="font-semibold text-red-500">L</strong> — Lost</span>
         {showBonus && <span><strong className="font-semibold text-amber-600">BP</strong> — Bonus Points</span>}
-        <span><strong className="font-semibold text-text-secondary">Pts</strong> — Points</span>
+        <span><strong className="font-semibold text-text-secondary">PTS</strong> — Points</span>
         <span><strong className="font-semibold text-text-secondary">NRR</strong> — Net Run Rate</span>
       </div>
 
