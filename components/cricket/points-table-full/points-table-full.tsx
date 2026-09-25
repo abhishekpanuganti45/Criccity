@@ -52,7 +52,7 @@ export function PointsTableFull({
         </div>
       )}
 
-      <div className="overflow-hidden rounded-xl border border-border bg-surface">
+      <div className="overflow-x-auto">
         <table className="w-full text-body-sm">
           <caption className="sr-only">Points table standings</caption>
           <thead>
@@ -109,6 +109,15 @@ export function PointsTableFull({
             })}
           </tbody>
         </table>
+      </div>
+
+      <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-caption text-text-muted">
+        <span><strong className="font-semibold text-text-secondary">P</strong> — Played</span>
+        <span><strong className="font-semibold text-emerald-600">W</strong> — Won</span>
+        <span><strong className="font-semibold text-red-500">L</strong> — Lost</span>
+        {showBonus && <span><strong className="font-semibold text-amber-600">BP</strong> — Bonus Points</span>}
+        <span><strong className="font-semibold text-text-secondary">Pts</strong> — Points</span>
+        <span><strong className="font-semibold text-text-secondary">NRR</strong> — Net Run Rate</span>
       </div>
 
     </div>
