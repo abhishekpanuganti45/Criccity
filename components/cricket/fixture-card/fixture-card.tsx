@@ -113,7 +113,7 @@ export function FixtureCard({
           )}
         </div>
         {venue && (
-          <div className="flex items-center gap-1.5 text-caption text-text-muted">
+          <div className="flex min-w-0 items-center gap-1.5 text-caption text-text-muted">
             <MapPin className="size-3.5 shrink-0" aria-hidden="true" />
             <span className="truncate">{venue}</span>
           </div>
@@ -208,7 +208,7 @@ export function OverviewFixtureCard({
       </div>
 
       {venue && (
-        <div className="mt-3 flex items-center gap-1.5 border-t border-border-subtle pt-3 text-body-sm text-text-secondary">
+        <div className="mt-3 flex min-w-0 items-center gap-1.5 border-t border-border-subtle pt-3 text-body-sm text-text-secondary">
           <MapPin className="size-3.5 shrink-0 text-text-muted" aria-hidden="true" />
           <span className="truncate">{venue}</span>
         </div>

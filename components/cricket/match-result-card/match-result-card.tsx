@@ -76,7 +76,7 @@ export function MatchResultCard({
       )}
 
       {venue && (
-        <p className="text-caption text-text-muted">{venue}</p>
+        <p className="truncate text-caption text-text-muted">{venue}</p>
       )}
     </Card>
   )

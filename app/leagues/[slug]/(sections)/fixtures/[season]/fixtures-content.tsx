@@ -38,7 +38,7 @@ function formatMatchTime(time: string): string {
 function FixtureCardPremium({ match }: { match: MatchRow }) {
   return (
     <div className={cn(
-      "rounded-lg border border-border bg-surface p-4 transition-all duration-moderate ease-default md:p-5",
+      "overflow-hidden rounded-lg border border-border bg-surface p-4 transition-all duration-moderate ease-default md:p-5",
       "hover:shadow-md hover:-translate-y-px active:translate-y-0 active:shadow-none"
     )}>
       {/* Row 1: Match number + time */}
@@ -89,7 +89,7 @@ function FixtureCardPremium({ match }: { match: MatchRow }) {
 
       {/* Venue */}
       {match.venue && (
-        <div className="mt-3 flex items-center gap-1.5 border-t border-border-subtle pt-3 text-body-sm text-text-secondary">
+        <div className="mt-3 flex min-w-0 items-center gap-1.5 border-t border-border-subtle pt-3 text-body-sm text-text-secondary">
           <MapPin className="size-3.5 shrink-0 text-text-muted" aria-hidden="true" />
           <span className="truncate">{match.venue.name}{match.venue.city && !match.venue.name.includes(match.venue.city) ? `, ${match.venue.city}` : ""}</span>
         </div>

@@ -77,7 +77,7 @@ function MatchCard({
     <Link
       href={`${basePath}/${match.slug ?? match.id}`}
       className={cn(
-        "block rounded-lg border border-border bg-surface p-4 transition-all duration-moderate ease-default md:p-5",
+        "block overflow-hidden rounded-lg border border-border bg-surface p-4 transition-all duration-moderate ease-default md:p-5",
         "hover:shadow-md hover:-translate-y-px hover:border-border-hover active:translate-y-0 active:shadow-none"
       )}
     >
@@ -146,7 +146,7 @@ function MatchCard({
           <p className="text-body-sm font-semibold text-text-primary">{result}</p>
         )}
         {match.venue && (
-          <div className="mt-1.5 flex items-center gap-1.5 text-body-sm text-text-secondary">
+          <div className="mt-1.5 flex min-w-0 items-center gap-1.5 text-body-sm text-text-secondary">
             <MapPin className="size-3.5 shrink-0 text-text-muted" aria-hidden="true" />
             <span className="truncate">{match.venue.name}{match.venue.city && !match.venue.name.includes(match.venue.city) ? `, ${match.venue.city}` : ""}</span>
           </div>
