@@ -13,6 +13,7 @@ export default withMDX({
       { hostname: 'upload.wikimedia.org' },
       { hostname: 'bcciplayerimages.s3.ap-south-1.amazonaws.com' },
       { hostname: 'uzvqulhdhlyufizesurt.supabase.co' },
+      { hostname: 'www.criccity.in' },
     ],
   },
   async headers() {
