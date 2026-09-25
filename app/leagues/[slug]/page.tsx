@@ -503,7 +503,7 @@ export default async function LeagueOverviewPage({
         <Section className="py-6 md:py-10">
           <Container>
             <SectionHeading title="Points Table" href={`${basePath}/points-table${s}`} linkLabel="Full table" />
-            <div className="mt-5 overflow-hidden rounded-xl border border-border bg-surface">
+            <div className="mt-5 overflow-x-auto">
               <table className="w-full text-body-sm">
                 <thead>
                   <tr className="border-b border-border bg-background-secondary text-[10px] font-semibold uppercase tracking-wider text-text-muted sm:text-table-header">
