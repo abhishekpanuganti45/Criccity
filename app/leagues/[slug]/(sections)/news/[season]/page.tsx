@@ -42,6 +42,7 @@ export default async function NewsPage({ params }: { params: Promise<{ slug: str
 
   return (
     <>
+    <h1 className="sr-only">{ctx.league.name} News & Updates {ctx.currentSeason?.label ?? ""}</h1>
     <Section>
       <Container>
         {news.length === 0 ? (

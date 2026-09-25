@@ -65,6 +65,7 @@ export default async function LeagueH2HPage({
 
   return (
     <>
+      <h1 className="sr-only">{league.name} Head-to-Head Records & Comparisons</h1>
       <Section>
         <Container>
           <div className="mt-4">

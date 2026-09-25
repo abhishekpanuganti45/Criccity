@@ -43,6 +43,7 @@ export default async function MostWicketsPage({ params }: { params: Promise<{ sl
 
   return (
     <>
+    <h1 className="sr-only">{ctx.league.name} Most Wickets — Top Wicket Takers {ctx.currentSeason?.label ?? ""}</h1>
     <Section>
       <Container>
         {entries.length === 0 ? (

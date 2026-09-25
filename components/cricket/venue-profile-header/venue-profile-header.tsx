@@ -98,9 +98,9 @@ export function VenueProfileHeader({ venueName, venueLocation, basePath }: Props
         {/* Row 2: venue name + city */}
         <Container>
           <div className="pb-3">
-            <h1 className="truncate text-h3 font-bold tracking-tight text-text-primary sm:text-h2">
+            <p className="truncate text-h3 font-bold tracking-tight text-text-primary sm:text-h2" role="presentation">
               {venueName}
-            </h1>
+            </p>
             {venueLocation && (
               <div className="mt-1 flex items-center gap-1 text-body-sm text-text-muted">
                 <MapPin className="size-3.5" />

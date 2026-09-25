@@ -197,6 +197,7 @@ export default async function StatsPage({ params }: { params: Params }) {
 
     return (
       <>
+      <h1 className="sr-only">{leagueName} {parsed.season} Statistics — Player Rankings & Stats</h1>
       <div className="w-full min-h-[60vh] px-4 pb-8 sm:px-6 lg:mx-auto lg:max-w-[1024px] lg:px-8 xl:max-w-[1280px] xl:px-10">
         <StatsHub
           battingItems={battingItems}
@@ -242,6 +243,7 @@ export default async function StatsPage({ params }: { params: Params }) {
 
   return (
     <>
+    <h1 className="sr-only">{leagueName} {config.title} — {parsed.season} {config.category === "batting" ? "Batting" : "Bowling"} Stats</h1>
     <div className="w-full min-h-[60vh]">
       <StatLeaderboard
         statSlug={parsed.statSlug}

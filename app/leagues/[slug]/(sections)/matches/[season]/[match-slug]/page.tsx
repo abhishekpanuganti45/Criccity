@@ -177,6 +177,7 @@ export default async function MatchInfoPage({ params }: { params: Promise<{ slug
 
   return (
     <>
+      <h1 className="sr-only">{match.team_a.name} vs {match.team_b.name} — {match.match_number ? `Match ${match.match_number}` : (match.stage ?? "")} {ctx.league.name} {ctx.currentSeason?.label ?? ""}</h1>
       <div className="flex flex-col gap-6">
         {/* Playing XI */}
         <PlayingXISection

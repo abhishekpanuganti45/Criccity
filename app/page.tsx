@@ -60,7 +60,7 @@ export default async function HomePage() {
   return (
     <PageWrapper>
       <Navbar />
-
+      <h1 className="sr-only">CricCity — Live Cricket Scores, Stats, Schedules & News</h1>
 
       {/* Explore CricCity */}
       <Section id="explore" className="!pt-0 !pb-12 md:!pt-4 bg-background-secondary">

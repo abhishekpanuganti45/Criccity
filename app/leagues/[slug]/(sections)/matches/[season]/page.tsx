@@ -42,6 +42,7 @@ export default async function MatchesPage({ params }: { params: Promise<{ slug: 
 
   return (
     <>
+    <h1 className="sr-only">{ctx.league.name} Match Results & Scores {ctx.currentSeason?.label ?? ""}</h1>
     <Section>
       <Container>
         <Suspense fallback={<MatchesLoadingSkeleton />}>

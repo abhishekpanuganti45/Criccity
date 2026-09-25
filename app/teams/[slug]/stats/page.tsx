@@ -56,6 +56,7 @@ export default async function TeamStatsPage({
 
   return (
     <>
+    <h1 className="sr-only">{team.name} Statistics — Batting & Bowling Stats</h1>
     <Section className="py-6 md:py-10">
       <Container>
         <h2 className="text-h3 font-bold tracking-tight text-text-primary sm:text-h2">Statistics</h2>

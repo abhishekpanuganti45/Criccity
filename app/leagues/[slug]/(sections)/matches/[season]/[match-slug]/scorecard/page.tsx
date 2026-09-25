@@ -194,6 +194,7 @@ export default async function ScorecardPage({ params }: PageProps) {
 
   return (
     <>
+      <h1 className="sr-only">{match.team_a.name} vs {match.team_b.name} Full Scorecard — {ctx.league.name} {ctx.currentSeason?.label ?? ""}</h1>
       <ScorecardInningsView innings={innings} />
 
       <script

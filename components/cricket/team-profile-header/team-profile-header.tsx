@@ -117,9 +117,9 @@ export function TeamProfileHeader({
               </div>
             )}
             <div className="min-w-0">
-              <h1 className="truncate text-h3 font-bold tracking-tight text-text-primary sm:text-h2">
+              <p className="truncate text-h3 font-bold tracking-tight text-text-primary sm:text-h2" role="presentation">
                 {teamName}
-              </h1>
+              </p>
               <p className="text-body-sm font-medium text-text-muted">{teamShortName}</p>
             </div>
           </div>

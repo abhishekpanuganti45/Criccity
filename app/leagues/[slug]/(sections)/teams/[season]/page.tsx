@@ -43,6 +43,7 @@ export default async function TeamsPage({ params }: { params: Promise<{ slug: st
 
   return (
     <>
+    <h1 className="sr-only">{ctx.league.name} Teams & Squads {ctx.currentSeason?.label ?? ""}</h1>
     <Section>
       <Container>
         {teams.length === 0 ? (

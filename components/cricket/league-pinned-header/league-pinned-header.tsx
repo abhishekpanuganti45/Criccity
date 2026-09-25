@@ -251,9 +251,9 @@ export function LeaguePinnedHeader({
         {/* Row 2: title + date + season selector */}
         <Container>
           <div className="pb-3 pt-1">
-            <h1 className="text-h3 font-bold tracking-tight text-white sm:text-h2">
+            <p className="text-h3 font-bold tracking-tight text-white sm:text-h2" role="presentation">
               {displayName}
-            </h1>
+            </p>
             <div className="mt-1 flex items-center gap-3">
               {effectiveDates && (
                 <div className="flex items-center gap-1.5 text-body-sm text-white/80">

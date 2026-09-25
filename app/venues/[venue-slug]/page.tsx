@@ -118,6 +118,7 @@ export default async function VenueOverviewPage({
 
   return (
     <>
+      <h1 className="sr-only">{venue.name} — Cricket Ground Details, Stats & Matches</h1>
       {/* ═══════ STADIUM IMAGE ═══════ */}
       {venue.image_url && (
         <Section className="py-4 md:py-6">

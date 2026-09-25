@@ -30,9 +30,9 @@ export default async function T20iBowlingRankingsPage() {
   return (
     <div>
 
-      <h1 className="text-h3 font-bold tracking-tight text-text-primary sm:text-h2">ICC Men&apos;s Rankings</h1>
+      <h1 className="text-h3 font-bold tracking-tight text-text-primary sm:text-h2">ICC Men&apos;s T20I Bowling Rankings</h1>
       <p className="mt-1 text-body-sm text-text-muted">
-        T20I Bowling Rankings
+        Top bowlers in T20I cricket
       </p>
 
       <div className="mt-4 mb-5">

@@ -138,6 +138,7 @@ export default async function VenueDetailPage({ params }: { params: Promise<{ sl
 
   return (
     <>
+      <h1 className="sr-only">{venue.name} — {ctx.league.name} {ctx.currentSeason?.label ?? ""} Cricket Ground</h1>
       <Section>
         <Container>
           <BackButton label="Back to Venues" fallbackHref={`${ctx.basePath}/venues/${season}`} className="mb-4" />
@@ -158,12 +159,12 @@ export default async function VenueDetailPage({ params }: { params: Promise<{ sl
               </div>
             )}
             <div className={cn("p-5 sm:p-6", venue.image_url && "-mt-16 relative z-10")}>
-              <h1 className={cn(
+              <h2 className={cn(
                 "text-h2 font-bold tracking-tight sm:text-h1",
                 venue.image_url ? "text-white" : "text-text-primary"
               )}>
                 {venue.name}
-              </h1>
+              </h2>
               <div className="mt-2 flex flex-wrap items-center gap-3">
                 {location && (
                   <span className={cn(

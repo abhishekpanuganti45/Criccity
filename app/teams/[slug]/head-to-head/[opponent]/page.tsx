@@ -109,6 +109,7 @@ export default async function HeadToHeadPage({ params }: PageProps) {
 
   return (
     <>
+      <h1 className="sr-only">{teamA.name} vs {teamB.name} Head-to-Head Record & Stats</h1>
       <Section className="py-4 md:py-6">
         <Container>
           <Breadcrumb items={breadcrumbs.map((b) => ({ label: b.name, href: b.href }))} />
@@ -124,9 +125,9 @@ export default async function HeadToHeadPage({ params }: PageProps) {
             Back to {teamA.short_name}
           </Link>
 
-          <h1 className="mt-4 text-h2 font-bold tracking-tight text-text-primary sm:text-h1">
+          <h2 className="mt-4 text-h2 font-bold tracking-tight text-text-primary sm:text-h1">
             {teamA.name} vs {teamB.name}
-          </h1>
+          </h2>
           <p className="mt-1 text-body text-text-secondary">
             Head-to-head record and match history
           </p>

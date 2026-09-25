@@ -57,6 +57,7 @@ export default async function TeamSquadPage({
 
   return (
     <>
+    <h1 className="sr-only">{team.name} Squad & Players</h1>
     <Section className="py-6 md:py-10">
       <Container>
         <SquadFilter seasons={seasons} squadsBySeason={squadsBySeason} />

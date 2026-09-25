@@ -43,6 +43,7 @@ export default async function MostRunsPage({ params }: { params: Promise<{ slug:
 
   return (
     <>
+    <h1 className="sr-only">{ctx.league.name} Most Runs — Top Run Scorers {ctx.currentSeason?.label ?? ""}</h1>
     <Section>
       <Container>
         {entries.length === 0 ? (

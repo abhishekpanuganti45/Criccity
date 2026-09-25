@@ -86,6 +86,7 @@ export default async function TeamDetailPage({ params }: { params: Params }) {
 
   return (
     <>
+      <h1 className="sr-only">{team.name} — {ctx.league.name} {ctx.currentSeason?.label ?? ""} Squad & Stats</h1>
       <Section>
         <Container>
           <BackButton label="Back to Teams" fallbackHref={`${ctx.basePath}/teams/${season}`} className="mb-4" />
@@ -102,7 +103,7 @@ export default async function TeamDetailPage({ params }: { params: Params }) {
               imgHeight={64}
             />
             <div className="min-w-0">
-              <h1 className="text-h2 font-bold tracking-tight text-text-primary">{team.name}</h1>
+              <h2 className="text-h2 font-bold tracking-tight text-text-primary">{team.name}</h2>
               <div className="mt-1 flex items-center gap-2">
                 <Badge variant="primary">{team.short_name}</Badge>
                 {team.home_venue_name && (

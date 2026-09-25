@@ -70,6 +70,7 @@ export default async function LeagueHistoryPage({
 
   return (
     <>
+      <h1 className="sr-only">{league.name} History — Champions, Records & Season Archive</h1>
       {/* Trophy Cabinet + Leaderboard */}
       <Section>
         <Container>

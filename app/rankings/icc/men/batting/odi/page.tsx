@@ -30,9 +30,9 @@ export default async function OdiBattingRankingsPage() {
   return (
     <div>
 
-      <h1 className="text-h3 font-bold tracking-tight text-text-primary sm:text-h2">ICC Men&apos;s Rankings</h1>
+      <h1 className="text-h3 font-bold tracking-tight text-text-primary sm:text-h2">ICC Men&apos;s ODI Batting Rankings</h1>
       <p className="mt-1 text-body-sm text-text-muted">
-        ODI Batting Rankings
+        Top batters in ODI cricket
       </p>
 
       <div className="mt-4 mb-5">

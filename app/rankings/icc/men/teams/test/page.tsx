@@ -30,9 +30,9 @@ export default async function TestTeamRankingsPage() {
   return (
     <div>
 
-      <h1 className="text-h3 font-bold tracking-tight text-text-primary sm:text-h2">ICC Men&apos;s Rankings</h1>
+      <h1 className="text-h3 font-bold tracking-tight text-text-primary sm:text-h2">ICC Men&apos;s Test Team Rankings</h1>
       <p className="mt-1 text-body-sm text-text-muted">
-        Test Team Rankings
+        Test cricket team standings
       </p>
 
       <div className="mt-4 mb-5">

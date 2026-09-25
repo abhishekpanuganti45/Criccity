@@ -162,6 +162,7 @@ export default async function TeamOverviewPage({
 
   return (
     <>
+      <h1 className="sr-only">{team.name} — Matches, Squad, Stats, Records & History</h1>
       {/* ═══════ QUICK SUMMARY ═══════ */}
       {overallStats.matches > 0 && (
         <Section className="py-6 md:py-10">
