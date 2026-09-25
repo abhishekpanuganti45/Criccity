@@ -17,6 +17,7 @@ export interface PostMeta {
   time?: string
   tags?: string[]
   related?: { slug: string; title: string }[]
+  faq?: { question: string; answer: string }[]
   stats?: unknown[]
   [key: string]: unknown
 }
@@ -53,6 +54,7 @@ export function getPostMeta(slug: string): PostMeta | null {
     time: data.time ? String(data.time) : undefined,
     tags: Array.isArray(data.tags) ? data.tags.map(String) : undefined,
     related: Array.isArray(data.related) ? data.related : undefined,
+    faq: Array.isArray(data.faq) ? data.faq : undefined,
     stats: Array.isArray(data.stats) ? data.stats : undefined,
   }
 }

@@ -8,7 +8,7 @@ import { useMDXComponents as getMDXComponents } from "@/mdx-components"
 import { PageWrapper } from "@/components/layout/page-wrapper"
 import { BackButton } from "@/components/ui/back-button"
 import { ArticleLayout } from "@/components/article"
-import { breadcrumbJsonLd, articleJsonLd } from "@/lib/seo"
+import { breadcrumbJsonLd, articleJsonLd, faqJsonLd } from "@/lib/seo"
 import { SITE_URL, SITE_NAME } from "@/lib/constants"
 import { getAllSlugs, getPostMeta, getPostContent, getRelatedPosts } from "@/lib/posts"
 export const revalidate = 86400
@@ -144,6 +144,12 @@ export default async function BlogPostPage({ params }: Props) {
           ),
         }}
       />
+      {meta.faq && meta.faq.length > 0 && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd(meta.faq)) }}
+        />
+      )}
     </PageWrapper>
   )
 }

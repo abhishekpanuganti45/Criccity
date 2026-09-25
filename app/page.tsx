@@ -19,6 +19,7 @@ import { getAllVenues } from "@/lib/supabase/venue-queries"
 import { getPublishedArticles } from "@/lib/supabase/news-queries"
 import type { Metadata } from "next"
 import { SITE_URL, SITE_NAME } from "@/lib/constants"
+import { websiteJsonLd, organizationJsonLd } from "@/lib/seo"
 
 export const metadata: Metadata = {
   description: 'Your home for cricket stats, league standings, match analysis, and fan culture across SA20, ILT20, LPL, MLC, NPL, The Hundred, and more franchise leagues worldwide.',
@@ -87,9 +88,9 @@ export default async function HomePage() {
           {leagues.length > 0 && (
             <div>
               <div className="flex items-center justify-between gap-4">
-                <h3 className="text-h3 font-bold text-text-primary">
+                <h2 className="text-h3 font-bold text-text-primary">
                   Leagues
-                </h3>
+                </h2>
                 <Link
                   href="/leagues"
                   className={cn(
@@ -120,9 +121,9 @@ export default async function HomePage() {
           {teams.length > 0 && (
             <div className="mt-8">
               <div className="flex items-center justify-between gap-4">
-                <h3 className="text-h3 font-bold text-text-primary">
+                <h2 className="text-h3 font-bold text-text-primary">
                   Teams
-                </h3>
+                </h2>
                 <Link
                   href="/teams"
                   className={cn(
@@ -157,9 +158,9 @@ export default async function HomePage() {
           {venues.length > 0 && (
             <div className="mt-8">
               <div className="flex items-center justify-between gap-4">
-                <h3 className="text-h3 font-bold text-text-primary">
+                <h2 className="text-h3 font-bold text-text-primary">
                   Venues
-                </h3>
+                </h2>
                 <Link
                   href="/venues"
                   className={cn(
@@ -513,6 +514,15 @@ export default async function HomePage() {
       </Section>
 
       <Footer />
+
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd()) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd()) }}
+      />
     </PageWrapper>
   )
 }

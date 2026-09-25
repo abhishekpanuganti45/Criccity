@@ -1,4 +1,4 @@
-import { SITE_URL, SITE_NAME } from "@/lib/constants"
+import { SITE_URL, SITE_NAME, SOCIAL_URLS } from "@/lib/constants"
 
 export interface BreadcrumbEntry {
   name: string
@@ -59,5 +59,54 @@ export function articleJsonLd(input: ArticleJsonLdInput) {
       "@type": "WebPage",
       "@id": url,
     },
+  }
+}
+
+export function faqJsonLd(questions: { question: string; answer: string }[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: questions.map((q) => ({
+      "@type": "Question",
+      name: q.question,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: q.answer,
+      },
+    })),
+  }
+}
+
+export function websiteJsonLd() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: SITE_NAME,
+    url: SITE_URL,
+    potentialAction: {
+      "@type": "SearchAction",
+      target: {
+        "@type": "EntryPoint",
+        urlTemplate: `${SITE_URL}/search?q={search_term_string}`,
+      },
+      "query-input": "required name=search_term_string",
+    },
+  }
+}
+
+export function organizationJsonLd() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    name: SITE_NAME,
+    url: SITE_URL,
+    logo: `${SITE_URL}/logo.png`,
+    sameAs: [
+      SOCIAL_URLS.twitter,
+      SOCIAL_URLS.instagram,
+      SOCIAL_URLS.facebook,
+      SOCIAL_URLS.youtube,
+      SOCIAL_URLS.reddit,
+    ],
   }
 }
