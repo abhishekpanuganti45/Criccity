@@ -15,10 +15,13 @@ const LEAGUE_SEASON_SECTIONS = [
   'most-wickets',
   'teams',
   'venues',
+  'stats',
+  'records',
+  'news',
 ]
 
-const TEAM_SUB_PAGES = ['fixtures', 'matches']
-const VENUE_SUB_PAGES = ['matches']
+const TEAM_SUB_PAGES = ['fixtures', 'matches', 'stats', 'records', 'squad']
+const VENUE_SUB_PAGES = ['matches', 'stats', 'records']
 
 async function getDynamicPaths() {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL
@@ -159,6 +162,42 @@ async function getDynamicPaths() {
     }
   }
 
+  // ── 4b. League team detail + league venue detail pages ──────────────
+
+  const leagueSeasonTeams = new Map()
+  const leagueSeasonVenues = new Map()
+  for (const m of matchList) {
+    const season = seasonById.get(m.season_id)
+    if (!season) continue
+    const league = leagueById.get(season.league_id)
+    if (!league) continue
+    const key = `${league.slug}|${season.slug}`
+    if (!leagueSeasonTeams.has(key)) leagueSeasonTeams.set(key, new Set())
+    if (!leagueSeasonVenues.has(key)) leagueSeasonVenues.set(key, new Set())
+    const teamA = teamById.get(m.team_a_id)
+    const teamB = teamById.get(m.team_b_id)
+    if (teamA) leagueSeasonTeams.get(key).add(teamA.slug)
+    if (teamB) leagueSeasonTeams.get(key).add(teamB.slug)
+    if (m.venue_id) {
+      const venue = venueById.get(m.venue_id)
+      if (venue) leagueSeasonVenues.get(key).add(venue.slug)
+    }
+  }
+
+  for (const [key, teamSlugs] of leagueSeasonTeams) {
+    const [leagueSlug, seasonSlug] = key.split('|')
+    for (const ts of teamSlugs) {
+      paths.push({ loc: `/leagues/${leagueSlug}/teams/${seasonSlug}/${ts}`, changefreq: 'weekly', priority: 0.5, lastmod: now })
+    }
+  }
+
+  for (const [key, venueSlugs] of leagueSeasonVenues) {
+    const [leagueSlug, seasonSlug] = key.split('|')
+    for (const vs of venueSlugs) {
+      paths.push({ loc: `/leagues/${leagueSlug}/venues/${seasonSlug}/${vs}`, changefreq: 'weekly', priority: 0.4, lastmod: now })
+    }
+  }
+
   // ── 5. Individual match pages + scorecard pages ─────────────────────
 
   for (const m of matchList) {
@@ -174,6 +213,12 @@ async function getDynamicPaths() {
       loc: `/leagues/${league.slug}/matches/${season.slug}/${m.slug}`,
       changefreq: 'monthly',
       priority: 0.5,
+      lastmod,
+    })
+    paths.push({
+      loc: `/leagues/${league.slug}/matches/${season.slug}/${m.slug}/scorecard`,
+      changefreq: 'monthly',
+      priority: 0.4,
       lastmod,
     })
   }
