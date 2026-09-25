@@ -40,7 +40,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     return { title: "Head to Head | CricCity" }
   }
 
-  const title = `${teamA.name} vs ${teamB.name} Head to Head – Records, Wins & Results | CricCity`
+  const title = `${teamA.short_name} vs ${teamB.short_name} Head to Head Record | CricCity`
   const description = `${teamA.name} vs ${teamB.name} head-to-head record, match history, wins, and statistics on CricCity.`
 
   return {

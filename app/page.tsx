@@ -21,6 +21,20 @@ import { SITE_URL, SITE_NAME } from "@/lib/constants"
 
 export const metadata: Metadata = {
   alternates: { canonical: SITE_URL },
+  openGraph: {
+    title: 'CricCity — Live Cricket Scores, Stats & News',
+    description: 'Your home for cricket stats, league standings, match analysis, and fan culture across SA20, ILT20, LPL, MLC, NPL, and more.',
+    url: SITE_URL,
+    siteName: SITE_NAME,
+    type: 'website',
+    images: [{ url: `${SITE_URL}/opengraph-image.png`, width: 1200, height: 630, alt: 'CricCity' }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'CricCity — Live Cricket Scores, Stats & News',
+    description: 'Your home for cricket stats, league standings, match analysis, and fan culture.',
+    images: [`${SITE_URL}/opengraph-image.png`],
+  },
 }
 
 

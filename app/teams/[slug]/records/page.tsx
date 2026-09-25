@@ -99,7 +99,7 @@ export async function generateMetadata({
   const { slug } = await params
   const team = await getTeamBySlug(slug)
   if (!team) return { title: "Team not found | CricCity" }
-  const title = `${team.name} Records — Batting, Bowling & Team Records | CricCity`
+  const title = `${team.name} Records — All-Time Best | CricCity`
   const description = `All-time records for ${team.name} — batting, bowling, and team records on CricCity.`
   const url = `${SITE_URL}/teams/${slug}/records`
   return {

@@ -16,11 +16,13 @@ export const metadata: Metadata = {
     url: `${SITE_URL}/rankings/icc/men/all-rounders/test`,
     siteName: SITE_NAME,
     type: "website",
+    images: [{ url: `${SITE_URL}/opengraph-image.png`, width: 1200, height: 630, alt: 'CricCity' }],
   },
   twitter: {
     card: "summary",
     title: "ICC Men's Test All-Rounder Rankings — CricCity",
     description: "Latest ICC Men's Test All-Rounder Rankings on CricCity.",
+    images: [`${SITE_URL}/opengraph-image.png`],
   },
 }
 

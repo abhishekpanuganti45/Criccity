@@ -45,6 +45,11 @@ export default async function MatchesPage({ params }: { params: Promise<{ slug: 
     <h1 className="sr-only">{ctx.league.name} Match Results & Scores {ctx.currentSeason?.label ?? ""}</h1>
     <Section>
       <Container>
+        <p className="text-body-sm text-text-muted pb-2">
+          Catch up on every {ctx.league.name} {ctx.currentSeason?.label ?? ""} result — final scores, match summaries, and player performances from completed fixtures.
+        </p>
+      </Container>
+      <Container>
         <Suspense fallback={<MatchesLoadingSkeleton />}>
           <MatchesContent matches={matches} innings={innings} basePath={`${ctx.basePath}/matches/${season}`} />
         </Suspense>

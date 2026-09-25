@@ -20,7 +20,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug, season } = await params
   const ctx = await getLeagueContext(slug, season)
   if (!ctx) return { title: "League not found | CricCity" }
-  const title = `${ctx.league.name} Most Runs — Top Run Scorers | CricCity`
+  const title = `${ctx.league.name} Most Runs ${ctx.currentSeason?.label ?? ""} | CricCity`
   const description = `Most runs leaderboard — top run scorers in ${ctx.league.name} on CricCity.`
   const url = `${SITE_URL}${ctx.basePath}/most-runs/${ctx.currentSeason?.slug ?? ""}`
   return {
@@ -45,6 +45,11 @@ export default async function MostRunsPage({ params }: { params: Promise<{ slug:
     <>
     <h1 className="sr-only">{ctx.league.name} Most Runs — Top Run Scorers {ctx.currentSeason?.label ?? ""}</h1>
     <Section>
+      <Container>
+        <p className="text-body-sm text-text-muted pb-2">
+          Top run scorers in {ctx.league.name} {ctx.currentSeason?.label ?? ""} — batting averages, strike rates, and innings breakdown for the leading batters this season.
+        </p>
+      </Container>
       <Container>
         {entries.length === 0 ? (
           <EmptyState

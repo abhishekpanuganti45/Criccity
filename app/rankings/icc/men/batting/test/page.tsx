@@ -16,11 +16,13 @@ export const metadata: Metadata = {
     url: `${SITE_URL}/rankings/icc/men/batting/test`,
     siteName: SITE_NAME,
     type: "website",
+    images: [{ url: `${SITE_URL}/opengraph-image.png`, width: 1200, height: 630, alt: 'CricCity' }],
   },
   twitter: {
     card: "summary",
     title: "ICC Men's Test Batting Rankings — CricCity",
     description: "Latest ICC Men's Test Batting Rankings on CricCity.",
+    images: [`${SITE_URL}/opengraph-image.png`],
   },
 }
 

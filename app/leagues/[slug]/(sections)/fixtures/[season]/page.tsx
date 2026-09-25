@@ -45,6 +45,11 @@ export default async function FixturesPage({ params }: { params: Promise<{ slug:
     <h1 className="sr-only">{ctx.league.name} Fixtures & Schedule {ctx.currentSeason?.label ?? ""}</h1>
     <Section>
       <Container>
+        <p className="text-body-sm text-text-muted pb-2">
+          Browse the full {ctx.league.name} {ctx.currentSeason?.label ?? ""} schedule — upcoming fixtures, match dates, venues, and kick-off times. Stay updated with the latest fixture changes throughout the season.
+        </p>
+      </Container>
+      <Container>
         <div>
           <Suspense fallback={<FixturesLoadingSkeleton />}>
             <FixturesContent

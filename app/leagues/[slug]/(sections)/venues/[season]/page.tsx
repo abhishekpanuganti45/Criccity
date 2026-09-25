@@ -46,6 +46,11 @@ export default async function VenuesPage({ params }: { params: Promise<{ slug: s
     <h1 className="sr-only">{ctx.league.name} Venues & Grounds {ctx.currentSeason?.label ?? ""}</h1>
     <Section>
       <Container>
+        <p className="text-body-sm text-text-muted pb-2">
+          Cricket grounds hosting {ctx.league.name} {ctx.currentSeason?.label ?? ""} matches — venue details, locations, and match schedules for each stadium.
+        </p>
+      </Container>
+      <Container>
         {venues.length === 0 ? (
           <EmptyState
             className="mt-5"

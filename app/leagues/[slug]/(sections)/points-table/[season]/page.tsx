@@ -20,7 +20,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug, season } = await params
   const ctx = await getLeagueContext(slug, season)
   if (!ctx) return { title: "League not found | CricCity" }
-  const title = `${ctx.league.name} Points Table & Standings — ${ctx.currentSeason?.label ?? ""} | CricCity`
+  const title = `${ctx.league.name} Points Table ${ctx.currentSeason?.label ?? ""} | CricCity`
   const description = `Current standings and points table for ${ctx.league.name} ${ctx.currentSeason?.label ?? ""} on CricCity.`
   const url = `${SITE_URL}${ctx.basePath}/points-table/${ctx.currentSeason?.slug ?? ""}`
   return {
@@ -45,6 +45,13 @@ export default async function PointsTablePage({ params }: { params: Promise<{ sl
   return (
     <>
     <h1 className="sr-only">{ctx.league.name} Points Table & Standings {ctx.currentSeason?.label ?? ""}</h1>
+    <Section>
+      <Container>
+        <p className="text-body-sm text-text-muted pb-2">
+          Live {ctx.league.name} {ctx.currentSeason?.label ?? ""} standings — wins, losses, net run rate, and qualification status for every team in the competition.
+        </p>
+      </Container>
+    </Section>
     <Section>
       <Container>
         {pointsTable.length === 0 ? (
