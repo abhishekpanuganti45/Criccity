@@ -15,7 +15,7 @@ export const revalidate = 86400
 
 export const metadata: Metadata = {
   title: "Cricket News & Updates | CricCity",
-  description: "Latest cricket news, match reports, and updates on CricCity.",
+  description: "Latest cricket news, match reports, team valuations, transfer updates, and editorial analysis covering franchise leagues worldwide on CricCity.",
   alternates: { canonical: `${SITE_URL}/news` },
   openGraph: {
     title: "Cricket News & Updates — CricCity",

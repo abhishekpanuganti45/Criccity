@@ -26,7 +26,7 @@ export async function generateMetadata({
   const team = await getTeamBySlug(slug)
   if (!team) return { title: "Team not found | CricCity" }
   const title = `${team.name} Squad — Current Players | CricCity`
-  const description = `Full squad list and player roles for ${team.name} on CricCity.`
+  const description = `Full squad list, player roles, batting and bowling styles for ${team.name}. View the complete ${team.short_name} roster on CricCity.`
   const url = `${SITE_URL}/teams/${slug}/squad`
   return {
     title,

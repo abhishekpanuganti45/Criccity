@@ -21,6 +21,7 @@ import type { Metadata } from "next"
 import { SITE_URL, SITE_NAME } from "@/lib/constants"
 
 export const metadata: Metadata = {
+  description: 'Your home for cricket stats, league standings, match analysis, and fan culture across SA20, ILT20, LPL, MLC, NPL, The Hundred, and more franchise leagues worldwide.',
   alternates: { canonical: SITE_URL },
   openGraph: {
     title: 'CricCity — Live Cricket Scores, Stats & News',

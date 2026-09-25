@@ -30,7 +30,7 @@ function FixtureTeamLogo({ team, size = "md" }: { team: FixtureTeam; size?: "sm"
     <TeamLogo
       shortName={team.shortName}
       logoUrl={team.logoUrl}
-      alt=""
+      alt={`${team.shortName} logo`}
       containerClassName={cn("flex shrink-0 items-center justify-center overflow-hidden", dims)}
       fallbackClassName={cn("flex items-center justify-center rounded-md border border-border bg-background-secondary text-caption font-semibold text-text-muted", dims)}
     />

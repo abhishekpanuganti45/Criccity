@@ -69,7 +69,7 @@ export function CapLeaderboard({
                   containerClassName="flex size-5 shrink-0 items-center justify-center overflow-hidden rounded-full"
                   fallbackClassName="text-caption text-text-muted"
                   fallbackVariant="text"
-                  alt=""
+                  alt={`${entry.teamShortName} logo`}
                   imgWidth={20}
                   imgHeight={20}
                   useNextImage

@@ -74,7 +74,7 @@ export async function generateMetadata({
   const loc = locParts && venue.country ? `${locParts} • ${venue.country}` : locParts || venue.country || ""
   return {
     title: `${venue.name}${loc ? `, ${loc}` : ""} — Venue Profile | CricCity`,
-    description: `${venue.name} cricket venue profile — matches, stats, records and history on CricCity.`,
+    description: `${venue.name} cricket ground profile — match history, pitch conditions, batting and bowling stats, venue records, and capacity details on CricCity.`,
     openGraph: {
       title: `${venue.name} | CricCity`,
       description: `${venue.name} — cricket venue matches, stats and records.`,

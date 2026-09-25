@@ -10,7 +10,7 @@ import { BackButton } from "@/components/ui/back-button"
 import { ArticleLayout } from "@/components/article"
 import { breadcrumbJsonLd, articleJsonLd } from "@/lib/seo"
 import { SITE_URL, SITE_NAME } from "@/lib/constants"
-import { getAllSlugs, getPostMeta, getPostContent } from "@/lib/posts"
+import { getAllSlugs, getPostMeta, getPostContent, getRelatedPosts } from "@/lib/posts"
 export const revalidate = 86400
 
 const mdxComponents = getMDXComponents({})
@@ -61,7 +61,7 @@ export default async function BlogPostPage({ params }: Props) {
   const content = getPostContent(slug)
   if (!content) notFound()
 
-  const relatedPosts: { slug: string; title: string }[] = meta.related || []
+  const relatedPosts = getRelatedPosts(slug, 3)
 
   return (
     <PageWrapper>

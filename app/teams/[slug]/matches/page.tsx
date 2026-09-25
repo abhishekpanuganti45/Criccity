@@ -64,7 +64,7 @@ export async function generateMetadata({
   const team = await getTeamBySlug(slug)
   if (!team) return { title: "Team not found | CricCity" }
   const title = `${team.name} Match Results — Recent Matches | CricCity`
-  const description = `Recent match results and scores for ${team.name} on CricCity.`
+  const description = `Complete match results, scorecards, and win/loss history for ${team.name}. Browse all ${team.short_name} matches across seasons on CricCity.`
   const url = `${SITE_URL}/teams/${slug}/matches`
   return {
     title,

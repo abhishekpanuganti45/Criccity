@@ -28,7 +28,7 @@ function TeamRow({ team }: { team: MatchTeam }) {
       <div className="flex items-center gap-3">
         {team.logoUrl ? (
           <div className="flex size-8 items-center justify-center overflow-hidden rounded-md border border-border bg-background-secondary">
-            <Image src={team.logoUrl} alt="" width={32} height={32} className="size-full object-contain p-0.5" />
+            <Image src={team.logoUrl} alt={`${team.shortName} logo`} width={32} height={32} className="size-full object-contain p-0.5" />
           </div>
         ) : (
           <div className="flex size-8 items-center justify-center rounded-md border border-border bg-background-secondary text-caption font-semibold text-text-muted">

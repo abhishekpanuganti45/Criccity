@@ -23,7 +23,7 @@ export function TeamCard({ name, shortName, logoUrl, href, className, compact }:
       {logoUrl ? (
         <div className={cn("flex items-center justify-center overflow-hidden", logoSize)}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={logoUrl} alt="" width={compact ? 36 : 56} height={compact ? 36 : 56} className="size-full object-contain" />
+          <img src={logoUrl} alt={`${name} logo`} width={compact ? 36 : 56} height={compact ? 36 : 56} className="size-full object-contain" />
         </div>
       ) : (
         <div className={cn("flex items-center justify-center rounded-lg border border-border bg-background-secondary font-bold text-text-muted", logoSize, compact ? "text-body-sm" : "text-h4")}>

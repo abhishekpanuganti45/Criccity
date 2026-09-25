@@ -30,7 +30,7 @@ export function LeagueCompactHeader({
             <div className="flex size-9 shrink-0 items-center justify-center overflow-hidden rounded-md border border-border bg-background-secondary">
               <Image
                 src={logoUrl}
-                alt=""
+                alt={`${name} logo`}
                 width={36}
                 height={36}
                 className="size-full object-contain p-1"
