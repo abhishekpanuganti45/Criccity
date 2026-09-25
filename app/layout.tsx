@@ -93,6 +93,11 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
+        <script
+          async
+          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1170497600467040"
+          crossOrigin="anonymous"
+        />
       </head>
       <body className="font-sans antialiased overflow-x-hidden">
 
