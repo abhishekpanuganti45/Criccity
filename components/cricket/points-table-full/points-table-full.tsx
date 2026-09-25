@@ -32,11 +32,13 @@ export interface PointsTableFullProps {
 
 export function PointsTableFull({
   rows,
+  qualificationLine,
   showBonus,
   seasonLabel,
   completedMatches,
   className,
 }: PointsTableFullProps) {
+  const colCount = 7 + (showBonus ? 1 : 0)
   return (
     <div className={cn("mx-auto max-w-[1100px]", className)}>
       {(seasonLabel || completedMatches !== undefined) && (
@@ -71,10 +73,11 @@ export function PointsTableFull({
             {rows.map((row) => {
               const nrr = parseFloat(row.netRunRate)
               const nrrPositive = !isNaN(nrr) && nrr >= 0
+              const isQualCutoff = qualificationLine != null && row.position === qualificationLine
 
               return (
+                <React.Fragment key={row.position}>
                 <tr
-                  key={row.position}
                   className="border-b border-border-subtle last:border-0"
                 >
                   <td className="w-8 py-2.5 text-center text-table-cell font-semibold text-text-muted sm:w-10 sm:px-3 sm:py-3">{row.position}</td>
@@ -105,6 +108,14 @@ export function PointsTableFull({
                     {row.netRunRate}
                   </td>
                 </tr>
+                {isQualCutoff && (
+                  <tr>
+                    <td colSpan={colCount} className="py-0">
+                      <div className="border-t-2 border-dashed border-emerald-500" />
+                    </td>
+                  </tr>
+                )}
+                </React.Fragment>
               )
             })}
           </tbody>
@@ -118,6 +129,12 @@ export function PointsTableFull({
         {showBonus && <span><strong className="font-semibold text-amber-600">BP</strong> — Bonus Points</span>}
         <span><strong className="font-semibold text-text-secondary">PTS</strong> — Points</span>
         <span><strong className="font-semibold text-text-secondary">NRR</strong> — Net Run Rate</span>
+        {qualificationLine != null && (
+          <span className="flex items-center gap-1.5">
+            <span className="inline-block h-0 w-[14px] border-t-2 border-dashed border-emerald-500" />
+            — Top {qualificationLine} qualify for playoffs
+          </span>
+        )}
       </div>
 
     </div>

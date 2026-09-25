@@ -1,3 +1,4 @@
+import { Fragment } from "react"
 import type { Metadata } from "next"
 import { notFound } from "next/navigation"
 import Link from "next/link"
@@ -519,9 +520,10 @@ export default async function LeagueOverviewPage({
                 <tbody>
                   {pointsTable.map((row, i) => {
                     const pos = row.position ?? i + 1
-                    const qualified = pos <= qualSpots
+                    const isQualCutoff = pos === qualSpots
                     return (
-                      <tr key={row.team.id} className={cn("border-b border-border-subtle last:border-0", qualified && "border-l-[3px] border-l-success")}>
+                      <Fragment key={row.team.id}>
+                      <tr className="border-b border-border-subtle last:border-0">
                         <td className="w-8 py-2.5 text-center text-table-cell font-semibold text-text-muted sm:w-10 sm:px-3 sm:py-3">{pos}</td>
                         <td className="py-2.5 pl-2 sm:px-3 sm:py-3">
                           <div className="flex items-center gap-2">
@@ -538,6 +540,14 @@ export default async function LeagueOverviewPage({
                           {row.net_run_rate >= 0 ? "+" : ""}{row.net_run_rate.toFixed(3)}
                         </td>
                       </tr>
+                      {isQualCutoff && (
+                        <tr>
+                          <td colSpan={7} className="py-0">
+                            <div className="border-t-2 border-dashed border-emerald-500" />
+                          </td>
+                        </tr>
+                      )}
+                      </Fragment>
                     )
                   })}
                 </tbody>
@@ -545,7 +555,7 @@ export default async function LeagueOverviewPage({
             </div>
             {pointsTable.some((_, i) => (pointsTable[i].position ?? i + 1) <= qualSpots) && (
               <div className="mt-3 flex items-center gap-2 text-caption text-text-muted">
-                <span className="inline-block h-3 w-1 rounded-full bg-success" />
+                <span className="inline-block h-3 w-[14px] border-t-2 border-dashed border-emerald-500" />
                 <span>Top {qualSpots} qualify for playoffs</span>
               </div>
             )}
