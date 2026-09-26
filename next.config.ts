@@ -59,6 +59,27 @@ export default withMDX({
         destination: '/',
         permanent: false,
       },
+      // Temporarily redirect leagues and news to homepage during AdSense review
+      {
+        source: '/leagues',
+        destination: '/',
+        permanent: false,
+      },
+      {
+        source: '/leagues/:path*',
+        destination: '/',
+        permanent: false,
+      },
+      {
+        source: '/news',
+        destination: '/',
+        permanent: false,
+      },
+      {
+        source: '/news/:path*',
+        destination: '/',
+        permanent: false,
+      },
       {
         source: '/teams/sharjah-warriors',
         destination: '/teams/sharjah-warriorz',
