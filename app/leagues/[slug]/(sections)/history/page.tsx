@@ -73,7 +73,7 @@ export default async function LeagueHistoryPage({
       <h1 className="sr-only">{league.name} History — Champions, Records & Season Archive</h1>
       <Section>
         <Container>
-          <p className="text-body-sm text-text-muted pb-2">
+          <p className="sr-only">
             Complete {league.name} history — past champions, title winners, all-time records, and a season-by-season archive of results and milestones.
           </p>
         </Container>

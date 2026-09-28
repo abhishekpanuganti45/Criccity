@@ -68,7 +68,7 @@ export default async function LeagueH2HPage({
       <h1 className="sr-only">{league.name} Head-to-Head Records & Comparisons</h1>
       <Section>
         <Container>
-          <p className="text-body-sm text-text-muted pb-2">
+          <p className="sr-only">
             Compare head-to-head records between {league.name} teams — pick any two sides to see wins, losses, match history, and rivalry stats.
           </p>
         </Container>

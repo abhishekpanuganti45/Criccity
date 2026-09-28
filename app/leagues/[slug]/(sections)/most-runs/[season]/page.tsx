@@ -46,7 +46,7 @@ export default async function MostRunsPage({ params }: { params: Promise<{ slug:
     <h1 className="sr-only">{ctx.league.name} Most Runs — Top Run Scorers {ctx.currentSeason?.label ?? ""}</h1>
     <Section>
       <Container>
-        <p className="text-body-sm text-text-muted pb-2">
+        <p className="sr-only">
           Top run scorers in {ctx.league.name} {ctx.currentSeason?.label ?? ""} — batting averages, strike rates, and innings breakdown for the leading batters this season.
         </p>
       </Container>

@@ -46,7 +46,7 @@ export default async function MostWicketsPage({ params }: { params: Promise<{ sl
     <h1 className="sr-only">{ctx.league.name} Most Wickets — Top Wicket Takers {ctx.currentSeason?.label ?? ""}</h1>
     <Section>
       <Container>
-        <p className="text-body-sm text-text-muted pb-2">
+        <p className="sr-only">
           Leading wicket-takers in {ctx.league.name} {ctx.currentSeason?.label ?? ""} — bowling averages, economy rates, and spell breakdowns for the top bowlers this season.
         </p>
       </Container>

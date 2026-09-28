@@ -47,7 +47,7 @@ export default async function PointsTablePage({ params }: { params: Promise<{ sl
     <h1 className="sr-only">{ctx.league.name} Points Table & Standings {ctx.currentSeason?.label ?? ""}</h1>
     <Section>
       <Container>
-        <p className="text-body-sm text-text-muted pb-2">
+        <p className="sr-only">
           Live {ctx.league.name} {ctx.currentSeason?.label ?? ""} standings — wins, losses, net run rate, and qualification status for every team in the competition.
         </p>
       </Container>

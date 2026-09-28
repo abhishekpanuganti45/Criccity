@@ -46,7 +46,7 @@ export default async function TeamsPage({ params }: { params: Promise<{ slug: st
     <h1 className="sr-only">{ctx.league.name} Teams & Squads {ctx.currentSeason?.label ?? ""}</h1>
     <Section>
       <Container>
-        <p className="text-body-sm text-text-muted pb-2">
+        <p className="sr-only">
           All teams competing in {ctx.league.name} {ctx.currentSeason?.label ?? ""} — squad lists, team profiles, and season rosters at a glance.
         </p>
       </Container>

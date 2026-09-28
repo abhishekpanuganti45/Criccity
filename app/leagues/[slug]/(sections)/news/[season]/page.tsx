@@ -45,7 +45,7 @@ export default async function NewsPage({ params }: { params: Promise<{ slug: str
     <h1 className="sr-only">{ctx.league.name} News & Updates {ctx.currentSeason?.label ?? ""}</h1>
     <Section>
       <Container>
-        <p className="text-body-sm text-text-muted pb-2">
+        <p className="sr-only">
           Latest news and updates from {ctx.league.name} {ctx.currentSeason?.label ?? ""} — transfers, injuries, match previews, and post-match analysis.
         </p>
       </Container>
