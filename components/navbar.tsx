@@ -116,7 +116,7 @@ export default function Navbar() {
             >
               <Image
                 src="/icon1.png"
-                alt=""
+                alt="CricCity"
                 width={34}
                 height={34}
                 className="relative top-[-3px] mr-[-6px]"

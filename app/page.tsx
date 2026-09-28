@@ -19,22 +19,21 @@ import { getAllVenues } from "@/lib/supabase/venue-queries"
 import { getPublishedArticles } from "@/lib/supabase/news-queries"
 import type { Metadata } from "next"
 import { SITE_URL, SITE_NAME } from "@/lib/constants"
-import { websiteJsonLd, organizationJsonLd } from "@/lib/seo"
 
 export const metadata: Metadata = {
   description: 'Your home for cricket stats, league standings, match analysis, and fan culture across SA20, ILT20, LPL, MLC, NPL, The Hundred, and more franchise leagues worldwide.',
   alternates: { canonical: SITE_URL },
   openGraph: {
-    title: 'CricCity — Live Cricket Scores, Stats & News',
+    title: 'Cricket Stats, Leagues & Match Analysis | CricCity',
     description: 'Your home for cricket stats, league standings, match analysis, and fan culture across SA20, ILT20, LPL, MLC, NPL, and more.',
     url: SITE_URL,
     siteName: SITE_NAME,
     type: 'website',
-    images: [{ url: `${SITE_URL}/opengraph-image.png`, width: 1200, height: 630, alt: 'CricCity' }],
+    images: [{ url: `${SITE_URL}/opengraph-image.png`, width: 1200, height: 630, alt: 'CricCity — Cricket Stats, Insights & Fan Culture' }],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'CricCity — Live Cricket Scores, Stats & News',
+    title: 'Cricket Stats, Leagues & Match Analysis | CricCity',
     description: 'Your home for cricket stats, league standings, match analysis, and fan culture.',
     images: [`${SITE_URL}/opengraph-image.png`],
   },
@@ -514,15 +513,6 @@ export default async function HomePage() {
       </Section>
 
       <Footer />
-
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd()) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd()) }}
-      />
     </PageWrapper>
   )
 }
