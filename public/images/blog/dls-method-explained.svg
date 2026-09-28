@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="630" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1e293b"/>
+      <stop offset="40%" stop-color="#334155"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <radialGradient id="glow1" cx="400" cy="220" r="400" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#60a5fa" stop-opacity="0.1"/>
+      <stop offset="100%" stop-color="#60a5fa" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow2" cx="900" cy="400" r="350" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#a78bfa" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#a78bfa" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect width="1200" height="630" fill="url(#glow1)"/>
+  <rect width="1200" height="630" fill="url(#glow2)"/>
+
+  <!-- Grid -->
+  <g stroke="#ffffff" stroke-opacity="0.03" stroke-width="1">
+    <line x1="0" y1="157" x2="1200" y2="157"/>
+    <line x1="0" y1="315" x2="1200" y2="315"/>
+    <line x1="0" y1="473" x2="1200" y2="473"/>
+    <line x1="300" y1="0" x2="300" y2="630"/>
+    <line x1="600" y1="0" x2="600" y2="630"/>
+    <line x1="900" y1="0" x2="900" y2="630"/>
+  </g>
+
+  <!-- DLS curve graph (left) -->
+  <g transform="translate(75, 130)">
+    <!-- Axes -->
+    <line x1="0" y1="230" x2="250" y2="230" stroke="#ffffff" stroke-opacity="0.12" stroke-width="1.5"/>
+    <line x1="0" y1="0" x2="0" y2="230" stroke="#ffffff" stroke-opacity="0.12" stroke-width="1.5"/>
+    <!-- Grid lines -->
+    <line x1="0" y1="58" x2="250" y2="58" stroke="#ffffff" stroke-opacity="0.04" stroke-width="1"/>
+    <line x1="0" y1="115" x2="250" y2="115" stroke="#ffffff" stroke-opacity="0.04" stroke-width="1"/>
+    <line x1="0" y1="173" x2="250" y2="173" stroke="#ffffff" stroke-opacity="0.04" stroke-width="1"/>
+    <line x1="63" y1="0" x2="63" y2="230" stroke="#ffffff" stroke-opacity="0.04" stroke-width="1"/>
+    <line x1="125" y1="0" x2="125" y2="230" stroke="#ffffff" stroke-opacity="0.04" stroke-width="1"/>
+    <line x1="188" y1="0" x2="188" y2="230" stroke="#ffffff" stroke-opacity="0.04" stroke-width="1"/>
+    <!-- DLS-style curves (resources remaining) -->
+    <path d="M0,10 Q60,15 120,50 Q180,100 220,180 Q240,215 250,228" fill="none" stroke="#60a5fa" stroke-width="2.5" opacity="0.7"/>
+    <path d="M0,40 Q60,50 120,85 Q180,135 220,195 Q240,220 250,228" fill="none" stroke="#60a5fa" stroke-width="2" opacity="0.5"/>
+    <path d="M0,75 Q60,85 120,120 Q180,165 220,210 Q240,225 250,228" fill="none" stroke="#60a5fa" stroke-width="1.5" opacity="0.35"/>
+    <path d="M0,120 Q60,130 120,155 Q180,190 220,220 Q240,228 250,228" fill="none" stroke="#60a5fa" stroke-width="1.2" opacity="0.25"/>
+    <!-- Axis labels -->
+    <text x="125" y="250" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" fill="#94a3b8" opacity="0.5">Overs</text>
+    <text x="-12" y="115" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" fill="#94a3b8" opacity="0.5" transform="rotate(-90, -12, 115)">Resources %</text>
+    <!-- Wicket labels -->
+    <text x="255" y="14" font-family="system-ui, sans-serif" font-size="9" fill="#60a5fa" opacity="0.5">0 wkts</text>
+    <text x="255" y="44" font-family="system-ui, sans-serif" font-size="9" fill="#60a5fa" opacity="0.4">2 wkts</text>
+    <text x="255" y="78" font-family="system-ui, sans-serif" font-size="9" fill="#60a5fa" opacity="0.3">5 wkts</text>
+  </g>
+
+  <!-- Rain cloud (right) -->
+  <g transform="translate(1010, 175)" opacity="0.15">
+    <ellipse cx="0" cy="0" rx="50" ry="30" fill="#ffffff"/>
+    <ellipse cx="-30" cy="10" rx="35" ry="25" fill="#ffffff"/>
+    <ellipse cx="30" cy="10" rx="35" ry="25" fill="#ffffff"/>
+    <ellipse cx="0" cy="15" rx="55" ry="20" fill="#ffffff"/>
+    <!-- Rain drops -->
+    <line x1="-25" y1="35" x2="-30" y2="55" stroke="#60a5fa" stroke-width="2" stroke-linecap="round" opacity="0.6"/>
+    <line x1="-5" y1="38" x2="-10" y2="62" stroke="#60a5fa" stroke-width="2" stroke-linecap="round" opacity="0.5"/>
+    <line x1="15" y1="35" x2="10" y2="55" stroke="#60a5fa" stroke-width="2" stroke-linecap="round" opacity="0.6"/>
+    <line x1="35" y1="32" x2="30" y2="48" stroke="#60a5fa" stroke-width="2" stroke-linecap="round" opacity="0.4"/>
+    <line x1="-40" y1="30" x2="-45" y2="48" stroke="#60a5fa" stroke-width="2" stroke-linecap="round" opacity="0.4"/>
+  </g>
+
+  <!-- Calculator icon (center-right) -->
+  <g transform="translate(1020, 320)" opacity="0.1">
+    <rect x="-25" y="-35" width="50" height="70" rx="6" fill="#ffffff"/>
+    <rect x="-18" y="-28" width="36" height="16" rx="2" fill="#1e293b"/>
+    <circle cx="-10" cy="2" r="4" fill="#1e293b"/>
+    <circle cx="10" cy="2" r="4" fill="#1e293b"/>
+    <circle cx="-10" cy="18" r="4" fill="#1e293b"/>
+    <circle cx="10" cy="18" r="4" fill="#1e293b"/>
+  </g>
+
+  <!-- Sparkles -->
+  <g stroke="#ffffff" stroke-width="1.5" stroke-linecap="round" opacity="0.15">
+    <line x1="380" y1="110" x2="388" y2="102"/>
+    <line x1="384" y1="100" x2="384" y2="112"/>
+    <line x1="820" y1="130" x2="828" y2="122"/>
+    <line x1="824" y1="120" x2="824" y2="132"/>
+  </g>
+
+  <!-- Title -->
+  <text x="600" y="250" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-weight="800" font-size="72" fill="#ffffff" letter-spacing="-2">DLS METHOD</text>
+  <text x="600" y="320" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-weight="600" font-size="34" fill="#93c5fd" letter-spacing="6">EXPLAINED</text>
+
+  <!-- Divider -->
+  <line x1="420" y1="348" x2="780" y2="348" stroke="#60a5fa" stroke-width="1.5" opacity="0.25"/>
+
+  <!-- Subtitle -->
+  <text x="600" y="395" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-weight="400" font-size="22" fill="#cbd5e1" opacity="0.85">How Rain Rules Work in Cricket</text>
+  <text x="600" y="435" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-weight="400" font-size="20" fill="#94a3b8" opacity="0.6">Resources | Par Score | Revised Targets</text>
+
+  <!-- Badges -->
+  <g transform="translate(370, 465)">
+    <rect x="0" y="0" width="90" height="32" rx="16" fill="#ffffff" fill-opacity="0.06" stroke="#ffffff" stroke-opacity="0.1" stroke-width="1"/>
+    <text x="45" y="21" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="600" font-size="12" fill="#94a3b8" letter-spacing="0.5">ODI</text>
+  </g>
+  <g transform="translate(490, 465)">
+    <rect x="0" y="0" width="90" height="32" rx="16" fill="#ffffff" fill-opacity="0.06" stroke="#ffffff" stroke-opacity="0.1" stroke-width="1"/>
+    <text x="45" y="21" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="600" font-size="12" fill="#94a3b8" letter-spacing="0.5">T20I</text>
+  </g>
+  <g transform="translate(610, 465)">
+    <rect x="0" y="0" width="140" height="32" rx="16" fill="#ffffff" fill-opacity="0.06" stroke="#ffffff" stroke-opacity="0.1" stroke-width="1"/>
+    <text x="70" y="21" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="600" font-size="12" fill="#94a3b8" letter-spacing="0.5">FRANCHISE</text>
+  </g>
+
+  <!-- Bottom bar -->
+  <rect x="0" y="580" width="1200" height="50" fill="#0f172a" fill-opacity="0.5"/>
+  <text x="600" y="612" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-weight="600" font-size="16" fill="#60a5fa" letter-spacing="3">CRICCITY.IN</text>
+</svg>

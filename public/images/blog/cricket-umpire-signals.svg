@@ -1,0 +1,135 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="630" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#422006"/>
+      <stop offset="40%" stop-color="#78350f"/>
+      <stop offset="100%" stop-color="#1c1917"/>
+    </linearGradient>
+    <radialGradient id="glow1" cx="600" cy="250" r="450" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#fbbf24" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#fbbf24" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow2" cx="200" cy="400" r="300" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.05"/>
+      <stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect width="1200" height="630" fill="url(#glow1)"/>
+  <rect width="1200" height="630" fill="url(#glow2)"/>
+
+  <!-- Grid -->
+  <g stroke="#ffffff" stroke-opacity="0.03" stroke-width="1">
+    <line x1="0" y1="157" x2="1200" y2="157"/>
+    <line x1="0" y1="315" x2="1200" y2="315"/>
+    <line x1="0" y1="473" x2="1200" y2="473"/>
+    <line x1="300" y1="0" x2="300" y2="630"/>
+    <line x1="600" y1="0" x2="600" y2="630"/>
+    <line x1="900" y1="0" x2="900" y2="630"/>
+  </g>
+
+  <!-- Umpire figure "Six" signal (left) - arm raised -->
+  <g transform="translate(160, 160)" opacity="0.3">
+    <!-- Head -->
+    <circle cx="0" cy="0" r="18" fill="#ffffff"/>
+    <!-- Body -->
+    <line x1="0" y1="18" x2="0" y2="80" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+    <!-- Left arm raised (six signal) -->
+    <line x1="0" y1="35" x2="-30" y2="-5" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round"/>
+    <!-- Right arm raised (six signal) -->
+    <line x1="0" y1="35" x2="30" y2="-5" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round"/>
+    <!-- Legs -->
+    <line x1="0" y1="80" x2="-15" y2="120" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round"/>
+    <line x1="0" y1="80" x2="15" y2="120" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round"/>
+    <!-- Label -->
+    <text x="0" y="145" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="600" font-size="12" fill="#fde68a" opacity="0.6">SIX</text>
+  </g>
+
+  <!-- Umpire figure "Out" signal (right) - finger raised -->
+  <g transform="translate(1040, 160)" opacity="0.25">
+    <!-- Head -->
+    <circle cx="0" cy="0" r="18" fill="#ffffff"/>
+    <!-- Body -->
+    <line x1="0" y1="18" x2="0" y2="80" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+    <!-- Left arm down -->
+    <line x1="0" y1="35" x2="-25" y2="65" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round"/>
+    <!-- Right arm raised with finger up (out signal) -->
+    <line x1="0" y1="35" x2="20" y2="5" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round"/>
+    <line x1="20" y1="5" x2="20" y2="-20" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+    <!-- Legs -->
+    <line x1="0" y1="80" x2="-15" y2="120" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round"/>
+    <line x1="0" y1="80" x2="15" y2="120" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round"/>
+    <!-- Label -->
+    <text x="0" y="145" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="600" font-size="12" fill="#fde68a" opacity="0.6">OUT</text>
+  </g>
+
+  <!-- Umpire figure "Wide" signal (center-left, smaller) -->
+  <g transform="translate(340, 180) scale(0.7)" opacity="0.15">
+    <circle cx="0" cy="0" r="18" fill="#ffffff"/>
+    <line x1="0" y1="18" x2="0" y2="80" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+    <!-- Arms stretched wide -->
+    <line x1="0" y1="35" x2="-45" y2="35" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round"/>
+    <line x1="0" y1="35" x2="45" y2="35" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round"/>
+    <line x1="0" y1="80" x2="-15" y2="120" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round"/>
+    <line x1="0" y1="80" x2="15" y2="120" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round"/>
+  </g>
+
+  <!-- Umpire figure "Four" signal (center-right, smaller) -->
+  <g transform="translate(860, 185) scale(0.7)" opacity="0.15">
+    <circle cx="0" cy="0" r="18" fill="#ffffff"/>
+    <line x1="0" y1="18" x2="0" y2="80" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+    <!-- Right arm waving horizontally -->
+    <line x1="0" y1="35" x2="40" y2="20" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round"/>
+    <!-- Left arm down -->
+    <line x1="0" y1="35" x2="-20" y2="60" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round"/>
+    <line x1="0" y1="80" x2="-15" y2="120" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round"/>
+    <line x1="0" y1="80" x2="15" y2="120" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round"/>
+  </g>
+
+  <!-- Sparkles -->
+  <g stroke="#fde68a" stroke-width="1.5" stroke-linecap="round" opacity="0.2">
+    <line x1="470" y1="110" x2="478" y2="102"/>
+    <line x1="474" y1="100" x2="474" y2="112"/>
+    <line x1="730" y1="120" x2="738" y2="112"/>
+    <line x1="734" y1="110" x2="734" y2="122"/>
+  </g>
+  <g fill="#fbbf24">
+    <circle cx="500" cy="480" r="1.5" opacity="0.12"/>
+    <circle cx="700" cy="490" r="1.5" opacity="0.1"/>
+    <circle cx="300" cy="420" r="1.2" opacity="0.08"/>
+    <circle cx="900" cy="430" r="1.2" opacity="0.08"/>
+  </g>
+
+  <!-- Title -->
+  <text x="600" y="340" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-weight="800" font-size="62" fill="#ffffff" letter-spacing="-1">UMPIRE SIGNALS</text>
+  <text x="600" y="400" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-weight="600" font-size="32" fill="#fde68a" letter-spacing="5">COMPLETE GUIDE</text>
+
+  <!-- Divider -->
+  <line x1="400" y1="425" x2="800" y2="425" stroke="#fbbf24" stroke-width="1.5" opacity="0.2"/>
+
+  <!-- Subtitle -->
+  <text x="600" y="465" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-weight="400" font-size="22" fill="#fef3c7" opacity="0.75">Every Cricket Signal Explained with Visuals</text>
+
+  <!-- Badges -->
+  <g transform="translate(340, 490)">
+    <rect x="0" y="0" width="100" height="32" rx="16" fill="#fbbf24" fill-opacity="0.08" stroke="#fbbf24" stroke-opacity="0.15" stroke-width="1"/>
+    <text x="50" y="21" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="600" font-size="11" fill="#fde68a" letter-spacing="0.5">BATTING</text>
+  </g>
+  <g transform="translate(470, 490)">
+    <rect x="0" y="0" width="100" height="32" rx="16" fill="#fbbf24" fill-opacity="0.08" stroke="#fbbf24" stroke-opacity="0.15" stroke-width="1"/>
+    <text x="50" y="21" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="600" font-size="11" fill="#fde68a" letter-spacing="0.5">BOWLING</text>
+  </g>
+  <g transform="translate(600, 490)">
+    <rect x="0" y="0" width="100" height="32" rx="16" fill="#fbbf24" fill-opacity="0.08" stroke="#fbbf24" stroke-opacity="0.15" stroke-width="1"/>
+    <text x="50" y="21" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="600" font-size="11" fill="#fde68a" letter-spacing="0.5">PENALTY</text>
+  </g>
+  <g transform="translate(730, 490)">
+    <rect x="0" y="0" width="100" height="32" rx="16" fill="#fbbf24" fill-opacity="0.08" stroke="#fbbf24" stroke-opacity="0.15" stroke-width="1"/>
+    <text x="50" y="21" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="600" font-size="11" fill="#fde68a" letter-spacing="0.5">DRS</text>
+  </g>
+
+  <!-- Bottom bar -->
+  <rect x="0" y="580" width="1200" height="50" fill="#0c0a09" fill-opacity="0.5"/>
+  <text x="600" y="612" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-weight="600" font-size="16" fill="#fbbf24" letter-spacing="3">CRICCITY.IN</text>
+</svg>
