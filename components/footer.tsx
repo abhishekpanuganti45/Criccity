@@ -57,8 +57,7 @@ const primaryLinks = [
   { href: "/teams", label: "Teams" },
   { href: "/venues", label: "Venues" },
   // { href: "/rankings", label: "Rankings" }, // MVP: hidden until post-launch
-  { href: "/news", label: "News" },
-  { href: "/blog", label: "Blog" },
+  { href: "/blog", label: "Blogs" },
 ] as const
 
 const secondaryLinks = [

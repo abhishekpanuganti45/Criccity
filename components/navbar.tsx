@@ -16,8 +16,7 @@ const NAV_LINKS = [
   { href: "/teams", label: "Teams" },
   { href: "/venues", label: "Venues" },
   // { href: "/rankings", label: "Rankings" }, // MVP: hidden until post-launch
-  { href: "/news", label: "News" },
-  { href: "/blog", label: "Blog" },
+  { href: "/blog", label: "Blogs" },
   { href: "/about", label: "About" },
   { href: "/contact", label: "Contact" },
 ] as const
@@ -298,7 +297,7 @@ export default function Navbar() {
               <circle cx="12" cy="10" r="3" />
             </svg>
           )},
-          { href: "/news", label: "News", icon: () => (
+          { href: "/blog", label: "Blogs", icon: () => (
             <svg viewBox="0 0 24 24" className="size-[22px]" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
               <path d="M19 3H7a2 2 0 00-2 2v14a2 2 0 002 2h12a2 2 0 002-2V5a2 2 0 00-2-2z" />
               <path d="M5 8v11a2 2 0 01-2-2V10a2 2 0 012-2z" />
