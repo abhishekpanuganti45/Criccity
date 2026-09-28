@@ -90,10 +90,10 @@ const matches: MatchRow[] = [
   m(38, "Match 38", "2027-01-16", "19:15", MR, MS, MARVEL),
   m(39, "Match 39", "2027-01-17", "13:40", HH, SS, NINJA),
   m(40, "Match 40", "2027-01-17", "18:15", BH, ST, GABBA),
-  m(41, "Qualifier", "2027-01-19", null, TBA_TEAM, TBA_TEAM, { name: "TBA", city: null }, "Qualifier"),
-  m(42, "Knockout", "2027-01-20", null, TBA_TEAM, TBA_TEAM, { name: "TBA", city: null }, "Knockout"),
-  m(43, "Challenger", "2027-01-23", null, TBA_TEAM, TBA_TEAM, { name: "TBA", city: null }, "Challenger"),
-  m(44, "Final", "2027-01-26", null, TBA_TEAM, TBA_TEAM, { name: "TBA", city: null }, "Final"),
+  m(41, "Qualifier", "2027-01-19", null, TBA_TEAM, TBA_TEAM, { name: "TBA", city: "" }, "Qualifier"),
+  m(42, "Knockout", "2027-01-20", null, TBA_TEAM, TBA_TEAM, { name: "TBA", city: "" }, "Knockout"),
+  m(43, "Challenger", "2027-01-23", null, TBA_TEAM, TBA_TEAM, { name: "TBA", city: "" }, "Challenger"),
+  m(44, "Final", "2027-01-26", null, TBA_TEAM, TBA_TEAM, { name: "TBA", city: "" }, "Final"),
 ]
 
 function formatDateHeader(dateStr: string): string {
