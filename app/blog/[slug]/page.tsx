@@ -28,9 +28,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const meta = getPostMeta(slug)
   if (!meta) return {}
   const ogCover = meta.coverImage && !meta.coverImage.endsWith(".svg") ? meta.coverImage : null
-  const ogImages = ogCover
-    ? [{ url: ogCover.startsWith("http") ? ogCover : `${SITE_URL}${ogCover}`, width: 1200, height: 630, alt: meta.title }]
-    : undefined
+  const ogImageUrl = ogCover
+    ? (ogCover.startsWith("http") ? ogCover : `${SITE_URL}${ogCover}`)
+    : `${SITE_URL}/opengraph-image.png`
+  const ogImages = [{ url: ogImageUrl, width: 1200, height: 630, alt: meta.title }]
 
   return {
     title: `${meta.title} | CricCity`,
@@ -42,13 +43,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       url: `${SITE_URL}/blog/${slug}`,
       siteName: SITE_NAME,
       type: "article",
-      ...(ogImages && { images: ogImages }),
+      images: ogImages,
     },
     twitter: {
       card: "summary_large_image",
       title: meta.title,
       description: meta.description,
-      ...(ogImages && { images: ogImages }),
+      images: ogImages,
     },
   }
 }
