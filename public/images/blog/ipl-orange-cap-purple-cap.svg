@@ -1,0 +1,153 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="630" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1a1a2e"/>
+      <stop offset="35%" stop-color="#16213e"/>
+      <stop offset="100%" stop-color="#0f0f1a"/>
+    </linearGradient>
+    <radialGradient id="glowOrange" cx="340" cy="220" r="280" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#f97316" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#f97316" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowPurple" cx="860" cy="220" r="280" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#a855f7" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#a855f7" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="orangeCap" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fdba74"/>
+      <stop offset="40%" stop-color="#f97316"/>
+      <stop offset="100%" stop-color="#c2410c"/>
+    </linearGradient>
+    <linearGradient id="purpleCap" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#c4b5fd"/>
+      <stop offset="40%" stop-color="#a855f7"/>
+      <stop offset="100%" stop-color="#7e22ce"/>
+    </linearGradient>
+    <linearGradient id="orangeShine" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fef3c7" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#f97316" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="purpleShine" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ede9fe" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#a855f7" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect width="1200" height="630" fill="url(#glowOrange)"/>
+  <rect width="1200" height="630" fill="url(#glowPurple)"/>
+
+  <!-- Subtle grid -->
+  <g stroke="#ffffff" stroke-opacity="0.03" stroke-width="1">
+    <line x1="0" y1="157" x2="1200" y2="157"/>
+    <line x1="0" y1="315" x2="1200" y2="315"/>
+    <line x1="0" y1="473" x2="1200" y2="473"/>
+    <line x1="300" y1="0" x2="300" y2="630"/>
+    <line x1="600" y1="0" x2="600" y2="630"/>
+    <line x1="900" y1="0" x2="900" y2="630"/>
+  </g>
+
+  <!-- Orange Cap (left) -->
+  <g transform="translate(300, 195)">
+    <!-- Cap brim -->
+    <ellipse cx="0" cy="18" rx="75" ry="20" fill="url(#orangeCap)" opacity="0.85"/>
+    <!-- Cap dome -->
+    <path d="M-75,18 Q-75,-35 -45,-55 Q-15,-70 15,-55 Q45,-40 60,-25 Q75,-10 75,18" fill="url(#orangeCap)"/>
+    <!-- Cap button on top -->
+    <circle cx="-5" cy="-58" r="6" fill="#fdba74" opacity="0.8"/>
+    <!-- Visor -->
+    <path d="M-75,18 Q-85,25 -80,35 Q-70,42 -50,38 Q-30,30 -20,18" fill="#c2410c" opacity="0.6"/>
+    <!-- Shine highlight -->
+    <path d="M-50,-40 Q-30,-55 0,-50 Q20,-45 30,-30" fill="url(#orangeShine)" opacity="0.4"/>
+    <!-- Stitch line -->
+    <path d="M-60,-5 Q-30,-35 0,-40 Q30,-35 55,-10" fill="none" stroke="#fdba74" stroke-width="1" stroke-dasharray="3 4" opacity="0.3"/>
+    <!-- Label -->
+    <text x="0" y="0" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-weight="800" font-size="16" fill="#1a1a2e" letter-spacing="1" opacity="0.7">ORANGE</text>
+  </g>
+
+  <!-- Orange glow ring -->
+  <circle cx="300" cy="195" r="95" fill="none" stroke="#f97316" stroke-width="1" opacity="0.15"/>
+  <circle cx="300" cy="195" r="110" fill="none" stroke="#f97316" stroke-width="0.5" opacity="0.08"/>
+
+  <!-- Purple Cap (right) -->
+  <g transform="translate(900, 195)">
+    <!-- Cap brim -->
+    <ellipse cx="0" cy="18" rx="75" ry="20" fill="url(#purpleCap)" opacity="0.85"/>
+    <!-- Cap dome -->
+    <path d="M-75,18 Q-75,-35 -45,-55 Q-15,-70 15,-55 Q45,-40 60,-25 Q75,-10 75,18" fill="url(#purpleCap)"/>
+    <!-- Cap button on top -->
+    <circle cx="-5" cy="-58" r="6" fill="#c4b5fd" opacity="0.8"/>
+    <!-- Visor -->
+    <path d="M-75,18 Q-85,25 -80,35 Q-70,42 -50,38 Q-30,30 -20,18" fill="#7e22ce" opacity="0.6"/>
+    <!-- Shine highlight -->
+    <path d="M-50,-40 Q-30,-55 0,-50 Q20,-45 30,-30" fill="url(#purpleShine)" opacity="0.4"/>
+    <!-- Stitch line -->
+    <path d="M-60,-5 Q-30,-35 0,-40 Q30,-35 55,-10" fill="none" stroke="#c4b5fd" stroke-width="1" stroke-dasharray="3 4" opacity="0.3"/>
+    <!-- Label -->
+    <text x="0" y="0" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-weight="800" font-size="16" fill="#ffffff" letter-spacing="1" opacity="0.8">PURPLE</text>
+  </g>
+
+  <!-- Purple glow ring -->
+  <circle cx="900" cy="195" r="95" fill="none" stroke="#a855f7" stroke-width="1" opacity="0.15"/>
+  <circle cx="900" cy="195" r="110" fill="none" stroke="#a855f7" stroke-width="0.5" opacity="0.08"/>
+
+  <!-- Center ampersand with decorative lines -->
+  <line x1="430" y1="195" x2="560" y2="195" stroke="#ffffff" stroke-opacity="0.08" stroke-width="1"/>
+  <line x1="640" y1="195" x2="770" y2="195" stroke="#ffffff" stroke-opacity="0.08" stroke-width="1"/>
+  <text x="600" y="208" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-weight="300" font-size="40" fill="#ffffff" opacity="0.2">&amp;</text>
+
+  <!-- Cricket ball (decorative, between caps) -->
+  <g transform="translate(600, 135)" opacity="0.12">
+    <circle r="18" fill="#ffffff"/>
+    <path d="M-15,-10 Q-5,-18 5,-10" fill="none" stroke="#dc2626" stroke-width="1.5"/>
+    <path d="M-15,10 Q-5,18 5,10" fill="none" stroke="#dc2626" stroke-width="1.5"/>
+  </g>
+
+  <!-- Sparkle accents -->
+  <g stroke="#ffffff" stroke-width="1.5" stroke-linecap="round" opacity="0.15">
+    <line x1="195" y1="130" x2="205" y2="120"/>
+    <line x1="200" y1="118" x2="200" y2="132"/>
+    <line x1="995" y1="125" x2="1005" y2="115"/>
+    <line x1="1000" y1="113" x2="1000" y2="127"/>
+    <line x1="500" y1="100" x2="506" y2="94"/>
+    <line x1="503" y1="92" x2="503" y2="102"/>
+    <line x1="700" y1="105" x2="706" y2="99"/>
+    <line x1="703" y1="97" x2="703" y2="107"/>
+  </g>
+
+  <!-- Scattered dots -->
+  <g fill="#ffffff">
+    <circle cx="150" cy="350" r="1.5" opacity="0.1"/>
+    <circle cx="1050" cy="380" r="1.5" opacity="0.1"/>
+    <circle cx="450" cy="480" r="1.2" opacity="0.08"/>
+    <circle cx="750" cy="490" r="1.2" opacity="0.08"/>
+  </g>
+
+  <!-- Title -->
+  <text x="600" y="345" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-weight="800" font-size="62" fill="#ffffff" letter-spacing="-1">ORANGE CAP &amp; PURPLE CAP</text>
+  <text x="600" y="405" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-weight="600" font-size="30" fill="#fdba74" letter-spacing="5">IPL AWARDS EXPLAINED</text>
+
+  <!-- Divider -->
+  <line x1="400" y1="430" x2="800" y2="430" stroke="#ffffff" stroke-width="1" opacity="0.1"/>
+
+  <!-- Subtitle -->
+  <text x="600" y="470" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-weight="400" font-size="22" fill="#e2e8f0" opacity="0.75">Complete Winners List | 2008 — 2026</text>
+
+  <!-- Stats badges -->
+  <g transform="translate(355, 495)">
+    <rect x="0" y="0" width="120" height="32" rx="16" fill="#f97316" fill-opacity="0.1" stroke="#f97316" stroke-opacity="0.2" stroke-width="1"/>
+    <text x="60" y="21" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="600" font-size="12" fill="#fdba74" letter-spacing="0.5">TOP SCORERS</text>
+  </g>
+  <g transform="translate(540, 495)">
+    <rect x="0" y="0" width="120" height="32" rx="16" fill="#ffffff" fill-opacity="0.05" stroke="#ffffff" stroke-opacity="0.1" stroke-width="1"/>
+    <text x="60" y="21" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="600" font-size="12" fill="#94a3b8" letter-spacing="0.5">19 SEASONS</text>
+  </g>
+  <g transform="translate(725, 495)">
+    <rect x="0" y="0" width="120" height="32" rx="16" fill="#a855f7" fill-opacity="0.1" stroke="#a855f7" stroke-opacity="0.2" stroke-width="1"/>
+    <text x="60" y="21" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="600" font-size="12" fill="#c4b5fd" letter-spacing="0.5">TOP WICKETS</text>
+  </g>
+
+  <!-- Bottom bar -->
+  <rect x="0" y="580" width="1200" height="50" fill="#0a0a12" fill-opacity="0.5"/>
+  <text x="600" y="612" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-weight="600" font-size="16" fill="#a855f7" letter-spacing="3">CRICCITY.IN</text>
+</svg>

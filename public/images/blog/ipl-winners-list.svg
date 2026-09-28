@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="630" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#7c2d12"/>
+      <stop offset="40%" stop-color="#9a3412"/>
+      <stop offset="100%" stop-color="#1c1917"/>
+    </linearGradient>
+    <radialGradient id="glow1" cx="600" cy="200" r="450" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#fbbf24" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#fbbf24" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow2" cx="200" cy="500" r="300" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#f97316" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#f97316" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fde68a"/>
+      <stop offset="50%" stop-color="#fbbf24"/>
+      <stop offset="100%" stop-color="#d97706"/>
+    </linearGradient>
+    <linearGradient id="goldShine" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fef3c7"/>
+      <stop offset="50%" stop-color="#fbbf24"/>
+      <stop offset="100%" stop-color="#b45309"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect width="1200" height="630" fill="url(#glow1)"/>
+  <rect width="1200" height="630" fill="url(#glow2)"/>
+
+  <!-- Subtle grid -->
+  <g stroke="#ffffff" stroke-opacity="0.03" stroke-width="1">
+    <line x1="0" y1="157" x2="1200" y2="157"/>
+    <line x1="0" y1="315" x2="1200" y2="315"/>
+    <line x1="0" y1="473" x2="1200" y2="473"/>
+    <line x1="300" y1="0" x2="300" y2="630"/>
+    <line x1="600" y1="0" x2="600" y2="630"/>
+    <line x1="900" y1="0" x2="900" y2="630"/>
+  </g>
+
+  <!-- Trophy (left) -->
+  <g transform="translate(115, 170)">
+    <!-- Cup body -->
+    <path d="M-45,-75 L45,-75 L38,-10 Q32,40 0,60 Q-32,40 -38,-10 Z" fill="url(#gold)" opacity="0.9"/>
+    <!-- Handles -->
+    <path d="M45,-65 Q90,-55 85,-15 Q80,15 40,-5" fill="none" stroke="url(#gold)" stroke-width="6" stroke-linecap="round" opacity="0.6"/>
+    <path d="M-45,-65 Q-90,-55 -85,-15 Q-80,15 -40,-5" fill="none" stroke="url(#gold)" stroke-width="6" stroke-linecap="round" opacity="0.6"/>
+    <!-- Stem -->
+    <rect x="-6" y="60" width="12" height="28" rx="3" fill="url(#gold)" opacity="0.8"/>
+    <!-- Base -->
+    <ellipse cx="0" cy="92" rx="30" ry="8" fill="url(#gold)" opacity="0.7"/>
+    <!-- Star on cup -->
+    <path d="M0,-45 L5,-32 L18,-32 L8,-23 L12,-10 L0,-18 L-12,-10 L-8,-23 L-18,-32 L-5,-32 Z" fill="#fef3c7" opacity="0.6"/>
+    <!-- Shine line -->
+    <line x1="-20" y1="-60" x2="-15" y2="-20" stroke="#fef3c7" stroke-width="2" opacity="0.3" stroke-linecap="round"/>
+  </g>
+
+  <!-- Trophy (right, smaller) -->
+  <g transform="translate(1060, 200) scale(0.7)">
+    <path d="M-45,-75 L45,-75 L38,-10 Q32,40 0,60 Q-32,40 -38,-10 Z" fill="url(#gold)" opacity="0.25"/>
+    <path d="M45,-65 Q90,-55 85,-15 Q80,15 40,-5" fill="none" stroke="url(#gold)" stroke-width="6" stroke-linecap="round" opacity="0.15"/>
+    <path d="M-45,-65 Q-90,-55 -85,-15 Q-80,15 -40,-5" fill="none" stroke="url(#gold)" stroke-width="6" stroke-linecap="round" opacity="0.15"/>
+    <rect x="-6" y="60" width="12" height="28" rx="3" fill="url(#gold)" opacity="0.2"/>
+    <ellipse cx="0" cy="92" rx="30" ry="8" fill="url(#gold)" opacity="0.18"/>
+  </g>
+
+  <!-- Decorative stars scattered -->
+  <g fill="#fbbf24">
+    <circle cx="280" cy="120" r="2.5" opacity="0.4"/>
+    <circle cx="420" cy="90" r="1.8" opacity="0.3"/>
+    <circle cx="780" cy="105" r="2" opacity="0.35"/>
+    <circle cx="950" cy="140" r="1.5" opacity="0.25"/>
+    <circle cx="350" cy="480" r="2" opacity="0.2"/>
+    <circle cx="850" cy="500" r="1.8" opacity="0.2"/>
+    <circle cx="160" cy="430" r="1.5" opacity="0.15"/>
+    <circle cx="1030" cy="420" r="2" opacity="0.15"/>
+  </g>
+
+  <!-- Sparkle accents -->
+  <g stroke="#fde68a" stroke-width="1.5" stroke-linecap="round" opacity="0.25">
+    <line x1="310" y1="160" x2="320" y2="150"/>
+    <line x1="315" y1="148" x2="315" y2="162"/>
+    <line x1="870" y1="170" x2="880" y2="160"/>
+    <line x1="875" y1="158" x2="875" y2="172"/>
+  </g>
+
+  <!-- Title -->
+  <text x="600" y="250" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-weight="800" font-size="76" fill="#ffffff" letter-spacing="-2">IPL WINNERS</text>
+  <text x="600" y="320" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-weight="600" font-size="36" fill="#fde68a" letter-spacing="8">COMPLETE LIST</text>
+
+  <!-- Divider line -->
+  <line x1="420" y1="350" x2="780" y2="350" stroke="#fbbf24" stroke-width="1.5" opacity="0.3"/>
+
+  <!-- Subtitle -->
+  <text x="600" y="395" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-weight="400" font-size="24" fill="#fed7aa" opacity="0.85">Every Champion from 2008 to 2026</text>
+  <text x="600" y="435" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-weight="400" font-size="20" fill="#fdba74" opacity="0.6">19 Seasons | 8 Champions | Finals &amp; Records</text>
+
+  <!-- Team shields row -->
+  <g transform="translate(310, 465)" opacity="0.15">
+    <rect x="0" y="0" width="40" height="50" rx="6" fill="#ffffff"/>
+    <rect x="60" y="0" width="40" height="50" rx="6" fill="#ffffff"/>
+    <rect x="120" y="0" width="40" height="50" rx="6" fill="#ffffff"/>
+    <rect x="180" y="0" width="40" height="50" rx="6" fill="#ffffff"/>
+    <rect x="240" y="0" width="40" height="50" rx="6" fill="#ffffff"/>
+    <rect x="300" y="0" width="40" height="50" rx="6" fill="#ffffff"/>
+    <rect x="360" y="0" width="40" height="50" rx="6" fill="#ffffff"/>
+    <rect x="420" y="0" width="40" height="50" rx="6" fill="#ffffff"/>
+    <rect x="480" y="0" width="40" height="50" rx="6" fill="#ffffff"/>
+    <rect x="540" y="0" width="40" height="50" rx="6" fill="#ffffff"/>
+  </g>
+
+  <!-- Bottom bar -->
+  <rect x="0" y="580" width="1200" height="50" fill="#0c0a09" fill-opacity="0.5"/>
+  <text x="600" y="612" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-weight="600" font-size="16" fill="#fbbf24" letter-spacing="3">CRICCITY.IN</text>
+</svg>
