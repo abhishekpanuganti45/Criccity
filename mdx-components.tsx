@@ -1,9 +1,11 @@
 import type { MDXComponents } from "mdx/types";
 import { SA20Schedule } from "@/components/blog/sa20-2027-schedule";
+import { BBLSchedule } from "@/components/blog/bbl-2026-27-schedule";
 
 export function useMDXComponents(components: MDXComponents): MDXComponents {
   return {
     SA20Schedule,
+    BBLSchedule,
     h1: ({ children }) => (
       <h1 className="text-3xl font-bold text-text-primary mt-10 mb-4">{children}</h1>
     ),
