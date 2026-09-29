@@ -67,6 +67,7 @@ export function TeamCoverCard({
               src={logoUrl}
               alt=""
               fill
+              sizes="128px"
               className="object-contain"
             />
           </div>

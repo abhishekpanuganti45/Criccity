@@ -4,11 +4,12 @@ import * as React from "react"
 import Link from "next/link"
 import Image from "next/image"
 import { usePathname } from "next/navigation"
-import { useTheme } from "next-themes"
-import { Search, Menu, X, Sun, Moon } from "lucide-react"
+import dynamic from "next/dynamic"
+import { Search, Menu, X } from "lucide-react"
 import { cn, focusRing } from "@/lib/utils"
 import { useFocusTrap } from "@/lib/use-focus-trap"
-import { SearchModal } from "@/components/search-modal"
+
+const SearchModal = dynamic(() => import("@/components/search-modal").then(m => m.SearchModal), { ssr: false })
 
 const NAV_LINKS = [
   { href: "/", label: "Home" },
@@ -23,18 +24,11 @@ const NAV_LINKS = [
 
 export default function Navbar() {
   const pathname = usePathname()
-  const { resolvedTheme, setTheme } = useTheme()
-  const [mounted, setMounted] = React.useState(false)
   const [mobileOpen, setMobileOpen] = React.useState(false)
   const [searchOpen, setSearchOpen] = React.useState(false)
   const [scrolled, setScrolled] = React.useState(false)
   const mobileMenuRef = React.useRef<HTMLDivElement>(null)
   useFocusTrap(mobileMenuRef, mobileOpen)
-
-  React.useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    setMounted(true)
-  }, [])
 
   React.useEffect(() => {
     function onScroll() {
@@ -78,8 +72,6 @@ export default function Navbar() {
     return pathname.startsWith(href)
   }
 
-  const isDark = resolvedTheme === "dark"
-
   return (
     <>
       <div className="sticky top-0 z-[var(--z-navbar)] w-full px-2 pt-1 pb-0 sm:px-4 sm:pt-4 lg:px-6">
@@ -118,6 +110,7 @@ export default function Navbar() {
                 alt="CricCity"
                 width={34}
                 height={34}
+                priority
                 className="relative top-[-3px] mr-[-6px]"
               />
               <span className="text-h4 font-semibold tracking-wider text-text-primary font-[family-name:var(--font-luckiest)] lg:text-h3">
@@ -178,19 +171,6 @@ export default function Navbar() {
             </button>
 
             {/* Theme toggle — MVP: hidden until post-launch */}
-            {false && mounted && (
-              <button
-                type="button"
-                aria-label={isDark ? "Switch to light theme" : "Switch to dark theme"}
-                onClick={() => setTheme(isDark ? "light" : "dark")}
-                className={cn(
-                  "flex size-10 items-center justify-center rounded-lg text-text-secondary transition-colors hover:bg-surface-hover hover:text-text-primary",
-                  focusRing
-                )}
-              >
-                {isDark ? <Sun className="size-5" /> : <Moon className="size-5" />}
-              </button>
-            )}
           </nav>
         </header>
 

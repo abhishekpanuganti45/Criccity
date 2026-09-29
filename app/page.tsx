@@ -2,7 +2,7 @@ import Navbar from "@/components/navbar"
 import Footer from "@/components/footer"
 import Link from "next/link"
 import Image from "next/image"
-import { ArrowRight, Trophy, Users, MapPin, Newspaper, BookOpen, BarChart3, Cake, TrendingUp, Globe, CalendarDays, HelpCircle, Medal, ChevronRight } from "lucide-react"
+import { ArrowRight, BarChart3, Cake, TrendingUp, Globe, CalendarDays, HelpCircle, Medal } from "lucide-react"
 import { LeagueCoverCard } from "@/components/league-cover-card"
 import { TeamCoverCard } from "@/components/team-cover-card"
 import { VenueCard } from "@/components/cricket/venue-card/venue-card"
@@ -224,6 +224,7 @@ export default async function HomePage() {
                           src={post.coverImage}
                           alt={post.title}
                           fill
+                          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                           className="object-cover transition-transform duration-moderate ease-default group-hover:scale-[1.02]"
                         />
                       </div>
@@ -295,6 +296,7 @@ export default async function HomePage() {
                           src={article.cover_image_url}
                           alt={article.title}
                           fill
+                          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                           className="object-cover transition-transform duration-moderate ease-default group-hover:scale-[1.02]"
                         />
                       </div>

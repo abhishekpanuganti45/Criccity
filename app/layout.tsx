@@ -4,7 +4,7 @@ import Script from 'next/script'
 import { Analytics } from '@vercel/analytics/next'
 import { ThemeProvider } from '@/components/theme-provider'
 import { AnalyticsLoader } from '@/components/analytics-loader'
-import { CookieConsent } from '@/components/cookie-consent'
+import { LazyCookieConsent } from '@/components/lazy-cookie-consent'
 import { SITE_URL, SITE_NAME, SITE_DESCRIPTION, GA_ID, TWITTER_HANDLE, SOCIAL_URLS, CONTACT_EMAIL } from '@/lib/constants'
 import './globals.css'
 
@@ -55,8 +55,8 @@ const jsonLd = {
   ],
 }
 
-const inter = Inter({ subsets: ['latin'], variable: '--font-inter' })
-const luckiestGuy = Luckiest_Guy({ weight: '400', subsets: ['latin'], variable: '--font-luckiest' })
+const inter = Inter({ subsets: ['latin'], variable: '--font-inter', display: 'swap' })
+const luckiestGuy = Luckiest_Guy({ weight: '400', subsets: ['latin'], variable: '--font-luckiest', display: 'swap' })
 
 export const metadata: Metadata = {
   title: 'Cricket Stats, Leagues & Match Analysis | CricCity',
@@ -90,12 +90,13 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${inter.variable} ${luckiestGuy.variable}`} suppressHydrationWarning>
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link rel="preconnect" href="https://www.googletagmanager.com" />
       </head>
       <body className="font-sans antialiased overflow-x-hidden">
-        <Script id="site-jsonld" type="application/ld+json" strategy="beforeInteractive" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
         <a href="#main-content" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[9999] focus:rounded-lg focus:bg-brand focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-brand-text focus:shadow-lg">
           Skip to main content
         </a>
@@ -105,13 +106,13 @@ export default function RootLayout({
         {process.env.NODE_ENV === 'production' && (
           <Script
             src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1170497600467040"
-            strategy="afterInteractive"
+            strategy="lazyOnload"
             crossOrigin="anonymous"
           />
         )}
         {process.env.NODE_ENV === 'production' && <Analytics />}
         {process.env.NODE_ENV === 'production' && GA_ID && <AnalyticsLoader gaId={GA_ID} />}
-        <CookieConsent />
+        <LazyCookieConsent />
       </body>
     </html>
   )
