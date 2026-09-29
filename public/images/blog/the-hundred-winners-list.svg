@@ -1,0 +1,143 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1a0530"/>
+      <stop offset="50%" stop-color="#2d0e50"/>
+      <stop offset="100%" stop-color="#150425"/>
+    </linearGradient>
+    <radialGradient id="glow1" cx="0.3" cy="0.4" r="0.5">
+      <stop offset="0%" stop-color="#e91e8c" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#e91e8c" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow2" cx="0.7" cy="0.3" r="0.4">
+      <stop offset="0%" stop-color="#7b2ff7" stop-opacity="0.15"/>
+      <stop offset="100%" stop-color="#7b2ff7" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="trophy" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffd700"/>
+      <stop offset="100%" stop-color="#b8860b"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="630" fill="url(#bg)"/>
+
+  <g stroke="#e91e8c" stroke-opacity="0.04" stroke-width="1">
+    <line x1="0" y1="126" x2="1200" y2="126"/>
+    <line x1="0" y1="252" x2="1200" y2="252"/>
+    <line x1="0" y1="378" x2="1200" y2="378"/>
+    <line x1="0" y1="504" x2="1200" y2="504"/>
+    <line x1="240" y1="0" x2="240" y2="630"/>
+    <line x1="480" y1="0" x2="480" y2="630"/>
+    <line x1="720" y1="0" x2="720" y2="630"/>
+    <line x1="960" y1="0" x2="960" y2="630"/>
+  </g>
+
+  <ellipse cx="400" cy="300" rx="350" ry="280" fill="url(#glow1)"/>
+  <ellipse cx="800" cy="250" rx="300" ry="250" fill="url(#glow2)"/>
+
+  <!-- Big "100" background text -->
+  <text x="600" y="350" text-anchor="middle" fill="#e91e8c" font-family="Arial, sans-serif" font-size="220" font-weight="bold" opacity="0.04">100</text>
+
+  <!-- Trophy -->
+  <g transform="translate(500, 80)">
+    <path d="M60,50 L60,10 L140,10 L140,50 Q140,120 100,140 Q60,120 60,50Z" fill="url(#trophy)" stroke="#ffd700" stroke-width="2"/>
+    <path d="M60,30 Q20,30 20,65 Q20,100 60,100" fill="none" stroke="#ffd700" stroke-width="4"/>
+    <path d="M140,30 Q180,30 180,65 Q180,100 140,100" fill="none" stroke="#ffd700" stroke-width="4"/>
+    <rect x="90" y="140" width="20" height="40" fill="#b8860b"/>
+    <ellipse cx="100" cy="185" rx="45" ry="10" fill="#b8860b" stroke="#ffd700" stroke-width="1.5"/>
+    <ellipse cx="100" cy="180" rx="45" ry="10" fill="url(#trophy)"/>
+    <text x="100" y="85" text-anchor="middle" fill="#1a0530" font-family="Arial, sans-serif" font-size="16" font-weight="bold" opacity="0.4">THE</text>
+    <text x="100" y="105" text-anchor="middle" fill="#1a0530" font-family="Arial, sans-serif" font-size="16" font-weight="bold" opacity="0.4">100</text>
+  </g>
+
+  <!-- Season cards -->
+  <g transform="translate(50, 340)">
+    <rect x="0" y="0" width="170" height="75" rx="12" fill="#2ecc71" opacity="0.12" stroke="#2ecc71" stroke-width="1.5" stroke-opacity="0.4"/>
+    <text x="15" y="25" fill="#2ecc71" font-family="Arial, sans-serif" font-size="13" font-weight="bold">2021</text>
+    <text x="15" y="47" fill="white" font-family="Arial, sans-serif" font-size="11" opacity="0.9">Southern Brave</text>
+    <text x="15" y="65" fill="white" font-family="Arial, sans-serif" font-size="10" opacity="0.5">beat Birmingham</text>
+
+    <rect x="185" y="0" width="170" height="75" rx="12" fill="#1abc9c" opacity="0.12" stroke="#1abc9c" stroke-width="1.5" stroke-opacity="0.4"/>
+    <text x="200" y="25" fill="#1abc9c" font-family="Arial, sans-serif" font-size="13" font-weight="bold">2022</text>
+    <text x="200" y="47" fill="white" font-family="Arial, sans-serif" font-size="11" opacity="0.9">Trent Rockets</text>
+    <text x="200" y="65" fill="white" font-family="Arial, sans-serif" font-size="10" opacity="0.5">beat Manchester</text>
+
+    <rect x="370" y="0" width="170" height="75" rx="12" fill="#e91e8c" opacity="0.12" stroke="#e91e8c" stroke-width="1.5" stroke-opacity="0.4"/>
+    <text x="385" y="25" fill="#e91e8c" font-family="Arial, sans-serif" font-size="13" font-weight="bold">2023</text>
+    <text x="385" y="47" fill="white" font-family="Arial, sans-serif" font-size="11" opacity="0.9">Oval Invincibles</text>
+    <text x="385" y="65" fill="white" font-family="Arial, sans-serif" font-size="10" opacity="0.5">beat Manchester</text>
+
+    <rect x="555" y="0" width="170" height="75" rx="12" fill="#e91e8c" opacity="0.12" stroke="#e91e8c" stroke-width="1.5" stroke-opacity="0.4"/>
+    <text x="570" y="25" fill="#e91e8c" font-family="Arial, sans-serif" font-size="13" font-weight="bold">2024</text>
+    <text x="570" y="47" fill="white" font-family="Arial, sans-serif" font-size="11" opacity="0.9">Oval Invincibles</text>
+    <text x="570" y="65" fill="white" font-family="Arial, sans-serif" font-size="10" opacity="0.5">beat Southern Brave</text>
+
+    <rect x="740" y="0" width="170" height="75" rx="12" fill="#e91e8c" opacity="0.12" stroke="#e91e8c" stroke-width="1.5" stroke-opacity="0.4"/>
+    <text x="755" y="25" fill="#e91e8c" font-family="Arial, sans-serif" font-size="13" font-weight="bold">2025</text>
+    <text x="755" y="47" fill="white" font-family="Arial, sans-serif" font-size="11" opacity="0.9">Oval Invincibles</text>
+    <text x="755" y="65" fill="white" font-family="Arial, sans-serif" font-size="10" opacity="0.5">beat Trent Rockets</text>
+
+    <rect x="925" y="0" width="170" height="75" rx="12" fill="#3498db" opacity="0.12" stroke="#3498db" stroke-width="1.5" stroke-opacity="0.4"/>
+    <text x="940" y="25" fill="#3498db" font-family="Arial, sans-serif" font-size="13" font-weight="bold">2026</text>
+    <text x="940" y="47" fill="white" font-family="Arial, sans-serif" font-size="11" opacity="0.9">Manchester SG</text>
+    <text x="940" y="65" fill="white" font-family="Arial, sans-serif" font-size="10" opacity="0.5">beat Trent Rockets</text>
+  </g>
+
+  <!-- Info badges -->
+  <g transform="translate(60, 60)">
+    <rect x="0" y="0" width="140" height="32" rx="16" fill="#e91e8c" opacity="0.15" stroke="#e91e8c" stroke-width="1" stroke-opacity="0.3"/>
+    <text x="70" y="21" text-anchor="middle" fill="#e91e8c" font-family="Arial, sans-serif" font-size="12" font-weight="bold">6 SEASONS</text>
+  </g>
+  <g transform="translate(220, 60)">
+    <rect x="0" y="0" width="140" height="32" rx="16" fill="#7b2ff7" opacity="0.15" stroke="#7b2ff7" stroke-width="1" stroke-opacity="0.3"/>
+    <text x="70" y="21" text-anchor="middle" fill="#b07fff" font-family="Arial, sans-serif" font-size="12" font-weight="bold">8 TEAMS</text>
+  </g>
+  <g transform="translate(380, 60)">
+    <rect x="0" y="0" width="200" height="32" rx="16" fill="#e91e8c" opacity="0.15" stroke="#e91e8c" stroke-width="1" stroke-opacity="0.3"/>
+    <text x="100" y="21" text-anchor="middle" fill="#e91e8c" font-family="Arial, sans-serif" font-size="12" font-weight="bold">OVAL INV. — 3 TITLES</text>
+  </g>
+
+  <!-- Title right -->
+  <g transform="translate(780, 110)">
+    <text x="0" y="0" fill="white" font-family="Arial, sans-serif" font-size="16" opacity="0.5" letter-spacing="3">COMPLETE</text>
+    <text x="0" y="40" fill="#e91e8c" font-family="Arial, sans-serif" font-size="36" font-weight="bold">WINNERS</text>
+    <text x="0" y="80" fill="#b07fff" font-family="Arial, sans-serif" font-size="36" font-weight="bold">LIST</text>
+    <text x="0" y="115" fill="white" font-family="Arial, sans-serif" font-size="14" opacity="0.5">2021 — 2026</text>
+  </g>
+
+  <!-- Team circles -->
+  <g transform="translate(60, 470)">
+    <circle cx="0" cy="0" r="18" fill="#e91e8c" stroke="white" stroke-width="1.5" opacity="0.8"/>
+    <text x="0" y="4" text-anchor="middle" fill="white" font-family="Arial, sans-serif" font-size="6" font-weight="bold">OI</text>
+    <circle cx="50" cy="0" r="18" fill="#2ecc71" stroke="white" stroke-width="1.5" opacity="0.8"/>
+    <text x="50" y="4" text-anchor="middle" fill="white" font-family="Arial, sans-serif" font-size="6" font-weight="bold">SB</text>
+    <circle cx="100" cy="0" r="18" fill="#1abc9c" stroke="white" stroke-width="1.5" opacity="0.8"/>
+    <text x="100" y="4" text-anchor="middle" fill="white" font-family="Arial, sans-serif" font-size="6" font-weight="bold">TR</text>
+    <circle cx="150" cy="0" r="18" fill="#3498db" stroke="white" stroke-width="1.5" opacity="0.8"/>
+    <text x="150" y="4" text-anchor="middle" fill="white" font-family="Arial, sans-serif" font-size="6" font-weight="bold">MSG</text>
+    <circle cx="200" cy="0" r="18" fill="#e74c3c" stroke="white" stroke-width="1.5" opacity="0.8"/>
+    <text x="200" y="4" text-anchor="middle" fill="white" font-family="Arial, sans-serif" font-size="6" font-weight="bold">BP</text>
+    <circle cx="250" cy="0" r="18" fill="#3498db" stroke="white" stroke-width="1.5" opacity="0.7"/>
+    <text x="250" y="4" text-anchor="middle" fill="white" font-family="Arial, sans-serif" font-size="6" font-weight="bold">LS</text>
+    <circle cx="300" cy="0" r="18" fill="#e67e22" stroke="white" stroke-width="1.5" opacity="0.7"/>
+    <text x="300" y="4" text-anchor="middle" fill="white" font-family="Arial, sans-serif" font-size="6" font-weight="bold">NS</text>
+    <circle cx="350" cy="0" r="18" fill="#c0392b" stroke="white" stroke-width="1.5" opacity="0.7"/>
+    <text x="350" y="4" text-anchor="middle" fill="white" font-family="Arial, sans-serif" font-size="6" font-weight="bold">WF</text>
+  </g>
+
+  <!-- Sparkles -->
+  <g fill="#ffffff" opacity="0.12">
+    <circle cx="50" cy="200" r="2"/>
+    <circle cx="350" cy="540" r="1.5"/>
+    <circle cx="1150" cy="150" r="1.5"/>
+  </g>
+  <g stroke="#e91e8c" stroke-width="1.5" opacity="0.4">
+    <line x1="170" y1="260" x2="170" y2="280"/>
+    <line x1="160" y1="270" x2="180" y2="270"/>
+    <line x1="1050" y1="300" x2="1050" y2="320"/>
+    <line x1="1040" y1="310" x2="1060" y2="310"/>
+  </g>
+
+  <rect x="0" y="590" width="1200" height="40" fill="#0d0318"/>
+  <text x="600" y="616" text-anchor="middle" fill="#e91e8c" font-family="Arial, sans-serif" font-size="16" font-weight="bold" letter-spacing="4">CRICCITY.IN</text>
+</svg>
