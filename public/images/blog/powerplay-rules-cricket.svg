@@ -1,0 +1,154 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0a2e1a"/>
+      <stop offset="50%" stop-color="#1b4e2d"/>
+      <stop offset="100%" stop-color="#082a16"/>
+    </linearGradient>
+    <linearGradient id="pitch" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#c4a46c"/>
+      <stop offset="100%" stop-color="#a08050"/>
+    </linearGradient>
+    <radialGradient id="fieldGlow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0%" stop-color="#2ecc71" stop-opacity="0.2"/>
+      <stop offset="100%" stop-color="#2ecc71" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="circleGlow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="630" fill="url(#bg)"/>
+
+  <!-- Subtle grid -->
+  <g stroke="#ffffff" stroke-opacity="0.03" stroke-width="1">
+    <line x1="0" y1="126" x2="1200" y2="126"/>
+    <line x1="0" y1="252" x2="1200" y2="252"/>
+    <line x1="0" y1="378" x2="1200" y2="378"/>
+    <line x1="0" y1="504" x2="1200" y2="504"/>
+    <line x1="240" y1="0" x2="240" y2="630"/>
+    <line x1="480" y1="0" x2="480" y2="630"/>
+    <line x1="720" y1="0" x2="720" y2="630"/>
+    <line x1="960" y1="0" x2="960" y2="630"/>
+  </g>
+
+  <!-- Field glow -->
+  <ellipse cx="600" cy="300" rx="350" ry="280" fill="url(#fieldGlow)"/>
+
+  <!-- Cricket field - oval -->
+  <ellipse cx="600" cy="300" rx="260" ry="220" fill="none" stroke="#27ae60" stroke-width="2.5" opacity="0.6"/>
+
+  <!-- 30-yard circle - dashed -->
+  <ellipse cx="600" cy="300" rx="160" ry="135" fill="url(#circleGlow)" stroke="#ffffff" stroke-width="2.5" stroke-dasharray="12,6" opacity="0.7"/>
+
+  <!-- Pitch in center -->
+  <rect x="585" y="260" width="30" height="80" rx="2" fill="url(#pitch)" opacity="0.8"/>
+
+  <!-- Stumps -->
+  <g stroke="#c4a46c" stroke-width="1.5">
+    <line x1="595" y1="260" x2="595" y2="250"/>
+    <line x1="600" y1="260" x2="600" y2="250"/>
+    <line x1="605" y1="260" x2="605" y2="250"/>
+    <line x1="595" y1="340" x2="595" y2="350"/>
+    <line x1="600" y1="340" x2="600" y2="350"/>
+    <line x1="605" y1="340" x2="605" y2="350"/>
+  </g>
+
+  <!-- Fielders INSIDE circle (green dots — allowed during powerplay) -->
+  <g>
+    <!-- Slip -->
+    <circle cx="630" cy="250" r="8" fill="#2ecc71" stroke="white" stroke-width="1.5"/>
+    <!-- Point -->
+    <circle cx="700" cy="270" r="8" fill="#2ecc71" stroke="white" stroke-width="1.5"/>
+    <!-- Cover -->
+    <circle cx="710" cy="320" r="8" fill="#2ecc71" stroke="white" stroke-width="1.5"/>
+    <!-- Mid-off -->
+    <circle cx="660" cy="220" r="8" fill="#2ecc71" stroke="white" stroke-width="1.5"/>
+    <!-- Mid-on -->
+    <circle cx="540" cy="220" r="8" fill="#2ecc71" stroke="white" stroke-width="1.5"/>
+    <!-- Mid-wicket -->
+    <circle cx="490" cy="320" r="8" fill="#2ecc71" stroke="white" stroke-width="1.5"/>
+    <!-- Square leg -->
+    <circle cx="500" cy="270" r="8" fill="#2ecc71" stroke="white" stroke-width="1.5"/>
+    <!-- Wicket keeper -->
+    <circle cx="600" cy="358" r="8" fill="#2ecc71" stroke="white" stroke-width="1.5"/>
+  </g>
+
+  <!-- Fielders OUTSIDE circle (red dots — restricted during powerplay) -->
+  <g>
+    <!-- Fine leg -->
+    <circle cx="480" cy="450" r="10" fill="#e74c3c" stroke="white" stroke-width="1.5"/>
+    <text x="480" y="474" text-anchor="middle" fill="#e74c3c" font-family="Arial, sans-serif" font-size="9" font-weight="bold">FINE LEG</text>
+    <!-- Third man -->
+    <circle cx="720" cy="450" r="10" fill="#e74c3c" stroke="white" stroke-width="1.5"/>
+    <text x="720" y="474" text-anchor="middle" fill="#e74c3c" font-family="Arial, sans-serif" font-size="9" font-weight="bold">3RD MAN</text>
+  </g>
+
+  <!-- 30-yard label -->
+  <text x="600" y="175" text-anchor="middle" fill="white" font-family="Arial, sans-serif" font-size="13" font-weight="bold" opacity="0.7">30-YARD CIRCLE</text>
+
+  <!-- Arrow pointing to circle -->
+  <line x1="600" y1="180" x2="600" y2="195" stroke="white" stroke-width="1" opacity="0.5" marker-end="none"/>
+
+  <!-- Legend -->
+  <g transform="translate(60, 100)">
+    <circle cx="10" cy="0" r="7" fill="#2ecc71" stroke="white" stroke-width="1.5"/>
+    <text x="25" y="5" fill="white" font-family="Arial, sans-serif" font-size="12">Inside circle (no limit)</text>
+
+    <circle cx="10" cy="30" r="7" fill="#e74c3c" stroke="white" stroke-width="1.5"/>
+    <text x="25" y="35" fill="white" font-family="Arial, sans-serif" font-size="12">Outside circle (max 2 in PP)</text>
+  </g>
+
+  <!-- Info badges - right side -->
+  <g transform="translate(900, 100)">
+    <!-- ODI badge -->
+    <rect x="0" y="0" width="240" height="55" rx="10" fill="#2ecc71" opacity="0.15" stroke="#2ecc71" stroke-width="1.5" stroke-opacity="0.4"/>
+    <text x="20" y="23" fill="#2ecc71" font-family="Arial, sans-serif" font-size="13" font-weight="bold">ODI</text>
+    <text x="20" y="43" fill="white" font-family="Arial, sans-serif" font-size="12" opacity="0.8">PP: Overs 1–10 (2 outside)</text>
+
+    <!-- T20 badge -->
+    <rect x="0" y="70" width="240" height="55" rx="10" fill="#3498db" opacity="0.15" stroke="#3498db" stroke-width="1.5" stroke-opacity="0.4"/>
+    <text x="20" y="93" fill="#3498db" font-family="Arial, sans-serif" font-size="13" font-weight="bold">T20I / IPL</text>
+    <text x="20" y="113" fill="white" font-family="Arial, sans-serif" font-size="12" opacity="0.8">PP: Overs 1–6 (2 outside)</text>
+
+    <!-- After PP badge -->
+    <rect x="0" y="140" width="240" height="55" rx="10" fill="#e67e22" opacity="0.15" stroke="#e67e22" stroke-width="1.5" stroke-opacity="0.4"/>
+    <text x="20" y="163" fill="#e67e22" font-family="Arial, sans-serif" font-size="13" font-weight="bold">AFTER POWERPLAY</text>
+    <text x="20" y="183" fill="white" font-family="Arial, sans-serif" font-size="12" opacity="0.8">4 outside (ODI) / 5 (T20)</text>
+  </g>
+
+  <!-- Phase badges left -->
+  <g transform="translate(60, 400)">
+    <rect x="0" y="0" width="140" height="36" rx="18" fill="#2ecc71" opacity="0.2" stroke="#2ecc71" stroke-width="1" stroke-opacity="0.4"/>
+    <text x="70" y="23" text-anchor="middle" fill="#2ecc71" font-family="Arial, sans-serif" font-size="13" font-weight="bold">POWERPLAY</text>
+
+    <rect x="0" y="50" width="140" height="36" rx="18" fill="#e67e22" opacity="0.2" stroke="#e67e22" stroke-width="1" stroke-opacity="0.4"/>
+    <text x="70" y="73" text-anchor="middle" fill="#e67e22" font-family="Arial, sans-serif" font-size="13" font-weight="bold">MIDDLE OVERS</text>
+
+    <rect x="0" y="100" width="140" height="36" rx="18" fill="#e74c3c" opacity="0.2" stroke="#e74c3c" stroke-width="1" stroke-opacity="0.4"/>
+    <text x="70" y="123" text-anchor="middle" fill="#e74c3c" font-family="Arial, sans-serif" font-size="13" font-weight="bold">DEATH OVERS</text>
+  </g>
+
+  <!-- Sparkle dots -->
+  <g fill="#ffffff" opacity="0.12">
+    <circle cx="50" cy="50" r="2"/>
+    <circle cx="300" cy="550" r="1.5"/>
+    <circle cx="850" cy="400" r="2"/>
+    <circle cx="1150" cy="300" r="1.5"/>
+    <circle cx="1100" cy="550" r="1.5"/>
+  </g>
+
+  <!-- Sparkle crosses -->
+  <g stroke="#2ecc71" stroke-width="1.5" opacity="0.4">
+    <line x1="350" y1="80" x2="350" y2="100"/>
+    <line x1="340" y1="90" x2="360" y2="90"/>
+    <line x1="1100" y1="450" x2="1100" y2="470"/>
+    <line x1="1090" y1="460" x2="1110" y2="460"/>
+  </g>
+
+  <!-- Bottom bar -->
+  <rect x="0" y="590" width="1200" height="40" fill="#061210"/>
+  <text x="600" y="616" text-anchor="middle" fill="#2ecc71" font-family="Arial, sans-serif" font-size="16" font-weight="bold" letter-spacing="4">CRICCITY.IN</text>
+</svg>

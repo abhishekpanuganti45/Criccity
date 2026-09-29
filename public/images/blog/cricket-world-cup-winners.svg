@@ -1,0 +1,280 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0.3" y2="1">
+      <stop offset="0%" stop-color="#0c1a30"/>
+      <stop offset="40%" stop-color="#122448"/>
+      <stop offset="100%" stop-color="#080e1c"/>
+    </linearGradient>
+    <linearGradient id="goldBody" x1="0.2" y1="0" x2="0.8" y2="1">
+      <stop offset="0%" stop-color="#ffe680"/>
+      <stop offset="25%" stop-color="#ffd700"/>
+      <stop offset="50%" stop-color="#d4a017"/>
+      <stop offset="75%" stop-color="#ffd700"/>
+      <stop offset="100%" stop-color="#c8962e"/>
+    </linearGradient>
+    <linearGradient id="goldDark" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#b8860b"/>
+      <stop offset="100%" stop-color="#8b6914"/>
+    </linearGradient>
+    <linearGradient id="goldLight" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fff8dc"/>
+      <stop offset="100%" stop-color="#ffd700"/>
+    </linearGradient>
+    <linearGradient id="globeGold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffeaa7"/>
+      <stop offset="50%" stop-color="#ffd700"/>
+      <stop offset="100%" stop-color="#d4a017"/>
+    </linearGradient>
+    <radialGradient id="trophyGlow" cx="0.5" cy="0.4" r="0.6">
+      <stop offset="0%" stop-color="#ffd700" stop-opacity="0.35"/>
+      <stop offset="60%" stop-color="#ffd700" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#ffd700" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="blueGlow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0%" stop-color="#3b7dd8" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#3b7dd8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="globeShine" cx="0.35" cy="0.3" r="0.5">
+      <stop offset="0%" stop-color="#fff8dc" stop-opacity="0.6"/>
+      <stop offset="100%" stop-color="#ffd700" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="goldShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="4" stdDeviation="12" flood-color="#ffd700" flood-opacity="0.3"/>
+    </filter>
+    <filter id="softGlow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="8" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <clipPath id="globeClip">
+      <circle cx="0" cy="0" r="52"/>
+    </clipPath>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="630" fill="url(#bg)"/>
+
+  <!-- Subtle diagonal lines -->
+  <g stroke="#ffffff" stroke-opacity="0.02" stroke-width="1">
+    <line x1="0" y1="0" x2="1200" y2="630"/>
+    <line x1="200" y1="0" x2="1200" y2="500"/>
+    <line x1="400" y1="0" x2="1200" y2="400"/>
+    <line x1="0" y1="200" x2="1000" y2="630"/>
+    <line x1="0" y1="400" x2="800" y2="630"/>
+  </g>
+
+  <!-- Grid -->
+  <g stroke="#ffffff" stroke-opacity="0.025" stroke-width="0.5">
+    <line x1="0" y1="105" x2="1200" y2="105"/>
+    <line x1="0" y1="210" x2="1200" y2="210"/>
+    <line x1="0" y1="315" x2="1200" y2="315"/>
+    <line x1="0" y1="420" x2="1200" y2="420"/>
+    <line x1="0" y1="525" x2="1200" y2="525"/>
+    <line x1="200" y1="0" x2="200" y2="630"/>
+    <line x1="400" y1="0" x2="400" y2="630"/>
+    <line x1="600" y1="0" x2="600" y2="630"/>
+    <line x1="800" y1="0" x2="800" y2="630"/>
+    <line x1="1000" y1="0" x2="1000" y2="630"/>
+  </g>
+
+  <!-- Ambient glows -->
+  <ellipse cx="600" cy="260" rx="400" ry="300" fill="url(#trophyGlow)"/>
+  <ellipse cx="150" cy="500" rx="250" ry="200" fill="url(#blueGlow)"/>
+  <ellipse cx="1050" cy="150" rx="220" ry="200" fill="url(#blueGlow)"/>
+
+  <!-- ============ ICC CWC TROPHY (detailed) ============ -->
+  <g transform="translate(600, 280)" filter="url(#goldShadow)">
+
+    <!-- Globe on top -->
+    <g transform="translate(0, -145)">
+      <!-- Globe sphere -->
+      <circle cx="0" cy="0" r="52" fill="url(#globeGold)" stroke="#b8860b" stroke-width="1.5"/>
+      <!-- Globe shine -->
+      <circle cx="0" cy="0" r="52" fill="url(#globeShine)"/>
+      <!-- Continents (simplified outlines) clipped to globe -->
+      <g clip-path="url(#globeClip)" fill="none" stroke="#b8860b" stroke-width="1.2" opacity="0.5">
+        <!-- Equator -->
+        <ellipse cx="0" cy="0" rx="52" ry="12"/>
+        <!-- Vertical meridians -->
+        <ellipse cx="0" cy="0" rx="20" ry="52"/>
+        <ellipse cx="0" cy="0" rx="40" ry="52"/>
+        <!-- Latitude lines -->
+        <ellipse cx="0" cy="-22" rx="47" ry="10"/>
+        <ellipse cx="0" cy="22" rx="47" ry="10"/>
+        <!-- Simplified land masses -->
+        <path d="M-15,-40 Q-5,-35 0,-28 Q10,-30 15,-38" stroke-width="2.5" opacity="0.3"/>
+        <path d="M-30,-15 Q-25,-5 -15,0 Q-10,10 -20,20 Q-30,15 -35,5Z" stroke-width="2.5" opacity="0.3"/>
+        <path d="M10,-10 Q20,-5 25,5 Q30,15 20,20 Q15,10 10,-10Z" stroke-width="2.5" opacity="0.3"/>
+        <path d="M-10,25 Q0,30 10,28 Q15,35 5,42 Q-5,40 -10,25Z" stroke-width="2.5" opacity="0.3"/>
+      </g>
+      <!-- Globe highlight ring -->
+      <circle cx="0" cy="0" r="52" fill="none" stroke="#ffe680" stroke-width="0.8" opacity="0.4"/>
+    </g>
+
+    <!-- Three stumps holding the globe -->
+    <g stroke="url(#goldBody)" stroke-width="5" stroke-linecap="round" fill="none">
+      <line x1="-18" y1="-90" x2="-18" y2="-40"/>
+      <line x1="0" y1="-90" x2="0" y2="-40"/>
+      <line x1="18" y1="-90" x2="18" y2="-40"/>
+    </g>
+    <!-- Bails on top -->
+    <rect x="-22" y="-95" width="14" height="5" rx="2.5" fill="url(#goldLight)"/>
+    <rect x="8" y="-95" width="14" height="5" rx="2.5" fill="url(#goldLight)"/>
+
+    <!-- Cup / bowl -->
+    <path d="M-70,-40 Q-80,-40 -85,0 Q-85,50 -50,75 L-30,85 L30,85 L50,75 Q85,50 85,0 Q80,-40 70,-40Z" fill="url(#goldBody)" stroke="#b8860b" stroke-width="1.5"/>
+    <!-- Cup inner shadow -->
+    <path d="M-60,-35 Q-65,-30 -68,0 Q-68,35 -40,55 L-20,63 L20,63 L40,55 Q68,35 68,0 Q65,-30 60,-35Z" fill="#d4a017" opacity="0.3"/>
+    <!-- Cup highlight streak -->
+    <path d="M-50,-30 Q-55,10 -40,50 L-30,60" fill="none" stroke="#fff8dc" stroke-width="3" opacity="0.25" stroke-linecap="round"/>
+
+    <!-- Decorative band around cup -->
+    <path d="M-72,10 Q-75,10 -72,12 L72,12 Q75,12 72,10Z" fill="#b8860b" opacity="0.6"/>
+    <path d="M-70,25 Q-73,25 -70,27 L70,27 Q73,27 70,25Z" fill="#b8860b" opacity="0.4"/>
+
+    <!-- Handles (flowing, elegant) -->
+    <path d="M-70,-20 Q-110,-25 -115,20 Q-118,65 -85,80 Q-70,85 -55,75" fill="none" stroke="url(#goldBody)" stroke-width="10" stroke-linecap="round"/>
+    <path d="M-70,-20 Q-110,-25 -115,20 Q-118,65 -85,80 Q-70,85 -55,75" fill="none" stroke="#fff8dc" stroke-width="2" opacity="0.15" stroke-linecap="round"/>
+    <path d="M70,-20 Q110,-25 115,20 Q118,65 85,80 Q70,85 55,75" fill="none" stroke="url(#goldBody)" stroke-width="10" stroke-linecap="round"/>
+    <path d="M70,-20 Q110,-25 115,20 Q118,65 85,80 Q70,85 55,75" fill="none" stroke="#fff8dc" stroke-width="2" opacity="0.15" stroke-linecap="round"/>
+
+    <!-- Stem -->
+    <rect x="-14" y="85" width="28" height="40" rx="4" fill="url(#goldBody)" stroke="#b8860b" stroke-width="1"/>
+    <rect x="-14" y="85" width="10" height="40" rx="3" fill="#ffe680" opacity="0.15"/>
+    <!-- Decorative knob on stem -->
+    <ellipse cx="0" cy="105" rx="20" ry="6" fill="url(#goldDark)" stroke="#b8860b" stroke-width="1"/>
+
+    <!-- Base - tiered -->
+    <ellipse cx="0" cy="130" rx="45" ry="10" fill="url(#goldBody)" stroke="#b8860b" stroke-width="1"/>
+    <rect x="-45" y="130" width="90" height="12" rx="2" fill="url(#goldBody)" stroke="#b8860b" stroke-width="1"/>
+    <ellipse cx="0" cy="145" rx="60" ry="12" fill="url(#goldBody)" stroke="#b8860b" stroke-width="1.2"/>
+    <rect x="-60" y="145" width="120" height="10" rx="2" fill="url(#goldDark)"/>
+    <ellipse cx="0" cy="158" rx="75" ry="14" fill="url(#goldBody)" stroke="#b8860b" stroke-width="1.5"/>
+    <!-- Base bottom rim -->
+    <ellipse cx="0" cy="168" rx="80" ry="8" fill="url(#goldDark)" stroke="#b8860b" stroke-width="1"/>
+
+    <!-- "ICC" text on base -->
+    <text x="0" y="164" text-anchor="middle" fill="#0c1a30" font-family="Arial, sans-serif" font-size="11" font-weight="bold" opacity="0.5">ICC CRICKET WORLD CUP</text>
+  </g>
+
+  <!-- ============ INFO BADGES (left) ============ -->
+  <g transform="translate(55, 110)">
+    <rect x="0" y="0" width="130" height="36" rx="18" fill="#ffd700" opacity="0.12" stroke="#ffd700" stroke-width="1" stroke-opacity="0.25"/>
+    <text x="65" y="24" text-anchor="middle" fill="#ffd700" font-family="Arial, sans-serif" font-size="13" font-weight="bold">1975 – 2023</text>
+  </g>
+  <g transform="translate(55, 160)">
+    <rect x="0" y="0" width="150" height="36" rx="18" fill="#3b7dd8" opacity="0.12" stroke="#3b7dd8" stroke-width="1" stroke-opacity="0.25"/>
+    <text x="75" y="24" text-anchor="middle" fill="#7aabef" font-family="Arial, sans-serif" font-size="13" font-weight="bold">13 EDITIONS</text>
+  </g>
+  <g transform="translate(55, 210)">
+    <rect x="0" y="0" width="150" height="36" rx="18" fill="#3b7dd8" opacity="0.12" stroke="#3b7dd8" stroke-width="1" stroke-opacity="0.25"/>
+    <text x="75" y="24" text-anchor="middle" fill="#7aabef" font-family="Arial, sans-serif" font-size="13" font-weight="bold">6 CHAMPIONS</text>
+  </g>
+
+  <!-- ============ COUNTRY CARDS (bottom row) ============ -->
+  <g transform="translate(115, 440)">
+    <!-- AUS -->
+    <g>
+      <rect x="0" y="0" width="140" height="68" rx="10" fill="#003078" fill-opacity="0.5" stroke="#ffd700" stroke-width="1.5" stroke-opacity="0.5"/>
+      <text x="70" y="28" text-anchor="middle" fill="white" font-family="Arial, sans-serif" font-size="16" font-weight="bold">AUSTRALIA</text>
+      <text x="70" y="54" text-anchor="middle" fill="#ffd700" font-family="Arial, sans-serif" font-size="22" font-weight="bold">6</text>
+    </g>
+    <!-- IND -->
+    <g transform="translate(162, 0)">
+      <rect x="0" y="0" width="140" height="68" rx="10" fill="#FF9933" fill-opacity="0.35" stroke="#ffd700" stroke-width="1.5" stroke-opacity="0.5"/>
+      <text x="70" y="28" text-anchor="middle" fill="white" font-family="Arial, sans-serif" font-size="16" font-weight="bold">INDIA</text>
+      <text x="70" y="54" text-anchor="middle" fill="#ffd700" font-family="Arial, sans-serif" font-size="22" font-weight="bold">2</text>
+    </g>
+    <!-- WI -->
+    <g transform="translate(324, 0)">
+      <rect x="0" y="0" width="140" height="68" rx="10" fill="#7B0041" fill-opacity="0.45" stroke="#ffd700" stroke-width="1.5" stroke-opacity="0.5"/>
+      <text x="70" y="28" text-anchor="middle" fill="white" font-family="Arial, sans-serif" font-size="16" font-weight="bold">WEST INDIES</text>
+      <text x="70" y="54" text-anchor="middle" fill="#ffd700" font-family="Arial, sans-serif" font-size="22" font-weight="bold">2</text>
+    </g>
+    <!-- PAK -->
+    <g transform="translate(486, 0)">
+      <rect x="0" y="0" width="110" height="68" rx="10" fill="#01411C" fill-opacity="0.5" stroke="#ffd700" stroke-width="1.5" stroke-opacity="0.5"/>
+      <text x="55" y="28" text-anchor="middle" fill="white" font-family="Arial, sans-serif" font-size="14" font-weight="bold">PAKISTAN</text>
+      <text x="55" y="54" text-anchor="middle" fill="#ffd700" font-family="Arial, sans-serif" font-size="22" font-weight="bold">1</text>
+    </g>
+    <!-- SL -->
+    <g transform="translate(618, 0)">
+      <rect x="0" y="0" width="120" height="68" rx="10" fill="#0F2557" fill-opacity="0.5" stroke="#ffd700" stroke-width="1.5" stroke-opacity="0.5"/>
+      <text x="60" y="28" text-anchor="middle" fill="white" font-family="Arial, sans-serif" font-size="14" font-weight="bold">SRI LANKA</text>
+      <text x="60" y="54" text-anchor="middle" fill="#ffd700" font-family="Arial, sans-serif" font-size="22" font-weight="bold">1</text>
+    </g>
+    <!-- ENG -->
+    <g transform="translate(760, 0)">
+      <rect x="0" y="0" width="120" height="68" rx="10" fill="#CF081F" fill-opacity="0.4" stroke="#ffd700" stroke-width="1.5" stroke-opacity="0.5"/>
+      <text x="60" y="28" text-anchor="middle" fill="white" font-family="Arial, sans-serif" font-size="14" font-weight="bold">ENGLAND</text>
+      <text x="60" y="54" text-anchor="middle" fill="#ffd700" font-family="Arial, sans-serif" font-size="22" font-weight="bold">1</text>
+    </g>
+  </g>
+
+  <!-- ============ CRICKET BALL (top right) ============ -->
+  <g transform="translate(1060, 180)">
+    <circle cx="0" cy="0" r="40" fill="#c0392b"/>
+    <circle cx="0" cy="0" r="40" fill="none" stroke="#e74c3c" stroke-width="1"/>
+    <!-- Seam -->
+    <path d="M-28,-28 Q-10,-38 10,-30 Q25,-18 30,0 Q28,20 15,30 Q0,38 -15,30 Q-28,18 -30,0 Q-30,-15 -28,-28Z" fill="none" stroke="#ffeaa7" stroke-width="2.5" opacity="0.7"/>
+    <!-- Stitch marks -->
+    <g stroke="#ffeaa7" stroke-width="1" opacity="0.5">
+      <line x1="-30" y1="-20" x2="-25" y2="-16"/>
+      <line x1="-20" y1="-33" x2="-16" y2="-28"/>
+      <line x1="-5" y1="-36" x2="-3" y2="-30"/>
+      <line x1="10" y1="-32" x2="10" y2="-26"/>
+      <line x1="22" y1="-22" x2="19" y2="-17"/>
+      <line x1="30" y1="-8" x2="25" y2="-5"/>
+      <line x1="32" y1="8" x2="27" y2="8"/>
+      <line x1="25" y1="22" x2="20" y2="19"/>
+      <line x1="12" y1="32" x2="10" y2="26"/>
+      <line x1="-2" y1="36" x2="-2" y2="30"/>
+      <line x1="-18" y1="30" x2="-15" y2="25"/>
+      <line x1="-28" y1="15" x2="-24" y2="12"/>
+    </g>
+    <!-- Shine -->
+    <ellipse cx="-12" cy="-12" rx="10" ry="14" fill="white" opacity="0.08" transform="rotate(-30, -12, -12)"/>
+  </g>
+
+  <!-- ============ SPARKLES ============ -->
+  <g filter="url(#softGlow)">
+    <g fill="#ffd700" opacity="0.7">
+      <!-- Large sparkle left -->
+      <polygon points="130,350 134,360 144,360 136,367 139,378 130,372 121,378 124,367 116,360 126,360"/>
+      <!-- Medium sparkle top-right -->
+      <polygon points="980,90 983,97 990,97 984,102 987,110 980,105 973,110 976,102 970,97 977,97"/>
+      <!-- Small sparkle right -->
+      <polygon points="1100,380 1102,385 1108,385 1104,388 1106,394 1100,391 1094,394 1096,388 1092,385 1098,385"/>
+    </g>
+  </g>
+
+  <!-- Scattered light dots -->
+  <g fill="#ffffff" opacity="0.12">
+    <circle cx="80" cy="70" r="1.5"/>
+    <circle cx="320" cy="180" r="1"/>
+    <circle cx="900" cy="320" r="1.5"/>
+    <circle cx="1130" cy="470" r="1"/>
+    <circle cx="450" cy="530" r="1.5"/>
+    <circle cx="750" cy="100" r="1"/>
+    <circle cx="200" cy="480" r="1.5"/>
+    <circle cx="1020" cy="540" r="1"/>
+    <circle cx="380" cy="80" r="1"/>
+    <circle cx="830" cy="530" r="1.2"/>
+  </g>
+
+  <!-- Subtle light rays from trophy -->
+  <g stroke="#ffd700" stroke-opacity="0.04" stroke-width="1.5">
+    <line x1="600" y1="135" x2="350" y2="50"/>
+    <line x1="600" y1="135" x2="850" y2="50"/>
+    <line x1="600" y1="135" x2="200" y2="200"/>
+    <line x1="600" y1="135" x2="1000" y2="200"/>
+    <line x1="600" y1="135" x2="150" y2="350"/>
+    <line x1="600" y1="135" x2="1050" y2="350"/>
+  </g>
+
+  <!-- ============ BOTTOM BAR ============ -->
+  <rect x="0" y="590" width="1200" height="40" fill="#060a14"/>
+  <text x="600" y="616" text-anchor="middle" fill="#ffd700" font-family="Arial, sans-serif" font-size="16" font-weight="bold" letter-spacing="4">CRICCITY.IN</text>
+
+  <!-- Subtitle -->
+  <text x="600" y="560" text-anchor="middle" fill="white" font-family="Arial, sans-serif" font-size="13" opacity="0.5" letter-spacing="2">COMPLETE HISTORY · EVERY FINAL · ALL RECORDS</text>
+</svg>
