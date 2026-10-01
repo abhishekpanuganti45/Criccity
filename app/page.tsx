@@ -115,8 +115,8 @@ function NewsSkeleton() {
 /* ---------- Async data sections ---------- */
 
 
-async function TeamsSection() {
-  const teams = await getAllTeams()
+async function TeamsSection({ dataPromise }: { dataPromise: ReturnType<typeof getAllTeams> }) {
+  const teams = await dataPromise
   if (teams.length === 0) return null
 
   return (
@@ -154,8 +154,8 @@ async function TeamsSection() {
   )
 }
 
-async function VenuesSection() {
-  const venues = await getAllVenues()
+async function VenuesSection({ dataPromise }: { dataPromise: ReturnType<typeof getAllVenues> }) {
+  const venues = await dataPromise
   if (venues.length === 0) return null
 
   return (
@@ -189,8 +189,8 @@ async function VenuesSection() {
   )
 }
 
-async function NewsSection() {
-  const newsArticles = await getPublishedArticles(6)
+async function NewsSection({ dataPromise }: { dataPromise: ReturnType<typeof getPublishedArticles> }) {
+  const newsArticles = await dataPromise
   if (newsArticles.length === 0) return null
 
   return (
@@ -270,11 +270,16 @@ async function NewsSection() {
 
 /* ---------- Community CTA counts ---------- */
 
-async function CommunityCounts({ leagueCount }: { leagueCount: number }) {
-  const [teams, venues] = await Promise.all([
-    getAllTeams(),
-    getAllVenues(),
-  ])
+async function CommunityCounts({
+  leagueCount,
+  teamsPromise,
+  venuesPromise,
+}: {
+  leagueCount: number
+  teamsPromise: ReturnType<typeof getAllTeams>
+  venuesPromise: ReturnType<typeof getAllVenues>
+}) {
+  const [teams, venues] = await Promise.all([teamsPromise, venuesPromise])
   return <>{leagueCount} Leagues &middot; {teams.length} Teams &middot; {venues.length} Venues</>
 }
 
@@ -282,7 +287,14 @@ async function CommunityCounts({ leagueCount }: { leagueCount: number }) {
 
 export default async function HomePage() {
   const latestPosts = getLatestPosts(3)
-  const leagues = await getAllLeagues()
+
+  // Start all Supabase fetches in parallel — only await leagues (LCP element)
+  const leaguesPromise = getAllLeagues()
+  const teamsPromise = getAllTeams()
+  const venuesPromise = getAllVenues()
+  const newsPromise = getPublishedArticles(6)
+
+  const leagues = await leaguesPromise
 
   return (
     <PageWrapper>
@@ -324,11 +336,11 @@ export default async function HomePage() {
           )}
 
           <Suspense fallback={<TeamsSkeleton />}>
-            <TeamsSection />
+            <TeamsSection dataPromise={teamsPromise} />
           </Suspense>
 
           <Suspense fallback={<VenuesSkeleton />}>
-            <VenuesSection />
+            <VenuesSection dataPromise={venuesPromise} />
           </Suspense>
         </Container>
       </Section>
@@ -419,7 +431,7 @@ export default async function HomePage() {
           </Container>
         </Section>
       }>
-        <NewsSection />
+        <NewsSection dataPromise={newsPromise} />
       </Suspense>
 
       {/* Coming Soon */}
@@ -568,7 +580,7 @@ export default async function HomePage() {
                   <span className="relative inline-flex size-2 rounded-full bg-emerald-400" />
                 </span>
                 <Suspense fallback="Loading...">
-                  <CommunityCounts leagueCount={leagues.length} />
+                  <CommunityCounts leagueCount={leagues.length} teamsPromise={teamsPromise} venuesPromise={venuesPromise} />
                 </Suspense>
               </div>
               <h2 className="mt-6 text-balance text-3xl font-extrabold tracking-tight text-white sm:text-4xl md:text-5xl">
