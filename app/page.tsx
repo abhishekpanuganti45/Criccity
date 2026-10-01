@@ -1,3 +1,4 @@
+import { Suspense } from "react"
 import Navbar from "@/components/navbar"
 import Footer from "@/components/footer"
 import Link from "next/link"
@@ -11,6 +12,7 @@ import { Container } from "@/components/layout/container"
 import { Section } from "@/components/layout/section"
 import { Card } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
+import { Skeleton } from "@/components/ui/skeleton/skeleton"
 import { cn, focusRing } from "@/lib/utils"
 import { getLatestPosts } from "@/lib/posts"
 import { getAllLeagues } from "@/lib/supabase/league-queries"
@@ -65,14 +67,271 @@ function pickDiverseTeams(teams: Awaited<ReturnType<typeof getAllTeams>>, count:
 
 export const revalidate = 86400
 
-export default async function HomePage() {
-  const latestPosts = getLatestPosts(3)
-  const [leagues, teams, venues, newsArticles] = await Promise.all([
+/* ---------- Skeleton fallbacks ---------- */
+
+function LeaguesSkeleton() {
+  return (
+    <div>
+      <div className="flex items-center justify-between gap-4">
+        <Skeleton className="h-7 w-24" />
+        <Skeleton className="h-5 w-16" />
+      </div>
+      <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
+        {Array.from({ length: 8 }).map((_, i) => (
+          <Skeleton key={i} variant="card" className="h-36 rounded-2xl" />
+        ))}
+      </div>
+    </div>
+  )
+}
+
+function TeamsSkeleton() {
+  return (
+    <div className="mt-8">
+      <div className="flex items-center justify-between gap-4">
+        <Skeleton className="h-7 w-20" />
+        <Skeleton className="h-5 w-16" />
+      </div>
+      <div className="mt-4 grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 lg:grid-cols-4">
+        {Array.from({ length: 12 }).map((_, i) => (
+          <Skeleton key={i} variant="card" className="h-44 rounded-2xl" />
+        ))}
+      </div>
+    </div>
+  )
+}
+
+function VenuesSkeleton() {
+  return (
+    <div className="mt-8">
+      <div className="flex items-center justify-between gap-4">
+        <Skeleton className="h-7 w-20" />
+        <Skeleton className="h-5 w-16" />
+      </div>
+      <div className="mt-4 grid gap-3 sm:grid-cols-2 sm:gap-4 md:grid-cols-3 lg:grid-cols-4">
+        {Array.from({ length: 6 }).map((_, i) => (
+          <Skeleton key={i} variant="card" className="h-52 rounded-2xl" />
+        ))}
+      </div>
+    </div>
+  )
+}
+
+function NewsSkeleton() {
+  return (
+    <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      {Array.from({ length: 6 }).map((_, i) => (
+        <Skeleton key={i} variant="card" className="h-72 rounded-xl" />
+      ))}
+    </div>
+  )
+}
+
+/* ---------- Async data sections ---------- */
+
+async function LeaguesSection() {
+  const leagues = await getAllLeagues()
+  if (leagues.length === 0) return null
+
+  return (
+    <div>
+      <div className="flex items-center justify-between gap-4">
+        <h2 className="text-h3 font-bold text-text-primary">Leagues</h2>
+        <Link
+          href="/leagues"
+          className={cn(
+            "inline-flex shrink-0 items-center gap-1 text-body-sm font-semibold text-brand transition-colors duration-fast ease-default hover:text-brand/80",
+            focusRing
+          )}
+        >
+          View all
+          <ArrowRight className="size-3.5" aria-hidden="true" />
+        </Link>
+      </div>
+      <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
+        {leagues.map((league) => (
+          <LeagueCoverCard
+            key={league.id}
+            slug={league.slug}
+            name={league.name}
+            shortName={league.short_name ?? league.slug.toUpperCase()}
+            country={league.country}
+            format={league.format}
+          />
+        ))}
+      </div>
+    </div>
+  )
+}
+
+async function TeamsSection() {
+  const teams = await getAllTeams()
+  if (teams.length === 0) return null
+
+  return (
+    <div className="mt-8">
+      <div className="flex items-center justify-between gap-4">
+        <h2 className="text-h3 font-bold text-text-primary">Teams</h2>
+        <Link
+          href="/teams"
+          className={cn(
+            "inline-flex shrink-0 items-center gap-1 text-body-sm font-semibold text-brand transition-colors duration-fast ease-default hover:text-brand/80",
+            focusRing
+          )}
+        >
+          View all
+          <ArrowRight className="size-3.5" aria-hidden="true" />
+        </Link>
+      </div>
+      <div className="mt-4 grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 lg:grid-cols-4">
+        {pickDiverseTeams(teams, 12).map((team) => (
+          <TeamCoverCard
+            key={team.id}
+            slug={team.slug}
+            name={team.name}
+            shortName={team.short_name}
+            logoUrl={team.logo_url}
+            city={team.city}
+            country={team.country}
+            leagues={team.leagues}
+            primaryColor={team.primary_color}
+            secondaryColor={team.secondary_color}
+          />
+        ))}
+      </div>
+    </div>
+  )
+}
+
+async function VenuesSection() {
+  const venues = await getAllVenues()
+  if (venues.length === 0) return null
+
+  return (
+    <div className="mt-8">
+      <div className="flex items-center justify-between gap-4">
+        <h2 className="text-h3 font-bold text-text-primary">Venues</h2>
+        <Link
+          href="/venues"
+          className={cn(
+            "inline-flex shrink-0 items-center gap-1 text-body-sm font-semibold text-brand transition-colors duration-fast ease-default hover:text-brand/80",
+            focusRing
+          )}
+        >
+          View all
+          <ArrowRight className="size-3.5" aria-hidden="true" />
+        </Link>
+      </div>
+      <div className="mt-4 grid gap-3 sm:grid-cols-2 sm:gap-4 md:grid-cols-3 lg:grid-cols-4">
+        {venues.filter((v) => v.image_url).slice(0, 6).map((venue) => (
+          <VenueCard
+            key={venue.id}
+            name={venue.name}
+            city={venue.city ?? ""}
+            country={venue.country ?? undefined}
+            imageUrl={venue.image_url ?? undefined}
+            href={`/venues/${venue.slug}`}
+          />
+        ))}
+      </div>
+    </div>
+  )
+}
+
+async function NewsSection() {
+  const newsArticles = await getPublishedArticles(6)
+  if (newsArticles.length === 0) return null
+
+  return (
+    <Section>
+      <Container>
+        <div className="flex items-end justify-between gap-4">
+          <div>
+            <span className="text-overline font-semibold uppercase tracking-widest text-text-muted">
+              Latest updates
+            </span>
+            <h2 className="mt-2 text-h1 font-bold tracking-tight text-text-primary">
+              News
+            </h2>
+          </div>
+          <Link
+            href="/news"
+            className={cn(
+              "hidden shrink-0 items-center gap-1.5 sm:inline-flex",
+              "h-10 rounded-md border border-border bg-transparent px-4 text-button font-medium text-text-primary transition-colors duration-fast ease-default hover:bg-surface-hover active:bg-surface-active",
+              focusRing
+            )}
+          >
+            View all
+            <ArrowRight className="size-4" aria-hidden="true" />
+          </Link>
+        </div>
+
+        <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {newsArticles.map((article) => (
+            <Link href={`/news/${article.slug}`} key={article.id} className="group">
+              <Card variant="interactive" className="flex h-full flex-col overflow-hidden p-0">
+                {article.cover_image_url && (
+                  <div className="relative h-40 w-full overflow-hidden">
+                    <Image
+                      src={article.cover_image_url}
+                      alt={article.title}
+                      fill
+                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                      className="object-cover transition-transform duration-moderate ease-default group-hover:scale-[1.02]"
+                    />
+                  </div>
+                )}
+                <div className="flex flex-1 flex-col p-4 md:p-5">
+                  {article.category && (
+                    <Badge variant="warning" className="w-fit bg-warning-subtle text-warning-text">
+                      {article.category}
+                    </Badge>
+                  )}
+                  <h3 className="mt-3 flex-1 text-h4 font-semibold text-text-primary">
+                    {article.title}
+                  </h3>
+                  {article.summary && (
+                    <p className="mt-2 line-clamp-2 text-body-sm text-text-muted">{article.summary}</p>
+                  )}
+                </div>
+              </Card>
+            </Link>
+          ))}
+        </div>
+
+        <div className="mt-8 text-center sm:hidden">
+          <Link
+            href="/news"
+            className={cn(
+              "inline-flex h-10 items-center gap-1.5 rounded-md border border-border bg-transparent px-4 text-button font-medium text-text-primary transition-colors duration-fast ease-default hover:bg-surface-hover",
+              focusRing
+            )}
+          >
+            View all news
+            <ArrowRight className="size-4" aria-hidden="true" />
+          </Link>
+        </div>
+      </Container>
+    </Section>
+  )
+}
+
+/* ---------- Community CTA counts ---------- */
+
+async function CommunityCounts() {
+  const [leagues, teams, venues] = await Promise.all([
     getAllLeagues(),
     getAllTeams(),
     getAllVenues(),
-    getPublishedArticles(6),
   ])
+  return <>{leagues.length} Leagues &middot; {teams.length} Teams &middot; {venues.length} Venues</>
+}
+
+/* ---------- Page ---------- */
+
+export default function HomePage() {
+  const latestPosts = getLatestPosts(3)
 
   return (
     <PageWrapper>
@@ -82,109 +341,17 @@ export default async function HomePage() {
       {/* Explore CricCity */}
       <Section id="explore" className="!pt-0 !pb-12 md:!pt-4 bg-background-secondary">
         <Container>
+          <Suspense fallback={<LeaguesSkeleton />}>
+            <LeaguesSection />
+          </Suspense>
 
-          {/* Leagues grid — BigBasket-style cover cards */}
-          {leagues.length > 0 && (
-            <div>
-              <div className="flex items-center justify-between gap-4">
-                <h2 className="text-h3 font-bold text-text-primary">
-                  Leagues
-                </h2>
-                <Link
-                  href="/leagues"
-                  className={cn(
-                    "inline-flex shrink-0 items-center gap-1 text-body-sm font-semibold text-brand transition-colors duration-fast ease-default hover:text-brand/80",
-                    focusRing
-                  )}
-                >
-                  View all
-                  <ArrowRight className="size-3.5" aria-hidden="true" />
-                </Link>
-              </div>
-              <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
-                {leagues.map((league) => (
-                  <LeagueCoverCard
-                    key={league.id}
-                    slug={league.slug}
-                    name={league.name}
-                    shortName={league.short_name ?? league.slug.toUpperCase()}
-                    country={league.country}
-                    format={league.format}
-                  />
-                ))}
-              </div>
-            </div>
-          )}
+          <Suspense fallback={<TeamsSkeleton />}>
+            <TeamsSection />
+          </Suspense>
 
-          {/* Teams row */}
-          {teams.length > 0 && (
-            <div className="mt-8">
-              <div className="flex items-center justify-between gap-4">
-                <h2 className="text-h3 font-bold text-text-primary">
-                  Teams
-                </h2>
-                <Link
-                  href="/teams"
-                  className={cn(
-                    "inline-flex shrink-0 items-center gap-1 text-body-sm font-semibold text-brand transition-colors duration-fast ease-default hover:text-brand/80",
-                    focusRing
-                  )}
-                >
-                  View all
-                  <ArrowRight className="size-3.5" aria-hidden="true" />
-                </Link>
-              </div>
-              <div className="mt-4 grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 lg:grid-cols-4">
-                {pickDiverseTeams(teams, 12).map((team) => (
-                  <TeamCoverCard
-                    key={team.id}
-                    slug={team.slug}
-                    name={team.name}
-                    shortName={team.short_name}
-                    logoUrl={team.logo_url}
-                    city={team.city}
-                    country={team.country}
-                    leagues={team.leagues}
-                    primaryColor={team.primary_color}
-                    secondaryColor={team.secondary_color}
-                  />
-                ))}
-              </div>
-            </div>
-          )}
-
-          {/* Venues grid */}
-          {venues.length > 0 && (
-            <div className="mt-8">
-              <div className="flex items-center justify-between gap-4">
-                <h2 className="text-h3 font-bold text-text-primary">
-                  Venues
-                </h2>
-                <Link
-                  href="/venues"
-                  className={cn(
-                    "inline-flex shrink-0 items-center gap-1 text-body-sm font-semibold text-brand transition-colors duration-fast ease-default hover:text-brand/80",
-                    focusRing
-                  )}
-                >
-                  View all
-                  <ArrowRight className="size-3.5" aria-hidden="true" />
-                </Link>
-              </div>
-              <div className="mt-4 grid gap-3 sm:grid-cols-2 sm:gap-4 md:grid-cols-3 lg:grid-cols-4">
-                {venues.filter((v) => v.image_url).slice(0, 6).map((venue) => (
-                  <VenueCard
-                    key={venue.id}
-                    name={venue.name}
-                    city={venue.city ?? ""}
-                    country={venue.country ?? undefined}
-                    imageUrl={venue.image_url ?? undefined}
-                    href={`/venues/${venue.slug}`}
-                  />
-                ))}
-              </div>
-            </div>
-          )}
+          <Suspense fallback={<VenuesSkeleton />}>
+            <VenuesSection />
+          </Suspense>
         </Container>
       </Section>
 
@@ -261,79 +428,21 @@ export default async function HomePage() {
 
 
       {/* Latest News */}
-      {newsArticles.length > 0 && (
+      <Suspense fallback={
         <Section>
           <Container>
             <div className="flex items-end justify-between gap-4">
               <div>
-                <span className="text-overline font-semibold uppercase tracking-widest text-text-muted">
-                  Latest updates
-                </span>
-                <h2 className="mt-2 text-h1 font-bold tracking-tight text-text-primary">
-                  News
-                </h2>
+                <Skeleton className="h-4 w-24" />
+                <Skeleton className="mt-2 h-9 w-20" />
               </div>
-              <Link
-                href="/news"
-                className={cn(
-                  "hidden shrink-0 items-center gap-1.5 sm:inline-flex",
-                  "h-10 rounded-md border border-border bg-transparent px-4 text-button font-medium text-text-primary transition-colors duration-fast ease-default hover:bg-surface-hover active:bg-surface-active",
-                  focusRing
-                )}
-              >
-                View all
-                <ArrowRight className="size-4" aria-hidden="true" />
-              </Link>
             </div>
-
-            <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-              {newsArticles.map((article) => (
-                <Link href={`/news/${article.slug}`} key={article.id} className="group">
-                  <Card variant="interactive" className="flex h-full flex-col overflow-hidden p-0">
-                    {article.cover_image_url && (
-                      <div className="relative h-40 w-full overflow-hidden">
-                        <Image
-                          src={article.cover_image_url}
-                          alt={article.title}
-                          fill
-                          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                          className="object-cover transition-transform duration-moderate ease-default group-hover:scale-[1.02]"
-                        />
-                      </div>
-                    )}
-                    <div className="flex flex-1 flex-col p-4 md:p-5">
-                      {article.category && (
-                        <Badge variant="warning" className="w-fit bg-warning-subtle text-warning-text">
-                          {article.category}
-                        </Badge>
-                      )}
-                      <h3 className="mt-3 flex-1 text-h4 font-semibold text-text-primary">
-                        {article.title}
-                      </h3>
-                      {article.summary && (
-                        <p className="mt-2 line-clamp-2 text-body-sm text-text-muted">{article.summary}</p>
-                      )}
-                    </div>
-                  </Card>
-                </Link>
-              ))}
-            </div>
-
-            <div className="mt-8 text-center sm:hidden">
-              <Link
-                href="/news"
-                className={cn(
-                  "inline-flex h-10 items-center gap-1.5 rounded-md border border-border bg-transparent px-4 text-button font-medium text-text-primary transition-colors duration-fast ease-default hover:bg-surface-hover",
-                  focusRing
-                )}
-              >
-                View all news
-                <ArrowRight className="size-4" aria-hidden="true" />
-              </Link>
-            </div>
+            <NewsSkeleton />
           </Container>
         </Section>
-      )}
+      }>
+        <NewsSection />
+      </Suspense>
 
       {/* Coming Soon */}
       <Section className="!py-0">
@@ -480,7 +589,9 @@ export default async function HomePage() {
                   <span className="absolute inline-flex size-full animate-ping rounded-full bg-emerald-400 opacity-75" />
                   <span className="relative inline-flex size-2 rounded-full bg-emerald-400" />
                 </span>
-                {leagues.length} Leagues &middot; {teams.length} Teams &middot; {venues.length} Venues
+                <Suspense fallback="Loading...">
+                  <CommunityCounts />
+                </Suspense>
               </div>
               <h2 className="mt-6 text-balance text-3xl font-extrabold tracking-tight text-white sm:text-4xl md:text-5xl">
                 Ready to enter CricCity?
