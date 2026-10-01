@@ -69,21 +69,6 @@ export const revalidate = 86400
 
 /* ---------- Skeleton fallbacks ---------- */
 
-function LeaguesSkeleton() {
-  return (
-    <div>
-      <div className="flex items-center justify-between gap-4">
-        <Skeleton className="h-7 w-24" />
-        <Skeleton className="h-5 w-16" />
-      </div>
-      <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
-        {Array.from({ length: 8 }).map((_, i) => (
-          <Skeleton key={i} variant="card" className="h-36 rounded-2xl" />
-        ))}
-      </div>
-    </div>
-  )
-}
 
 function TeamsSkeleton() {
   return (
@@ -129,40 +114,6 @@ function NewsSkeleton() {
 
 /* ---------- Async data sections ---------- */
 
-async function LeaguesSection() {
-  const leagues = await getAllLeagues()
-  if (leagues.length === 0) return null
-
-  return (
-    <div>
-      <div className="flex items-center justify-between gap-4">
-        <h2 className="text-h3 font-bold text-text-primary">Leagues</h2>
-        <Link
-          href="/leagues"
-          className={cn(
-            "inline-flex shrink-0 items-center gap-1 text-body-sm font-semibold text-brand transition-colors duration-fast ease-default hover:text-brand/80",
-            focusRing
-          )}
-        >
-          View all
-          <ArrowRight className="size-3.5" aria-hidden="true" />
-        </Link>
-      </div>
-      <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
-        {leagues.map((league) => (
-          <LeagueCoverCard
-            key={league.id}
-            slug={league.slug}
-            name={league.name}
-            shortName={league.short_name ?? league.slug.toUpperCase()}
-            country={league.country}
-            format={league.format}
-          />
-        ))}
-      </div>
-    </div>
-  )
-}
 
 async function TeamsSection() {
   const teams = await getAllTeams()
@@ -319,19 +270,19 @@ async function NewsSection() {
 
 /* ---------- Community CTA counts ---------- */
 
-async function CommunityCounts() {
-  const [leagues, teams, venues] = await Promise.all([
-    getAllLeagues(),
+async function CommunityCounts({ leagueCount }: { leagueCount: number }) {
+  const [teams, venues] = await Promise.all([
     getAllTeams(),
     getAllVenues(),
   ])
-  return <>{leagues.length} Leagues &middot; {teams.length} Teams &middot; {venues.length} Venues</>
+  return <>{leagueCount} Leagues &middot; {teams.length} Teams &middot; {venues.length} Venues</>
 }
 
 /* ---------- Page ---------- */
 
-export default function HomePage() {
+export default async function HomePage() {
   const latestPosts = getLatestPosts(3)
+  const leagues = await getAllLeagues()
 
   return (
     <PageWrapper>
@@ -341,9 +292,36 @@ export default function HomePage() {
       {/* Explore CricCity */}
       <Section id="explore" className="!pt-0 !pb-12 md:!pt-4 bg-background-secondary">
         <Container>
-          <Suspense fallback={<LeaguesSkeleton />}>
-            <LeaguesSection />
-          </Suspense>
+          {/* Leagues rendered inline (not Suspense) — it's the LCP element */}
+          {leagues.length > 0 && (
+            <div>
+              <div className="flex items-center justify-between gap-4">
+                <h2 className="text-h3 font-bold text-text-primary">Leagues</h2>
+                <Link
+                  href="/leagues"
+                  className={cn(
+                    "inline-flex shrink-0 items-center gap-1 text-body-sm font-semibold text-brand transition-colors duration-fast ease-default hover:text-brand/80",
+                    focusRing
+                  )}
+                >
+                  View all
+                  <ArrowRight className="size-3.5" aria-hidden="true" />
+                </Link>
+              </div>
+              <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
+                {leagues.map((league) => (
+                  <LeagueCoverCard
+                    key={league.id}
+                    slug={league.slug}
+                    name={league.name}
+                    shortName={league.short_name ?? league.slug.toUpperCase()}
+                    country={league.country}
+                    format={league.format}
+                  />
+                ))}
+              </div>
+            </div>
+          )}
 
           <Suspense fallback={<TeamsSkeleton />}>
             <TeamsSection />
@@ -590,7 +568,7 @@ export default function HomePage() {
                   <span className="relative inline-flex size-2 rounded-full bg-emerald-400" />
                 </span>
                 <Suspense fallback="Loading...">
-                  <CommunityCounts />
+                  <CommunityCounts leagueCount={leagues.length} />
                 </Suspense>
               </div>
               <h2 className="mt-6 text-balance text-3xl font-extrabold tracking-tight text-white sm:text-4xl md:text-5xl">
