@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="630" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0c1445"/>
+      <stop offset="50%" stop-color="#1a1a3e"/>
+      <stop offset="100%" stop-color="#2d1b69"/>
+    </linearGradient>
+    <radialGradient id="glow1" cx="600" cy="280" r="350" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffd700" stop-opacity="0.1"/>
+      <stop offset="100%" stop-color="#ffd700" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow2" cx="400" cy="400" r="300" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0085c7" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#0085c7" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect width="1200" height="630" fill="url(#glow1)"/>
+  <rect width="1200" height="630" fill="url(#glow2)"/>
+
+  <!-- Subtle grid -->
+  <g stroke="#ffffff" stroke-opacity="0.02" stroke-width="1">
+    <line x1="0" y1="157" x2="1200" y2="157"/>
+    <line x1="0" y1="315" x2="1200" y2="315"/>
+    <line x1="0" y1="473" x2="1200" y2="473"/>
+    <line x1="300" y1="0" x2="300" y2="630"/>
+    <line x1="600" y1="0" x2="600" y2="630"/>
+    <line x1="900" y1="0" x2="900" y2="630"/>
+  </g>
+
+  <!-- Olympic Rings (interlocking, correct arrangement) -->
+  <g transform="translate(528, 60)" fill="none" stroke-width="4" opacity="0.6">
+    <circle cx="24" cy="24" r="22" stroke="#0085C7"/>
+    <circle cx="48" cy="48" r="22" stroke="#F4C300"/>
+    <circle cx="72" cy="24" r="22" stroke="#444"/>
+    <circle cx="96" cy="48" r="22" stroke="#009F3D"/>
+    <circle cx="120" cy="24" r="22" stroke="#DF0024"/>
+    <path d="M45.9 26.1A22 22 0 0 1 26.1 45.9" stroke="#0085C7"/>
+    <path d="M50.1 26.1A22 22 0 0 1 69.9 45.9" stroke="#F4C300"/>
+    <path d="M93.9 26.1A22 22 0 0 1 74.1 45.9" stroke="#444"/>
+    <path d="M98.1 26.1A22 22 0 0 1 117.9 45.9" stroke="#009F3D"/>
+  </g>
+
+  <!-- Cricket ball accent (left) -->
+  <g transform="translate(100, 350)" opacity="0.08">
+    <circle cx="40" cy="40" r="40" fill="white"/>
+    <path d="M15,15 Q40,40 15,65" fill="none" stroke="#0c1445" stroke-width="2.5"/>
+    <path d="M65,15 Q40,40 65,65" fill="none" stroke="#0c1445" stroke-width="2.5"/>
+  </g>
+
+  <!-- Cricket bat accent (right) -->
+  <g transform="translate(1030, 250)" opacity="0.06" fill="white">
+    <rect x="10" y="0" width="16" height="60" rx="4"/>
+    <rect x="5" y="60" width="26" height="45" rx="5"/>
+  </g>
+
+  <!-- Sparkles (gold) -->
+  <g stroke="#ffd700" stroke-width="1.5" stroke-linecap="round" opacity="0.2">
+    <line x1="320" y1="140" x2="330" y2="130"/>
+    <line x1="325" y1="128" x2="325" y2="142"/>
+    <line x1="880" y1="145" x2="890" y2="135"/>
+    <line x1="885" y1="133" x2="885" y2="147"/>
+    <line x1="200" y1="250" x2="210" y2="240"/>
+    <line x1="205" y1="238" x2="205" y2="252"/>
+  </g>
+
+  <!-- Decorative dots -->
+  <g fill="#ffd700">
+    <circle cx="350" cy="110" r="2" opacity="0.2"/>
+    <circle cx="500" cy="85" r="1.5" opacity="0.15"/>
+    <circle cx="780" cy="100" r="2" opacity="0.18"/>
+    <circle cx="950" cy="480" r="1.5" opacity="0.1"/>
+  </g>
+
+  <!-- "128 YEARS" watermark -->
+  <text x="600" y="170" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-weight="800" font-size="14" fill="#ffd700" letter-spacing="8" opacity="0.5">RETURNING AFTER 128 YEARS</text>
+
+  <!-- Title -->
+  <text x="600" y="240" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-weight="800" font-size="30" fill="#ffffff" letter-spacing="3" opacity="0.95">CRICKET AT THE</text>
+  <text x="600" y="320" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-weight="800" font-size="80" fill="#ffd700" letter-spacing="2">OLYMPICS</text>
+
+  <!-- Subtitle -->
+  <text x="600" y="375" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-weight="600" font-size="32" fill="#bbdefb" letter-spacing="6" opacity="0.85">LOS ANGELES 2028</text>
+
+  <!-- Divider -->
+  <line x1="400" y1="405" x2="800" y2="405" stroke="#ffd700" stroke-width="1" opacity="0.2"/>
+
+  <!-- Info line -->
+  <text x="600" y="440" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-weight="400" font-size="18" fill="#90caf9" opacity="0.75">Format · Teams · Schedule · Qualification · Venue</text>
+
+  <!-- Info badges -->
+  <g transform="translate(200, 475)">
+    <rect x="0" y="0" width="100" height="28" rx="14" fill="#0085C7" opacity="0.15" stroke="#0085C7" stroke-width="1" stroke-opacity="0.3"/>
+    <text x="50" y="19" text-anchor="middle" fill="#64b5f6" font-family="system-ui, sans-serif" font-size="11" font-weight="600">T20 FORMAT</text>
+
+    <rect x="120" y="0" width="100" height="28" rx="14" fill="#0085C7" opacity="0.15" stroke="#0085C7" stroke-width="1" stroke-opacity="0.3"/>
+    <text x="170" y="19" text-anchor="middle" fill="#64b5f6" font-family="system-ui, sans-serif" font-size="11" font-weight="600">6 TEAMS</text>
+
+    <rect x="240" y="0" width="140" height="28" rx="14" fill="#0085C7" opacity="0.15" stroke="#0085C7" stroke-width="1" stroke-opacity="0.3"/>
+    <text x="310" y="19" text-anchor="middle" fill="#64b5f6" font-family="system-ui, sans-serif" font-size="11" font-weight="600">MEN + WOMEN</text>
+
+    <rect x="400" y="0" width="150" height="28" rx="14" fill="#ffd700" opacity="0.1" stroke="#ffd700" stroke-width="1" stroke-opacity="0.25"/>
+    <text x="475" y="19" text-anchor="middle" fill="#ffd700" font-family="system-ui, sans-serif" font-size="11" font-weight="600">JULY 12–29, 2028</text>
+
+    <rect x="570" y="0" width="140" height="28" rx="14" fill="#ffd700" opacity="0.1" stroke="#ffd700" stroke-width="1" stroke-opacity="0.25"/>
+    <text x="640" y="19" text-anchor="middle" fill="#ffd700" font-family="system-ui, sans-serif" font-size="11" font-weight="600">POMONA, CA</text>
+  </g>
+
+  <!-- Bottom bar -->
+  <rect x="0" y="580" width="1200" height="50" fill="#070b24" fill-opacity="0.7"/>
+  <text x="600" y="612" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-weight="600" font-size="15" fill="#64b5f6" letter-spacing="3">CRICCITY.IN</text>
+</svg>

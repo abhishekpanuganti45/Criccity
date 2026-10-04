@@ -80,7 +80,18 @@ export function getLatestPosts(count = 3): PostMeta[] {
 export function getRelatedPosts(slug: string, count = 3): { slug: string; title: string }[] {
   const current = getPostMeta(slug)
   if (!current) return []
-  if (current.related && current.related.length > 0) return current.related.slice(0, count)
+  if (current.related && current.related.length > 0) {
+    return current.related
+      .slice(0, count)
+      .map((item) => {
+        if (typeof item === "string") {
+          const meta = getPostMeta(item)
+          return { slug: item, title: meta?.title ?? item }
+        }
+        return item as { slug: string; title: string }
+      })
+      .filter((item) => getPostMeta(item.slug) !== null)
+  }
   const all = getAllPosts().filter((p) => p.slug !== slug)
   const sameCategory = all.filter((p) => p.category === current.category)
   const pool = sameCategory.length > 0 ? sameCategory : all
