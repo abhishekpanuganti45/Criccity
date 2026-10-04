@@ -22,7 +22,7 @@ import { resolveMatchupTeams } from "./resolve-matchup"
 import { H2HSeasonBreakdown } from "./h2h-season-breakdown"
 import { H2HVenueBreakdown } from "./h2h-venue-breakdown"
 
-export const revalidate = 86400
+export const revalidate = 1728000
 
 export function generateStaticParams() {
   return []

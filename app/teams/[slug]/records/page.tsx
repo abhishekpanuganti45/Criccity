@@ -85,7 +85,7 @@ function formatRecordType(type: string): string {
     .replace(/\b\w/g, (c) => c.toUpperCase())
 }
 
-export const revalidate = 86400
+export const revalidate = 1728000
 
 export function generateStaticParams() {
   return []

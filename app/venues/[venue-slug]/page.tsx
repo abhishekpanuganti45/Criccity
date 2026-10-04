@@ -56,7 +56,7 @@ function formatResult(match: {
   return `${match.winner.short_name} won`
 }
 
-export const revalidate = 86400
+export const revalidate = 1728000
 
 export function generateStaticParams() {
   return []

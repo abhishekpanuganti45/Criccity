@@ -67,7 +67,7 @@ function pickDiverseTeams(teams: Awaited<ReturnType<typeof getAllTeams>>, count:
   return picked
 }
 
-export const revalidate = 86400
+export const revalidate = 1728000
 
 /* ---------- Skeleton fallbacks ---------- */
 

@@ -10,7 +10,7 @@ import { getLeagueAllMatchups } from "@/lib/supabase/head-to-head-queries"
 import { H2HTeamPicker } from "./h2h-team-picker"
 import { H2HMatchupCard } from "./h2h-matchup-card"
 
-export const revalidate = 86400
+export const revalidate = 1728000
 
 export function generateStaticParams() {
   return []

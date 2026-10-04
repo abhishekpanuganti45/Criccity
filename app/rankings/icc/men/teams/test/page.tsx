@@ -4,7 +4,7 @@ import { RankingsNav } from "@/components/cricket/rankings-nav"
 import { TeamRankingsTable } from "@/components/cricket/team-rankings-table"
 import { fetchTeamRankings } from "@/lib/rankings/queries"
 import { breadcrumbJsonLd } from "@/lib/seo"
-export const revalidate = 86400
+export const revalidate = 1728000
 
 export const metadata: Metadata = {
   title: "ICC Men's Test Team Rankings | CricCity",
