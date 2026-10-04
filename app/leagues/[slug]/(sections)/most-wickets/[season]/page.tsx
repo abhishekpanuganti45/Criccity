@@ -1,6 +1,6 @@
 import type { Metadata } from "next"
 import { notFound } from "next/navigation"
-import { SITE_URL, SITE_NAME } from "@/lib/constants"
+import { SITE_URL, SITE_NAME, DEFAULT_OG_IMAGE, TWITTER_HANDLE } from "@/lib/constants"
 import { BarChart3 } from "lucide-react"
 import { Container } from "@/components/layout/container"
 import { Section } from "@/components/layout/section"
@@ -27,8 +27,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     title,
     description,
     alternates: { canonical: url },
-    openGraph: { title, description, url, siteName: SITE_NAME, type: "website" },
-    twitter: { card: "summary_large_image", title, description },
+    openGraph: { title, description, url, siteName: SITE_NAME, type: "website" , images: [DEFAULT_OG_IMAGE], locale: "en_IN"},
+    twitter: { card: "summary_large_image", title, description, site: TWITTER_HANDLE },
   }
 }
 
@@ -43,7 +43,7 @@ export default async function MostWicketsPage({ params }: { params: Promise<{ sl
 
   return (
     <>
-    <h1 className="sr-only">{ctx.league.name} Most Wickets — Top Wicket Takers {ctx.currentSeason?.label ?? ""}</h1>
+    <h1 className="text-h2 font-bold tracking-tight text-text-primary sm:text-h1">{ctx.league.name} Most Wickets — Top Wicket Takers {ctx.currentSeason?.label ?? ""}</h1>
     <Section>
       <Container>
         <p className="sr-only">

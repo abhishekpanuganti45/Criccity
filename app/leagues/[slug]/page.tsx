@@ -3,7 +3,7 @@ import type { Metadata } from "next"
 import { notFound } from "next/navigation"
 import Link from "next/link"
 import Image from "next/image"
-import { SITE_URL, SITE_NAME } from "@/lib/constants"
+import { SITE_URL, SITE_NAME, DEFAULT_OG_IMAGE, TWITTER_HANDLE } from "@/lib/constants"
 import {
   ArrowRight,
   Trophy,
@@ -72,8 +72,10 @@ export async function generateMetadata({
       url: `${SITE_URL}/leagues/${slug}`,
       siteName: SITE_NAME,
       type: "website",
+    images: [DEFAULT_OG_IMAGE],
+    locale: "en_IN",
     },
-    twitter: { card: "summary_large_image" },
+    twitter: { card: "summary_large_image", site: TWITTER_HANDLE },
     alternates: { canonical: `${SITE_URL}/leagues/${slug}` },
   }
 }
@@ -257,7 +259,7 @@ export default async function LeagueOverviewPage({
 
   return (
     <>
-      <h1 className="sr-only">{league.name} {currentSeason?.label ?? ""} — Schedule, Points Table, Stats & Results</h1>
+      <h1 className="text-h2 font-bold tracking-tight text-text-primary sm:text-h1">{league.name} {currentSeason?.label ?? ""} — Schedule, Points Table, Stats & Results</h1>
       {/* ═══════ 2. TOURNAMENT STATS ═══════ */}
       {aggStats && (
         <Section className="py-6 md:py-10">
@@ -669,7 +671,7 @@ export default async function LeagueOverviewPage({
                     <div className="aspect-video overflow-hidden">
                       <Image
                         src={item.cover_image_url}
-                        alt=""
+                        alt={item.title}
                         width={400}
                         height={225}
                         className="size-full object-cover transition-transform duration-moderate group-hover:scale-105"

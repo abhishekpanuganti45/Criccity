@@ -3,7 +3,7 @@ import Footer from "@/components/footer";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { PageWrapper } from "@/components/layout/page-wrapper";
-import { SITE_URL, SITE_NAME, CONTACT_EMAIL } from "@/lib/constants";
+import { SITE_URL, SITE_NAME, CONTACT_EMAIL, DEFAULT_OG_IMAGE, TWITTER_HANDLE } from "@/lib/constants";
 import { breadcrumbJsonLd } from "@/lib/seo";
 export const revalidate = 86400
 
@@ -24,9 +24,12 @@ export const metadata: Metadata = {
     url: `${SITE_URL}/privacy-policy`,
     siteName: SITE_NAME,
     type: "website",
+    images: [DEFAULT_OG_IMAGE],
+    locale: "en_IN",
   },
   twitter: {
     card: "summary",
+    site: TWITTER_HANDLE,
   },
 };
 

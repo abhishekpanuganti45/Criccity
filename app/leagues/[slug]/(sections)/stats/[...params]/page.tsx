@@ -1,5 +1,5 @@
 import type { Metadata } from "next"
-import { SITE_URL, SITE_NAME } from "@/lib/constants"
+import { SITE_URL, SITE_NAME, DEFAULT_OG_IMAGE, TWITTER_HANDLE } from "@/lib/constants"
 import { notFound } from "next/navigation"
 import { BarChart3 } from "lucide-react"
 import { EmptyState } from "@/components/ui/empty-state"
@@ -58,8 +58,8 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
       title,
       description,
       alternates: { canonical: url },
-      openGraph: { title, description, url, siteName: SITE_NAME, type: "website" },
-      twitter: { card: "summary_large_image", title, description },
+      openGraph: { title, description, url, siteName: SITE_NAME, type: "website" , images: [DEFAULT_OG_IMAGE], locale: "en_IN"},
+      twitter: { card: "summary_large_image", title, description, site: TWITTER_HANDLE },
     }
   }
 
@@ -73,8 +73,8 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
     title,
     description,
     alternates: { canonical: url },
-    openGraph: { title, description, url, siteName: SITE_NAME, type: "website" },
-    twitter: { card: "summary_large_image", title, description },
+    openGraph: { title, description, url, siteName: SITE_NAME, type: "website" , images: [DEFAULT_OG_IMAGE], locale: "en_IN"},
+    twitter: { card: "summary_large_image", title, description, site: TWITTER_HANDLE },
   }
 }
 
@@ -197,7 +197,7 @@ export default async function StatsPage({ params }: { params: Params }) {
 
     return (
       <>
-      <h1 className="sr-only">{leagueName} {parsed.season} Statistics — Player Rankings & Stats</h1>
+      <h1 className="text-h2 font-bold tracking-tight text-text-primary sm:text-h1">{leagueName} {parsed.season} Statistics — Player Rankings & Stats</h1>
       <div className="w-full min-h-[60vh] px-4 pb-8 sm:px-6 lg:mx-auto lg:max-w-[1024px] lg:px-8 xl:max-w-[1280px] xl:px-10">
         <StatsHub
           battingItems={battingItems}
@@ -243,7 +243,7 @@ export default async function StatsPage({ params }: { params: Params }) {
 
   return (
     <>
-    <h1 className="sr-only">{leagueName} {config.title} — {parsed.season} {config.category === "batting" ? "Batting" : "Bowling"} Stats</h1>
+    <h1 className="text-h2 font-bold tracking-tight text-text-primary sm:text-h1">{leagueName} {config.title} — {parsed.season} {config.category === "batting" ? "Batting" : "Bowling"} Stats</h1>
     <div className="w-full min-h-[60vh]">
       <StatLeaderboard
         statSlug={parsed.statSlug}

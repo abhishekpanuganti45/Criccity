@@ -20,7 +20,7 @@ import { getAllTeams } from "@/lib/supabase/team-queries"
 import { getAllVenues } from "@/lib/supabase/venue-queries"
 import { getPublishedArticles } from "@/lib/supabase/news-queries"
 import type { Metadata } from "next"
-import { SITE_URL, SITE_NAME } from "@/lib/constants"
+import { SITE_URL, SITE_NAME, DEFAULT_OG_IMAGE, TWITTER_HANDLE } from "@/lib/constants"
 
 export const metadata: Metadata = {
   description: 'Your home for cricket stats, league standings, match analysis, and fan culture across SA20, ILT20, LPL, MLC, NPL, The Hundred, and more franchise leagues worldwide.',
@@ -32,12 +32,14 @@ export const metadata: Metadata = {
     siteName: SITE_NAME,
     type: 'website',
     images: [{ url: `${SITE_URL}/opengraph-image.png`, width: 1200, height: 630, alt: 'CricCity — Cricket Stats, Insights & Fan Culture' }],
+    locale: "en_IN",
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Cricket Stats, Leagues & Match Analysis | CricCity',
     description: 'Your home for cricket stats, league standings, match analysis, and fan culture.',
     images: [`${SITE_URL}/opengraph-image.png`],
+    site: TWITTER_HANDLE,
   },
 }
 
@@ -299,7 +301,7 @@ export default async function HomePage() {
   return (
     <PageWrapper>
       <Navbar />
-      <h1 className="sr-only">CricCity — Live Cricket Scores, Stats, Schedules & News</h1>
+      <h1 className="text-h2 font-bold tracking-tight text-text-primary sm:text-h1">CricCity — Cricket Stats, Schedules & News</h1>
 
       {/* Explore CricCity */}
       <Section id="explore" className="!pt-0 !pb-12 md:!pt-4 bg-background-secondary">

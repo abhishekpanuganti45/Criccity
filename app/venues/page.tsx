@@ -9,7 +9,7 @@ import { getAllVenues, type VenueListItem } from "@/lib/supabase/venue-queries"
 import { Skeleton } from "@/components/ui/skeleton"
 import { VenuesGrid } from "./venues-grid"
 import { breadcrumbJsonLd } from "@/lib/seo"
-import { SITE_URL, SITE_NAME } from "@/lib/constants"
+import { SITE_URL, SITE_NAME, DEFAULT_OG_IMAGE, TWITTER_HANDLE } from "@/lib/constants"
 
 export const metadata: Metadata = {
   title: "Cricket Venues & Stadiums | CricCity",
@@ -21,11 +21,14 @@ export const metadata: Metadata = {
     url: `${SITE_URL}/venues`,
     siteName: SITE_NAME,
     type: "website",
+    images: [DEFAULT_OG_IMAGE],
+    locale: "en_IN",
   },
   twitter: {
     card: "summary_large_image",
     title: "Cricket Venues & Stadiums — CricCity",
     description: "Explore cricket stadiums and venues on CricCity.",
+    site: TWITTER_HANDLE,
   },
 }
 

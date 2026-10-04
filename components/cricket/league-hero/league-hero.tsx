@@ -54,7 +54,7 @@ export function LeagueHero({
       {backgroundImageUrl && (
         <Image
           src={backgroundImageUrl}
-          alt=""
+          alt={`${name} background`}
           fill
           className="object-cover opacity-10 dark:opacity-5"
           priority

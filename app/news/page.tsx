@@ -1,6 +1,6 @@
 import type { Metadata } from "next"
 import { Newspaper } from "lucide-react"
-import { SITE_URL, SITE_NAME } from "@/lib/constants"
+import { SITE_URL, SITE_NAME, DEFAULT_OG_IMAGE, TWITTER_HANDLE } from "@/lib/constants"
 import Navbar from "@/components/navbar"
 import Footer from "@/components/footer"
 import { PageWrapper } from "@/components/layout/page-wrapper"
@@ -23,11 +23,14 @@ export const metadata: Metadata = {
     url: `${SITE_URL}/news`,
     siteName: SITE_NAME,
     type: "website",
+    images: [DEFAULT_OG_IMAGE],
+    locale: "en_IN",
   },
   twitter: {
     card: "summary_large_image",
     title: "Cricket News & Updates — CricCity",
     description: "Latest cricket news, match reports, and updates on CricCity.",
+    site: TWITTER_HANDLE,
   },
 }
 

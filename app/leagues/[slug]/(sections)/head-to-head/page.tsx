@@ -1,6 +1,6 @@
 import type { Metadata } from "next"
 import { notFound } from "next/navigation"
-import { SITE_URL, SITE_NAME } from "@/lib/constants"
+import { SITE_URL, SITE_NAME, DEFAULT_OG_IMAGE, TWITTER_HANDLE } from "@/lib/constants"
 import { Container } from "@/components/layout/container"
 import { Section } from "@/components/layout/section"
 import { getLeagueContext } from "../../_lib/get-league-context"
@@ -34,8 +34,8 @@ export async function generateMetadata({
     title,
     description,
     alternates: { canonical: url },
-    openGraph: { title, description, url, siteName: SITE_NAME, type: "website" },
-    twitter: { card: "summary_large_image", title, description },
+    openGraph: { title, description, url, siteName: SITE_NAME, type: "website" , images: [DEFAULT_OG_IMAGE], locale: "en_IN"},
+    twitter: { card: "summary_large_image", title, description, site: TWITTER_HANDLE },
   }
 }
 
@@ -65,7 +65,7 @@ export default async function LeagueH2HPage({
 
   return (
     <>
-      <h1 className="sr-only">{league.name} Head-to-Head Records & Comparisons</h1>
+      <h1 className="text-h2 font-bold tracking-tight text-text-primary sm:text-h1">{league.name} Head-to-Head Records & Comparisons</h1>
       <Section>
         <Container>
           <p className="sr-only">

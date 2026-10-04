@@ -1,5 +1,5 @@
 import type { Metadata } from "next"
-import { SITE_URL, SITE_NAME } from "@/lib/constants"
+import { SITE_URL, SITE_NAME, DEFAULT_OG_IMAGE, TWITTER_HANDLE } from "@/lib/constants"
 import { RankingsNav } from "@/components/cricket/rankings-nav"
 import { PlayerRankingsTable } from "@/components/cricket/player-rankings-table"
 import { fetchPlayerRankings } from "@/lib/rankings/queries"
@@ -17,12 +17,14 @@ export const metadata: Metadata = {
     siteName: SITE_NAME,
     type: "website",
     images: [{ url: `${SITE_URL}/opengraph-image.png`, width: 1200, height: 630, alt: 'CricCity' }],
+    locale: "en_IN",
   },
   twitter: {
     card: "summary",
     title: "ICC Men's T20I Batting Rankings — CricCity",
     description: "Latest ICC Men's T20I Batting Rankings on CricCity.",
     images: [`${SITE_URL}/opengraph-image.png`],
+    site: TWITTER_HANDLE,
   },
 }
 

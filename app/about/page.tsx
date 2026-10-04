@@ -3,7 +3,7 @@ import Footer from "@/components/footer";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { PageWrapper } from "@/components/layout/page-wrapper";
-import { SITE_URL, SITE_NAME, SOCIAL_URLS, TWITTER_HANDLE } from "@/lib/constants";
+import { SITE_URL, SITE_NAME, SOCIAL_URLS, TWITTER_HANDLE, DEFAULT_OG_IMAGE } from "@/lib/constants";
 import { breadcrumbJsonLd } from "@/lib/seo";
 export const revalidate = 86400
 
@@ -24,11 +24,14 @@ export const metadata: Metadata = {
     url: `${SITE_URL}/about`,
     siteName: SITE_NAME,
     type: "website",
+    images: [DEFAULT_OG_IMAGE],
+    locale: "en_IN",
   },
   twitter: {
     card: "summary",
     title: "About CricCity",
     description: "Learn about CricCity — a cricket information platform covering leagues, teams, players, venues, and statistics.",
+    site: TWITTER_HANDLE,
   },
 };
 

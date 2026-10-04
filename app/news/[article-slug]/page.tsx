@@ -1,6 +1,6 @@
 import type { Metadata } from "next"
 import { notFound } from "next/navigation"
-import { SITE_URL, SITE_NAME } from "@/lib/constants"
+import { SITE_URL, SITE_NAME, DEFAULT_OG_IMAGE, TWITTER_HANDLE } from "@/lib/constants"
 import Navbar from "@/components/navbar"
 import Footer from "@/components/footer"
 import { PageWrapper } from "@/components/layout/page-wrapper"
@@ -50,12 +50,14 @@ export async function generateMetadata({
       ...(article.cover_image_url && {
         images: [{ url: article.cover_image_url, alt: article.title }],
       }),
+    locale: "en_IN",
     },
     twitter: {
       card: "summary_large_image",
       title,
       description,
       ...(article.cover_image_url && { images: [article.cover_image_url] }),
+      site: TWITTER_HANDLE,
     },
   }
 }

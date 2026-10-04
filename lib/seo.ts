@@ -43,8 +43,8 @@ export function articleJsonLd(input: ArticleJsonLdInput) {
     headline: input.title,
     ...(input.description && { description: input.description }),
     url,
-    datePublished: input.date,
-    ...(input.updatedDate && { dateModified: input.updatedDate }),
+    datePublished: new Date(input.date).toISOString(),
+    ...(input.updatedDate && { dateModified: new Date(input.updatedDate).toISOString() }),
     ...(imageUrl && { image: imageUrl }),
     author: {
       "@type": "Person",
@@ -83,14 +83,6 @@ export function websiteJsonLd() {
     "@type": "WebSite",
     name: SITE_NAME,
     url: SITE_URL,
-    potentialAction: {
-      "@type": "SearchAction",
-      target: {
-        "@type": "EntryPoint",
-        urlTemplate: `${SITE_URL}/search?q={search_term_string}`,
-      },
-      "query-input": "required name=search_term_string",
-    },
   }
 }
 
@@ -100,7 +92,7 @@ export function organizationJsonLd() {
     "@type": "Organization",
     name: SITE_NAME,
     url: SITE_URL,
-    logo: `${SITE_URL}/logo.png`,
+    logo: `${SITE_URL}/web-app-manifest-512x512.png`,
     sameAs: [
       SOCIAL_URLS.twitter,
       SOCIAL_URLS.instagram,

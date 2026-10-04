@@ -65,7 +65,7 @@ export function TeamCoverCard({
           <div className={cn("pointer-events-none absolute opacity-[0.12] transition-transform duration-300 group-hover:scale-110", compact ? "-right-3 -top-3 size-24" : "-right-4 -top-4 size-32")}>
             <Image
               src={logoUrl}
-              alt=""
+              alt={`${name} logo`}
               fill
               sizes="128px"
               className="object-contain"

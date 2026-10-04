@@ -11,7 +11,7 @@ import { EmptyState } from "@/components/ui/empty-state";
 import { BookOpen } from "lucide-react";
 import { breadcrumbJsonLd } from "@/lib/seo";
 import { formatArticleDate } from "@/lib/article-date";
-import { SITE_URL, SITE_NAME } from "@/lib/constants";
+import { SITE_URL, SITE_NAME, DEFAULT_OG_IMAGE, TWITTER_HANDLE } from "@/lib/constants";
 import { getAllPosts } from "@/lib/posts";
 export const revalidate = 86400
 
@@ -27,11 +27,14 @@ export const metadata: Metadata = {
     url: `${SITE_URL}/blog`,
     siteName: SITE_NAME,
     type: "website",
+    images: [DEFAULT_OG_IMAGE],
+    locale: "en_IN",
   },
   twitter: {
     card: "summary_large_image",
     title: "Cricket Blogs & Articles — CricCity",
     description: "Read cricket blogs, match analyses, player stories, and fan culture articles on CricCity.",
+    site: TWITTER_HANDLE,
   },
 };
 
@@ -41,7 +44,7 @@ export default function BlogPage() {
   return (
     <PageWrapper>
       <Navbar />
-      <h1 className="sr-only">Cricket Blogs & Articles — Match Analysis, Player Stories & News</h1>
+      <h1 className="text-h2 font-bold tracking-tight text-text-primary sm:text-h1">Cricket Blogs & Articles — Match Analysis, Player Stories & News</h1>
 
       <Section className="flex-1 pt-4 pb-12 md:pt-12">
         <Container className="max-w-5xl">

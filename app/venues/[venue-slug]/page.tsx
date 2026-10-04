@@ -8,7 +8,7 @@ import { Container } from "@/components/layout/container"
 import { Section } from "@/components/layout/section"
 import { cn, focusRing } from "@/lib/utils"
 import { breadcrumbJsonLd } from "@/lib/seo"
-import { SITE_URL, SITE_NAME } from "@/lib/constants"
+import { SITE_URL, SITE_NAME, DEFAULT_OG_IMAGE, TWITTER_HANDLE } from "@/lib/constants"
 import {
   getVenueBySlug,
   getVenueMatches,
@@ -81,8 +81,10 @@ export async function generateMetadata({
       url: `${SITE_URL}/venues/${venueSlug}`,
       siteName: SITE_NAME,
       type: "website",
+    images: [DEFAULT_OG_IMAGE],
+    locale: "en_IN",
     },
-    twitter: { card: "summary_large_image" },
+    twitter: { card: "summary_large_image", site: TWITTER_HANDLE },
     alternates: { canonical: `${SITE_URL}/venues/${venueSlug}` },
   }
 }
@@ -120,7 +122,7 @@ export default async function VenueOverviewPage({
 
   return (
     <>
-      <h1 className="sr-only">{venue.name} — Cricket Ground Details, Stats & Matches</h1>
+      <h1 className="text-h2 font-bold tracking-tight text-text-primary sm:text-h1">{venue.name} — Cricket Ground Details, Stats & Matches</h1>
       {/* ═══════ STADIUM IMAGE ═══════ */}
       {venue.image_url && (
         <Section className="py-4 md:py-6">

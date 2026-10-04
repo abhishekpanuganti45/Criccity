@@ -1,4 +1,4 @@
-import { SITE_URL, SITE_NAME } from "@/lib/constants"
+import { SITE_URL, SITE_NAME, DEFAULT_OG_IMAGE, TWITTER_HANDLE } from "@/lib/constants"
 import type { Metadata } from "next"
 import Link from "next/link"
 
@@ -137,8 +137,10 @@ export async function generateMetadata({
       url: `${SITE_URL}/teams/${slug}`,
       siteName: SITE_NAME,
       type: "website",
+    images: [DEFAULT_OG_IMAGE],
+    locale: "en_IN",
     },
-    twitter: { card: "summary_large_image" },
+    twitter: { card: "summary_large_image", site: TWITTER_HANDLE },
     alternates: { canonical: `${SITE_URL}/teams/${slug}` },
   }
 }
@@ -165,7 +167,7 @@ export default async function TeamOverviewPage({
 
   return (
     <>
-      <h1 className="sr-only">{team.name} — Matches, Squad, Stats, Records & History</h1>
+      <h1 className="text-h2 font-bold tracking-tight text-text-primary sm:text-h1">{team.name} — Matches, Squad, Stats, Records & History</h1>
       {/* ═══════ QUICK SUMMARY ═══════ */}
       {overallStats.matches > 0 && (
         <Section className="py-6 md:py-10">

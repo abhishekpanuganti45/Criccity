@@ -1,7 +1,7 @@
 import type { Metadata } from "next"
 import Link from "next/link"
 import { ArrowLeft } from "lucide-react"
-import { SITE_URL, SITE_NAME } from "@/lib/constants"
+import { SITE_URL, SITE_NAME, DEFAULT_OG_IMAGE, TWITTER_HANDLE } from "@/lib/constants"
 import { breadcrumbJsonLd } from "@/lib/seo"
 import { cn, focusRing } from "@/lib/utils"
 import { Container } from "@/components/layout/container"
@@ -52,8 +52,10 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       url: `${SITE_URL}/teams/${slug}/head-to-head/${opponent}`,
       siteName: SITE_NAME,
       type: "website",
+    images: [DEFAULT_OG_IMAGE],
+    locale: "en_IN",
     },
-    twitter: { card: "summary_large_image" },
+    twitter: { card: "summary_large_image", site: TWITTER_HANDLE },
     alternates: { canonical: `${SITE_URL}/teams/${slug}/head-to-head/${opponent}` },
   }
 }
@@ -109,7 +111,7 @@ export default async function HeadToHeadPage({ params }: PageProps) {
 
   return (
     <>
-      <h1 className="sr-only">{teamA.name} vs {teamB.name} Head-to-Head Record & Stats</h1>
+      <h1 className="text-h2 font-bold tracking-tight text-text-primary sm:text-h1">{teamA.name} vs {teamB.name} Head-to-Head Record & Stats</h1>
       <Section className="py-4 md:py-6">
         <Container>
           <Breadcrumb items={breadcrumbs.map((b) => ({ label: b.name, href: b.href }))} />

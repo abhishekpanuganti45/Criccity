@@ -6,7 +6,7 @@ import { Section } from "@/components/layout/section"
 import { EmptyState } from "@/components/ui/empty-state"
 import { getVenueBySlug } from "@/lib/supabase/venue-queries"
 import { breadcrumbJsonLd } from "@/lib/seo"
-import { SITE_URL, SITE_NAME } from "@/lib/constants"
+import { SITE_URL, SITE_NAME, DEFAULT_OG_IMAGE, TWITTER_HANDLE } from "@/lib/constants"
 
 export const revalidate = 86400
 
@@ -29,8 +29,8 @@ export async function generateMetadata({
     title,
     description,
     alternates: { canonical: url },
-    openGraph: { title, description, url, siteName: SITE_NAME, type: "website" },
-    twitter: { card: "summary_large_image", title, description },
+    openGraph: { title, description, url, siteName: SITE_NAME, type: "website" , images: [DEFAULT_OG_IMAGE], locale: "en_IN"},
+    twitter: { card: "summary_large_image", title, description, site: TWITTER_HANDLE },
   }
 }
 
@@ -45,7 +45,7 @@ export default async function VenueRecordsPage({
 
   return (
     <>
-    <h1 className="sr-only">{venue.name} Cricket Ground Records</h1>
+    <h1 className="text-h2 font-bold tracking-tight text-text-primary sm:text-h1">{venue.name} Cricket Ground Records</h1>
     <Section className="py-6 md:py-10">
       <Container>
         <h2 className="text-h3 font-bold tracking-tight text-text-primary sm:text-h2">

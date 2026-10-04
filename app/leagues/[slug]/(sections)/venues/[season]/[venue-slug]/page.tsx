@@ -1,7 +1,7 @@
 import type { Metadata } from "next"
 import { notFound } from "next/navigation"
 import Image from "next/image"
-import { SITE_URL, SITE_NAME } from "@/lib/constants"
+import { SITE_URL, SITE_NAME, DEFAULT_OG_IMAGE, TWITTER_HANDLE } from "@/lib/constants"
 import { MapPin, Users, BarChart3, Trophy, Swords } from "lucide-react"
 import { Container } from "@/components/layout/container"
 import { Section } from "@/components/layout/section"
@@ -95,8 +95,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     title,
     description,
     alternates: { canonical: url },
-    openGraph: { title, description, url, siteName: SITE_NAME, type: "website" },
-    twitter: { card: "summary_large_image", title, description },
+    openGraph: { title, description, url, siteName: SITE_NAME, type: "website" , images: [DEFAULT_OG_IMAGE], locale: "en_IN"},
+    twitter: { card: "summary_large_image", title, description, site: TWITTER_HANDLE },
   }
 }
 
@@ -138,7 +138,7 @@ export default async function VenueDetailPage({ params }: { params: Promise<{ sl
 
   return (
     <>
-      <h1 className="sr-only">{venue.name} — {ctx.league.name} {ctx.currentSeason?.label ?? ""} Cricket Ground</h1>
+      <h1 className="text-h2 font-bold tracking-tight text-text-primary sm:text-h1">{venue.name} — {ctx.league.name} {ctx.currentSeason?.label ?? ""} Cricket Ground</h1>
       <Section>
         <Container>
           <BackButton label="Back to Venues" fallbackHref={`${ctx.basePath}/venues/${season}`} className="mb-4" />

@@ -1,6 +1,6 @@
 import type { Metadata } from "next"
 import { notFound } from "next/navigation"
-import { SITE_URL, SITE_NAME } from "@/lib/constants"
+import { SITE_URL, SITE_NAME, DEFAULT_OG_IMAGE, TWITTER_HANDLE } from "@/lib/constants"
 import { Calendar, MapPin, Coins, Trophy, Scale } from "lucide-react"
 import { EmptyState } from "@/components/ui/empty-state"
 import { getLeagueContext } from "../../../../_lib/get-league-context"
@@ -41,8 +41,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     title,
     description,
     alternates: { canonical: url },
-    openGraph: { title, description, url, siteName: SITE_NAME, type: "website" },
-    twitter: { card: "summary_large_image", title, description },
+    openGraph: { title, description, url, siteName: SITE_NAME, type: "website" , images: [DEFAULT_OG_IMAGE], locale: "en_IN"},
+    twitter: { card: "summary_large_image", title, description, site: TWITTER_HANDLE },
   }
 }
 
@@ -92,7 +92,7 @@ function H2HBar({
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
           {teamALogo && (
-            <img src={teamALogo} alt="" className="size-5 object-contain" />
+            <img src={teamALogo} alt={`${teamAName} logo`} className="size-5 object-contain" />
           )}
           <span className="text-body-sm font-semibold text-text-primary">{teamAName}</span>
           <span className="text-body-sm font-bold tabular-nums text-brand">{teamAValue}</span>
@@ -101,7 +101,7 @@ function H2HBar({
           <span className="text-body-sm font-bold tabular-nums text-brand">{teamBValue}</span>
           <span className="text-body-sm font-semibold text-text-primary">{teamBName}</span>
           {teamBLogo && (
-            <img src={teamBLogo} alt="" className="size-5 object-contain" />
+            <img src={teamBLogo} alt={`${teamBName} logo`} className="size-5 object-contain" />
           )}
         </div>
       </div>
@@ -177,7 +177,7 @@ export default async function MatchInfoPage({ params }: { params: Promise<{ slug
 
   return (
     <>
-      <h1 className="sr-only">{match.team_a.name} vs {match.team_b.name} — {match.match_number ? `Match ${match.match_number}` : (match.stage ?? "")} {ctx.league.name} {ctx.currentSeason?.label ?? ""}</h1>
+      <h1 className="text-h2 font-bold tracking-tight text-text-primary sm:text-h1">{match.team_a.name} vs {match.team_b.name} — {match.match_number ? `Match ${match.match_number}` : (match.stage ?? "")} {ctx.league.name} {ctx.currentSeason?.label ?? ""}</h1>
       <div className="flex flex-col gap-6">
         {/* Playing XI */}
         <PlayingXISection
