@@ -11,7 +11,7 @@ import {
 } from "@/lib/supabase/team-queries"
 import { breadcrumbJsonLd } from "@/lib/seo"
 
-export const revalidate = 1728000
+export const revalidate = 259200
 
 export function generateStaticParams() {
   return []

@@ -10,7 +10,7 @@ import { getSeasonTeams } from "@/lib/supabase/league-queries"
 import { getLeagueContext } from "../../../_lib/get-league-context"
 import { breadcrumbJsonLd } from "@/lib/seo"
 
-export const revalidate = 1728000
+export const revalidate = 259200
 
 export function generateStaticParams() {
   return []

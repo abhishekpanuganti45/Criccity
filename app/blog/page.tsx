@@ -13,7 +13,7 @@ import { breadcrumbJsonLd } from "@/lib/seo";
 import { formatArticleDate } from "@/lib/article-date";
 import { SITE_URL, SITE_NAME, DEFAULT_OG_IMAGE, TWITTER_HANDLE } from "@/lib/constants";
 import { getAllPosts } from "@/lib/posts";
-export const revalidate = 1728000
+export const revalidate = 259200
 
 export const metadata: Metadata = {
   title: "Cricket Blogs & Articles | CricCity",

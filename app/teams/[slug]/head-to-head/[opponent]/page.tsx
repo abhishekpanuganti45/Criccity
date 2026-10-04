@@ -19,7 +19,7 @@ import { HeadToHeadHeader } from "@/components/cricket/head-to-head/head-to-head
 import { HeadToHeadStats } from "@/components/cricket/head-to-head/head-to-head-stats"
 import { HeadToHeadMatchHistory } from "@/components/cricket/head-to-head/head-to-head-match-history"
 
-export const revalidate = 1728000
+export const revalidate = 259200
 
 export function generateStaticParams() {
   return []

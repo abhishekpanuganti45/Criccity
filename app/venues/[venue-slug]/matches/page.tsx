@@ -189,7 +189,7 @@ function MatchCard({
   )
 }
 
-export const revalidate = 1728000
+export const revalidate = 259200
 
 export async function generateMetadata({
   params,

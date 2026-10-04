@@ -46,7 +46,7 @@ import { getLeagueContext } from "./_lib/get-league-context"
 import { breadcrumbJsonLd } from "@/lib/seo"
 import { formatMatchResult, formatDate } from "./_lib/helpers"
 
-export const revalidate = 1728000
+export const revalidate = 259200
 
 export function generateStaticParams() {
   return []

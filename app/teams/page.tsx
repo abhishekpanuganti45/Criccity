@@ -54,7 +54,7 @@ function TeamsLoadingSkeleton() {
   )
 }
 
-export const revalidate = 1728000
+export const revalidate = 259200
 
 export default async function TeamsPage() {
   const teams = await getAllTeams()
