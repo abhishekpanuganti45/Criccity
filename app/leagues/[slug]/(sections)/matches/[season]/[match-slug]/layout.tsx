@@ -1,6 +1,7 @@
 import { Container } from "@/components/layout/container"
 import { Section } from "@/components/layout/section"
 import { BackButton } from "@/components/ui/back-button"
+import { MatchDetailTabs } from "./match-detail-tabs"
 import { getLeagueContext } from "../../../../_lib/get-league-context"
 import { getMatchForScorecard } from "@/lib/supabase/scorecard-queries"
 import type { ScorecardMatch } from "@/lib/supabase/scorecard-queries"
@@ -159,6 +160,8 @@ export default async function MatchDetailLayout({
             <p className="text-body-sm font-medium text-text-primary">{result}</p>
           </div>
         </Card>
+
+        <MatchDetailTabs basePath={`${ctx.basePath}/matches/${season}/${matchSlug}`} />
 
         <div className="mt-4">
           {children}

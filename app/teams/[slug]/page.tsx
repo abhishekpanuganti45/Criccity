@@ -530,27 +530,36 @@ export default async function TeamOverviewPage({
             <SectionHeading title="Other Teams" />
             <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
               {otherTeams.map((t) => (
-                <Link
+                <div
                   key={t.id}
-                  href={`/teams/${t.slug}`}
-                  className={cn(
-                    "flex items-center gap-3 rounded-xl border border-border bg-surface p-4 transition-all duration-moderate ease-default hover:border-border-hover hover:bg-surface-hover hover:-translate-y-px",
-                    focusRing
-                  )}
+                  className="flex items-center gap-3 rounded-xl border border-border bg-surface p-4 transition-all duration-moderate ease-default hover:border-border-hover hover:bg-surface-hover hover:-translate-y-px"
                 >
-                  {t.logo_url ? (
-                    <div className="flex size-8 shrink-0 items-center justify-center overflow-hidden rounded-full">
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img src={t.logo_url} alt={t.name} className="size-full object-contain" />
-                    </div>
-                  ) : (
-                    <div className="flex size-8 shrink-0 items-center justify-center rounded-full border border-border bg-background-secondary">
-                      <Shield className="size-4 text-text-muted" />
-                    </div>
-                  )}
-                  <p className="min-w-0 flex-1 truncate text-body font-semibold text-text-primary">{t.name}</p>
-                  <ArrowRight className="size-4 shrink-0 text-text-muted" />
-                </Link>
+                  <Link href={`/teams/${t.slug}`} className={cn("flex flex-1 items-center gap-3 min-w-0", focusRing)}>
+                    {t.logo_url ? (
+                      <div className="flex size-8 shrink-0 items-center justify-center overflow-hidden rounded-full">
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img src={t.logo_url} alt={t.name} className="size-full object-contain" />
+                      </div>
+                    ) : (
+                      <div className="flex size-8 shrink-0 items-center justify-center rounded-full border border-border bg-background-secondary">
+                        <Shield className="size-4 text-text-muted" />
+                      </div>
+                    )}
+                    <p className="min-w-0 flex-1 truncate text-body font-semibold text-text-primary">{t.name}</p>
+                  </Link>
+                  <Link
+                    href={`/teams/${slug}/head-to-head/${t.slug}`}
+                    className={cn(
+                      "shrink-0 rounded-md border border-border px-2.5 py-1 text-caption font-semibold text-text-secondary transition-colors hover:bg-surface-hover hover:text-brand",
+                      focusRing
+                    )}
+                  >
+                    H2H
+                  </Link>
+                  <Link href={`/teams/${t.slug}`} className="shrink-0" aria-hidden="true" tabIndex={-1}>
+                    <ArrowRight className="size-4 text-text-muted" />
+                  </Link>
+                </div>
               ))}
             </div>
           </Container>
