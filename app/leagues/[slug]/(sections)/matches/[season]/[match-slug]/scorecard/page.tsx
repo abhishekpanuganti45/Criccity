@@ -192,9 +192,49 @@ export default async function ScorecardPage({ params }: PageProps) {
     { name: "Scorecard" },
   ]
 
+  const topScorer = battingEntries.reduce<BattingEntry | null>(
+    (best, e) => (!best || e.runs > best.runs ? e : best),
+    null
+  )
+  const topBowler = bowlingEntries.reduce<BowlingEntry | null>(
+    (best, e) => (!best || e.wickets > best.wickets || (e.wickets === best.wickets && e.runs_conceded < best.runs_conceded) ? e : best),
+    null
+  )
+
+  const matchLabel = match.match_number
+    ? String(match.match_number).startsWith("Match") ? String(match.match_number) : `Match ${match.match_number}`
+    : ((match.stage !== 'league' ? match.stage : null) ?? match.format)
+
+  const resultText = (() => {
+    if (!match.winner) {
+      if (match.result_type === "tie") return "The match ended in a tie."
+      if (match.result_type === "no_result") return "The match ended with no result."
+      if (match.result_type === "abandoned") return "The match was abandoned."
+      return ""
+    }
+    if (match.win_by_runs && match.win_by_runs > 0)
+      return `${match.winner.name} won the match by ${match.win_by_runs} run${match.win_by_runs !== 1 ? "s" : ""}.`
+    if (match.win_by_wickets && match.win_by_wickets > 0)
+      return `${match.winner.name} won the match by ${match.win_by_wickets} wicket${match.win_by_wickets !== 1 ? "s" : ""}.`
+    return `${match.winner.name} won the match.`
+  })()
+
+  const teamAInn = inningsData.find((i) => i.batting_team_id === match.team_a.id && !i.is_super_over)
+  const teamBInn = inningsData.find((i) => i.batting_team_id === match.team_b.id && !i.is_super_over)
+
   return (
     <>
       <h1 className="text-h2 font-bold tracking-tight text-text-primary sm:text-h1">{match.team_a.name} vs {match.team_b.name} Full Scorecard — {ctx.league.name} {ctx.currentSeason?.label ?? ""}</h1>
+
+      <p className="mt-3 text-body text-text-secondary">
+        {`Full scorecard of ${matchLabel}, ${ctx.league.name} ${ctx.currentSeason?.label ?? ""}, played between ${match.team_a.name} and ${match.team_b.name}${match.match_date ? ` on ${new Date(match.match_date).toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" })}` : ""}${match.venue?.name ? ` at ${match.venue.name}` : ""}.`}
+        {teamAInn && ` ${match.team_a.short_name} scored ${teamAInn.total_runs}/${teamAInn.total_wickets}${teamAInn.total_overs_display ? ` in ${teamAInn.total_overs_display} overs` : ""}.`}
+        {teamBInn && ` ${match.team_b.short_name} scored ${teamBInn.total_runs}/${teamBInn.total_wickets}${teamBInn.total_overs_display ? ` in ${teamBInn.total_overs_display} overs` : ""}.`}
+        {resultText && ` ${resultText}`}
+        {topScorer && ` ${topScorer.player.full_name} was the top scorer with ${topScorer.runs} run${topScorer.runs !== 1 ? "s" : ""} off ${topScorer.balls_faced} ball${topScorer.balls_faced !== 1 ? "s" : ""}.`}
+        {topBowler && topBowler.wickets > 0 && ` ${topBowler.player.full_name} was the pick of the bowlers with figures of ${topBowler.wickets}/${topBowler.runs_conceded}.`}
+      </p>
+
       <ScorecardInningsView innings={innings} />
 
       <script

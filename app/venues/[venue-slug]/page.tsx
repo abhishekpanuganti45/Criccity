@@ -123,6 +123,18 @@ export default async function VenueOverviewPage({
   return (
     <>
       <h1 className="text-h2 font-bold tracking-tight text-text-primary sm:text-h1">{venue.name} — Cricket Ground Details, Stats & Matches</h1>
+      <p className="mt-3 text-body text-text-secondary">
+        {`${venue.name} is a cricket ground${venue.city ? ` located in ${venue.city}` : ""}${venue.country ? `, ${venue.country}` : ""}.`}
+        {venue.capacity && ` The stadium has a seating capacity of ${Number(venue.capacity).toLocaleString("en-IN")}.`}
+        {venue.opened && ` It was opened in ${venue.opened}.`}
+        {venue.pitch_type && ` The pitch is known to be ${venue.pitch_type.toLowerCase()}.`}
+        {venue.floodlights && ` The venue ${venue.floodlights === "Yes" ? "has floodlight facilities for day-night matches" : "does not have floodlights"}.`}
+        {stats.completedMatches > 0 && ` A total of ${stats.totalMatches} match${stats.totalMatches !== 1 ? "es" : ""} have been played at this venue.`}
+        {stats.avgFirstInningsScore && ` The average first innings score here is ${stats.avgFirstInningsScore}.`}
+        {(stats.battingFirstWins > 0 || stats.battingSecondWins > 0) && ` Teams batting first have won ${stats.battingFirstWins} match${stats.battingFirstWins !== 1 ? "es" : ""} while teams chasing have won ${stats.battingSecondWins}.`}
+        {homeTeams.length > 0 && ` ${venue.name} serves as the home ground for ${homeTeams.map((t) => t.name).join(", ")}.`}
+        {leagues.length > 0 && ` The venue has hosted matches in ${leagues.map((l) => l.name).join(", ")}.`}
+      </p>
       {/* ═══════ STADIUM IMAGE ═══════ */}
       {venue.image_url && (
         <Section className="py-4 md:py-6">
