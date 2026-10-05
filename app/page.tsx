@@ -117,26 +117,35 @@ function NewsSkeleton() {
 /* ---------- Async data sections ---------- */
 
 
+function SectionHead({ title, href, accent = "bg-grad-brand" }: { title: string; href: string; accent?: string }) {
+  return (
+    <div className="flex items-center justify-between gap-4">
+      <div className="flex items-center gap-3">
+        <span className={cn("h-7 w-1.5 rounded-full", accent)} aria-hidden="true" />
+        <h2 className="font-display text-2xl font-extrabold tracking-tight text-text-primary md:text-3xl">{title}</h2>
+      </div>
+      <Link
+        href={href}
+        className={cn(
+          "inline-flex shrink-0 items-center gap-1.5 rounded-full border border-border bg-surface px-4 py-2 text-body-sm font-semibold text-text-primary transition-all duration-fast ease-default hover:border-brand/40 hover:bg-brand/5 hover:text-brand",
+          focusRing
+        )}
+      >
+        View all
+        <ArrowRight className="size-3.5" aria-hidden="true" />
+      </Link>
+    </div>
+  )
+}
+
 async function TeamsSection({ dataPromise }: { dataPromise: ReturnType<typeof getAllTeams> }) {
   const teams = await dataPromise
   if (teams.length === 0) return null
 
   return (
-    <div className="mt-8">
-      <div className="flex items-center justify-between gap-4">
-        <h2 className="text-h3 font-bold text-text-primary">Teams</h2>
-        <Link
-          href="/teams"
-          className={cn(
-            "inline-flex shrink-0 items-center gap-1 text-body-sm font-semibold text-brand transition-colors duration-fast ease-default hover:text-brand/80",
-            focusRing
-          )}
-        >
-          View all
-          <ArrowRight className="size-3.5" aria-hidden="true" />
-        </Link>
-      </div>
-      <div className="mt-4 grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 lg:grid-cols-4">
+    <div className="mt-12">
+      <SectionHead title="Teams" href="/teams" accent="bg-grad-sunset" />
+      <div className="mt-5 grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 lg:grid-cols-4">
         {pickDiverseTeams(teams, 12).map((team) => (
           <TeamCoverCard
             key={team.id}
@@ -161,21 +170,9 @@ async function VenuesSection({ dataPromise }: { dataPromise: ReturnType<typeof g
   if (venues.length === 0) return null
 
   return (
-    <div className="mt-8">
-      <div className="flex items-center justify-between gap-4">
-        <h2 className="text-h3 font-bold text-text-primary">Venues</h2>
-        <Link
-          href="/venues"
-          className={cn(
-            "inline-flex shrink-0 items-center gap-1 text-body-sm font-semibold text-brand transition-colors duration-fast ease-default hover:text-brand/80",
-            focusRing
-          )}
-        >
-          View all
-          <ArrowRight className="size-3.5" aria-hidden="true" />
-        </Link>
-      </div>
-      <div className="mt-4 grid gap-3 sm:grid-cols-2 sm:gap-4 md:grid-cols-3 lg:grid-cols-4">
+    <div className="mt-12">
+      <SectionHead title="Venues" href="/venues" accent="bg-grad-pitch" />
+      <div className="mt-5 grid gap-3 sm:grid-cols-2 sm:gap-4 md:grid-cols-3 lg:grid-cols-4">
         {venues.filter((v) => v.image_url).slice(0, 6).map((venue) => (
           <VenueCard
             key={venue.id}
@@ -285,6 +282,29 @@ async function CommunityCounts({
   return <>{leagueCount} Leagues &middot; {teams.length} Teams &middot; {venues.length} Venues</>
 }
 
+async function HeroCounts({
+  teamsPromise,
+  venuesPromise,
+}: {
+  teamsPromise: ReturnType<typeof getAllTeams>
+  venuesPromise: ReturnType<typeof getAllVenues>
+}) {
+  const [teams, venues] = await Promise.all([teamsPromise, venuesPromise])
+  return (
+    <>
+      <div>
+        <p className="font-display text-2xl font-extrabold text-white sm:text-3xl">{teams.length}+</p>
+        <p className="text-xs font-medium uppercase tracking-wider text-slate-400">Teams</p>
+      </div>
+      <div className="h-8 w-px bg-white/10" />
+      <div>
+        <p className="font-display text-2xl font-extrabold text-white sm:text-3xl">{venues.length}+</p>
+        <p className="text-xs font-medium uppercase tracking-wider text-slate-400">Venues</p>
+      </div>
+    </>
+  )
+}
+
 /* ---------- Page ---------- */
 
 export default async function HomePage() {
@@ -303,26 +323,88 @@ export default async function HomePage() {
       <Navbar />
       <h1 className="sr-only">CricCity — Cricket Stats, Schedules & News</h1>
 
+      {/* ───────── Hero ───────── */}
+      <section className="px-2 pt-2 sm:px-4 lg:px-6">
+        <div className="relative mx-auto max-w-[1440px] overflow-hidden rounded-3xl mesh-hero px-6 py-14 sm:px-10 sm:py-16 md:px-14 md:py-20">
+          <div className="orb -left-20 -top-24 size-72 bg-indigo-500/40" />
+          <div className="orb right-0 top-0 size-72 bg-cyan-400/30" />
+          <div className="orb -bottom-24 left-1/3 size-72 bg-fuchsia-500/25" />
+
+          {/* Pitch seam watermark */}
+          <svg className="pointer-events-none absolute -right-10 top-1/2 hidden -translate-y-1/2 opacity-[0.07] lg:block" width="340" height="340" viewBox="0 0 200 200" fill="none" aria-hidden="true">
+            <circle cx="100" cy="100" r="88" stroke="white" strokeWidth="2" />
+            <path d="M100 12 Q124 100 100 188" stroke="white" strokeWidth="1.5" />
+            <path d="M100 12 Q76 100 100 188" stroke="white" strokeWidth="1.5" />
+            <path d="M12 64 Q100 86 188 64" stroke="white" strokeWidth="1.2" />
+          </svg>
+
+          <div className="relative z-10 max-w-2xl">
+            <span className="inline-flex items-center gap-2 rounded-full chip-glass px-3.5 py-1.5 text-xs font-bold uppercase tracking-widest text-white/80">
+              <span className="relative flex size-2">
+                <span className="absolute inline-flex size-full animate-ping rounded-full bg-emerald-400 opacity-75" />
+                <span className="relative inline-flex size-2 rounded-full bg-emerald-400" />
+              </span>
+              Cricket, decoded
+            </span>
+
+            <p className="mt-6 font-display text-4xl font-extrabold leading-[1.05] tracking-tight text-white sm:text-5xl md:text-6xl">
+              Every T20 league.
+              <br className="hidden sm:block" />{" "}
+              Every stat.{" "}
+              <span className="bg-gradient-to-r from-cyan-300 via-sky-300 to-indigo-300 bg-clip-text text-transparent">
+                One home.
+              </span>
+            </p>
+
+            <p className="mt-5 max-w-xl text-pretty text-base text-slate-300 md:text-lg">
+              Points tables, scorecards, head-to-heads and venue records across SA20, ILT20, LPL, MLC, The Hundred and more — fast, clean and always up to date.
+            </p>
+
+            <div className="mt-8 flex flex-wrap items-center gap-3">
+              <Link
+                href="/leagues"
+                className={cn(
+                  "group inline-flex h-12 items-center gap-2 rounded-xl bg-white px-6 text-sm font-bold text-slate-900 shadow-lift transition-all duration-200 hover:scale-[1.02] active:scale-[0.98]",
+                  focusRing
+                )}
+              >
+                Explore leagues
+                <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+              </Link>
+              <Link
+                href="/teams"
+                className={cn(
+                  "inline-flex h-12 items-center gap-2 rounded-xl chip-glass px-6 text-sm font-bold text-white transition-all duration-200 hover:bg-white/15 active:scale-[0.98]",
+                  focusRing
+                )}
+              >
+                Browse teams
+              </Link>
+            </div>
+
+            {/* Stat strip */}
+            <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">
+              <div>
+                <p className="font-display text-2xl font-extrabold text-white sm:text-3xl">{leagues.length}+</p>
+                <p className="text-xs font-medium uppercase tracking-wider text-slate-400">Leagues</p>
+              </div>
+              <div className="h-8 w-px bg-white/10" />
+              <Suspense fallback={<div className="h-10 w-20" />}>
+                <HeroCounts teamsPromise={teamsPromise} venuesPromise={venuesPromise} />
+              </Suspense>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Explore CricCity */}
-      <Section id="explore" className="!pt-0 !pb-12 md:!pt-4 bg-background-secondary">
+      <Section id="explore" className="!pt-10 !pb-12 md:!pt-12">
         <Container>
           {/* Leagues rendered inline (not Suspense) — it's the LCP element */}
           {leagues.length > 0 && (
             <div>
-              <div className="flex items-center justify-between gap-4">
-                <h2 className="text-h3 font-bold text-text-primary">Leagues</h2>
-                <Link
-                  href="/leagues"
-                  className={cn(
-                    "inline-flex shrink-0 items-center gap-1 text-body-sm font-semibold text-brand transition-colors duration-fast ease-default hover:text-brand/80",
-                    focusRing
-                  )}
-                >
-                  View all
-                  <ArrowRight className="size-3.5" aria-hidden="true" />
-                </Link>
-              </div>
-              <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
+              <SectionHead title="Leagues" href="/leagues" accent="bg-grad-brand" />
+              <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
                 {leagues.map((league) => (
                   <LeagueCoverCard
                     key={league.id}
@@ -351,29 +433,9 @@ export default async function HomePage() {
       {latestPosts.length > 0 && (
         <Section>
           <Container>
-            <div className="flex items-end justify-between gap-4">
-              <div>
-                <span className="text-overline font-semibold uppercase tracking-widest text-text-muted">
-                  From the blog
-                </span>
-                <h2 className="mt-2 text-h1 font-bold tracking-tight text-text-primary">
-                  Explore Blogs
-                </h2>
-              </div>
-              <Link
-                href="/blog"
-                className={cn(
-                  "hidden shrink-0 items-center gap-1.5 sm:inline-flex",
-                  "h-10 rounded-md border border-border bg-transparent px-4 text-button font-medium text-text-primary transition-colors duration-fast ease-default hover:bg-surface-hover active:bg-surface-active",
-                  focusRing
-                )}
-              >
-                View all
-                <ArrowRight className="size-4" aria-hidden="true" />
-              </Link>
-            </div>
+            <SectionHead title="Explore Blogs" href="/blog" accent="bg-grad-violet" />
 
-            <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {latestPosts.map((post) => (
                 <Link href={`/blog/${post.slug}`} key={post.slug} className="group">
                   <Card variant="interactive" className="flex h-full flex-col overflow-hidden p-0">

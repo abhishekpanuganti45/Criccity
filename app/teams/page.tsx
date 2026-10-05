@@ -6,10 +6,12 @@ import Footer from "@/components/footer"
 import { PageWrapper } from "@/components/layout/page-wrapper"
 import { Container } from "@/components/layout/container"
 import { Section } from "@/components/layout/section"
+import { PageHero } from "@/components/layout/page-hero"
 import { getAllTeams } from "@/lib/supabase/team-queries"
 import { Skeleton } from "@/components/ui/skeleton"
 import { TeamsGrid } from "./teams-grid"
 import { breadcrumbJsonLd } from "@/lib/seo"
+import { Users } from "lucide-react"
 
 export const metadata: Metadata = {
   title: "Cricket Teams | CricCity",
@@ -64,9 +66,15 @@ export default async function TeamsPage() {
   return (
     <PageWrapper>
       <Navbar />
-      <Section className="!pt-6 md:!pt-12">
+      <PageHero
+        title="Cricket Teams"
+        subtitle="Browse franchise cricket teams across every league — squads, fixtures, head-to-head records and all-time stats."
+        icon={Users}
+        orbA="bg-orange-500/40"
+        orbB="bg-rose-500/25"
+      />
+      <Section className="!pt-10 md:!pt-12">
         <Container>
-          <h1 className="mb-8 flex items-center justify-center gap-0 text-h2 font-bold tracking-tight text-text-primary">Cricket Teams <span aria-hidden="true">🌍</span></h1>
           <Suspense fallback={<TeamsLoadingSkeleton />}>
             <TeamsGrid teams={teams} leagues={leagues} />
           </Suspense>

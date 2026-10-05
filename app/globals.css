@@ -10,6 +10,19 @@
    ========================================================================== */
 @theme {
   --font-sans: var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-display: var(--font-display), var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+  /* Rich accent palette (buyhatke-style vibrant multi-color system) */
+  --color-brand-2: #06B6D4;
+  --color-indigo: #4F46E5;
+  --color-violet: #7C3AED;
+  --color-fuchsia: #C026D3;
+  --color-emerald: #10B981;
+  --color-teal: #0D9488;
+  --color-amber: #F59E0B;
+  --color-rose: #F43F5E;
+  --color-pink: #EC4899;
+  --color-sky: #0EA5E9;
 
   /* Brand */
   --color-brand: #2563EB;
@@ -429,4 +442,121 @@
 .scrollbar-hide::-webkit-scrollbar {
   display: none;
 }
+
+/* ==========================================================================
+   CricCity "Floodlit" — rich, colorful visual language
+   Vibrant gradients, colored glows and depth. Used across the whole site
+   to give a premium, energetic feel (not a flat/generic look).
+   ========================================================================== */
+  /* Display typeface for hero + large headings */
+  .font-display {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+
+  /* Signature gradient fills */
+  .bg-grad-brand {
+    background-image: linear-gradient(135deg, #4F46E5 0%, #2563EB 48%, #06B6D4 100%);
+  }
+  .bg-grad-violet {
+    background-image: linear-gradient(135deg, #6D28D9 0%, #9333EA 50%, #DB2777 100%);
+  }
+  .bg-grad-sunset {
+    background-image: linear-gradient(135deg, #F59E0B 0%, #F97316 50%, #EC4899 100%);
+  }
+  .bg-grad-pitch {
+    background-image: linear-gradient(135deg, #059669 0%, #10B981 55%, #06B6D4 100%);
+  }
+  .bg-grad-rose {
+    background-image: linear-gradient(135deg, #E11D48 0%, #F43F5E 50%, #FB7185 100%);
+  }
+  .bg-grad-sky {
+    background-image: linear-gradient(135deg, #0EA5E9 0%, #2563EB 100%);
+  }
+
+  /* Gradient text */
+  .text-grad-brand {
+    background-image: linear-gradient(120deg, #4F46E5 0%, #2563EB 45%, #0EA5E9 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .text-grad-sunset {
+    background-image: linear-gradient(120deg, #F59E0B 0%, #F97316 50%, #EC4899 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* Colored elevation shadows */
+  .shadow-brand {
+    box-shadow: 0 14px 34px -14px rgba(37, 99, 235, 0.45);
+  }
+  .shadow-violet {
+    box-shadow: 0 14px 34px -14px rgba(147, 51, 234, 0.42);
+  }
+  .shadow-pitch {
+    box-shadow: 0 14px 34px -14px rgba(16, 185, 129, 0.4);
+  }
+  .shadow-soft {
+    box-shadow: 0 2px 4px rgba(15, 23, 42, 0.04), 0 12px 28px -12px rgba(15, 23, 42, 0.12);
+  }
+  .shadow-lift {
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05), 0 18px 40px -16px rgba(15, 23, 42, 0.22);
+  }
+
+  /* Mesh / aurora background for hero + feature panels */
+  .mesh-hero {
+    background-color: #0B1020;
+    background-image:
+      radial-gradient(42rem 42rem at 8% -10%, rgba(79, 70, 229, 0.55), transparent 60%),
+      radial-gradient(38rem 38rem at 100% 0%, rgba(6, 182, 212, 0.4), transparent 55%),
+      radial-gradient(40rem 40rem at 60% 120%, rgba(217, 70, 239, 0.32), transparent 60%);
+  }
+  .mesh-soft {
+    background-color: var(--color-background);
+    background-image:
+      radial-gradient(28rem 28rem at 0% 0%, rgba(37, 99, 235, 0.08), transparent 60%),
+      radial-gradient(26rem 26rem at 100% 10%, rgba(6, 182, 212, 0.07), transparent 55%),
+      radial-gradient(30rem 30rem at 80% 110%, rgba(217, 70, 239, 0.06), transparent 60%);
+  }
+
+  /* Rich card — layered surface with soft depth and hover lift */
+  .card-rich {
+    position: relative;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 1rem;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 10px 24px -14px rgba(15, 23, 42, 0.14);
+    transition:
+      transform var(--duration-moderate) var(--ease-default),
+      box-shadow var(--duration-moderate) var(--ease-default),
+      border-color var(--duration-moderate) var(--ease-default);
+  }
+  .card-rich:hover {
+    transform: translateY(-3px);
+    border-color: var(--color-border-strong);
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05), 0 22px 44px -18px rgba(37, 99, 235, 0.3);
+  }
+
+  /* Thin gradient hairline (top accent on cards/sections) */
+  .rule-grad {
+    background-image: linear-gradient(90deg, #4F46E5, #2563EB, #06B6D4, #22D3EE);
+  }
+
+  /* Decorative blurred color orb */
+  .orb {
+    position: absolute;
+    border-radius: 9999px;
+    filter: blur(64px);
+    pointer-events: none;
+    opacity: 0.5;
+  }
+
+  /* Frosted chip */
+  .chip-glass {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    backdrop-filter: blur(8px);
+  }
 

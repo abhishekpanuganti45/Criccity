@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { Inter, Luckiest_Guy } from 'next/font/google'
+import { Inter, Luckiest_Guy, Bricolage_Grotesque } from 'next/font/google'
 import Script from 'next/script'
 import { Analytics } from '@vercel/analytics/next'
 import { ThemeProvider } from '@/components/theme-provider'
@@ -49,6 +49,7 @@ const jsonLd = {
 
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter', display: 'swap' })
 const luckiestGuy = Luckiest_Guy({ weight: '400', subsets: ['latin'], variable: '--font-luckiest', display: 'swap' })
+const bricolage = Bricolage_Grotesque({ subsets: ['latin'], weight: ['600', '700', '800'], variable: '--font-display', display: 'swap' })
 
 export const metadata: Metadata = {
   title: 'Cricket Stats, Leagues & Match Analysis | CricCity',
@@ -80,7 +81,7 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en" className={`${inter.variable} ${luckiestGuy.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${inter.variable} ${luckiestGuy.variable} ${bricolage.variable}`} suppressHydrationWarning>
       <head>
         <link rel="preconnect" href="https://www.googletagmanager.com" />
       </head>

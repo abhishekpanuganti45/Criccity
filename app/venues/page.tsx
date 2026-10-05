@@ -5,7 +5,9 @@ import Footer from "@/components/footer"
 import { PageWrapper } from "@/components/layout/page-wrapper"
 import { Container } from "@/components/layout/container"
 import { Section } from "@/components/layout/section"
+import { PageHero } from "@/components/layout/page-hero"
 import { getAllVenues, type VenueListItem } from "@/lib/supabase/venue-queries"
+import { MapPin } from "lucide-react"
 import { Skeleton } from "@/components/ui/skeleton"
 import { VenuesGrid } from "./venues-grid"
 import { breadcrumbJsonLd } from "@/lib/seo"
@@ -60,9 +62,15 @@ export default async function VenuesPage() {
   return (
     <PageWrapper>
       <Navbar />
-      <Section className="!pt-6 md:!pt-12">
+      <PageHero
+        title="Cricket Venues"
+        subtitle="Explore cricket stadiums and grounds worldwide — locations, capacities, pitch records and the matches played there."
+        icon={MapPin}
+        orbA="bg-emerald-500/40"
+        orbB="bg-cyan-400/25"
+      />
+      <Section className="!pt-10 md:!pt-12">
         <Container>
-          <h1 className="mb-8 flex items-center justify-center gap-0 text-h2 font-bold tracking-tight text-text-primary">Cricket Venues <span aria-hidden="true">🌍</span></h1>
           <Suspense fallback={<VenuesLoadingSkeleton />}>
             <VenuesGrid venues={venues} countries={countries} />
           </Suspense>

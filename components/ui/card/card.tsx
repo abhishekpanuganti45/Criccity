@@ -1,21 +1,22 @@
 import * as React from "react"
 import { cn } from "@/lib/utils"
 
-export type CardVariant = "default" | "flat" | "elevated" | "interactive" | "outlined" | "ghost"
+export type CardVariant = "default" | "flat" | "elevated" | "interactive" | "outlined" | "ghost" | "rich"
 
 export interface CardProps extends React.HTMLAttributes<HTMLDivElement> {
   variant?: CardVariant
 }
 
-/** Card variants — docs/COMPONENT_GUIDELINES.md § 3. Card */
+/** Card variants — CricCity "Floodlit" rich visual language */
 const variantStyles: Record<CardVariant, string> = {
-  default: "bg-surface border border-border shadow-sm hover:shadow-md",
-  flat: "bg-surface border border-border",
-  elevated: "bg-surface border border-border shadow-md hover:shadow-lg",
+  default: "rounded-xl bg-surface border border-border shadow-soft",
+  flat: "rounded-xl bg-surface border border-border",
+  elevated: "rounded-2xl bg-surface border border-border shadow-lift",
   interactive:
-    "bg-surface border border-border shadow-sm hover:shadow-md hover:-translate-y-px cursor-pointer active:translate-y-0 active:shadow-sm",
-  outlined: "bg-surface border border-border-strong",
-  ghost: "bg-transparent",
+    "rounded-2xl bg-surface border border-border shadow-soft transition-all duration-moderate ease-default hover:-translate-y-[3px] hover:shadow-lift hover:border-border-strong cursor-pointer active:translate-y-0",
+  outlined: "rounded-xl bg-surface border border-border-strong",
+  ghost: "rounded-xl bg-transparent",
+  rich: "card-rich",
 }
 
 export const Card = React.forwardRef<HTMLDivElement, CardProps>(
@@ -24,7 +25,7 @@ export const Card = React.forwardRef<HTMLDivElement, CardProps>(
       <div
         ref={ref}
         className={cn(
-          "rounded-lg p-4 transition-shadow duration-moderate ease-default md:p-5",
+          "p-4 md:p-5",
           variantStyles[variant],
           className
         )}

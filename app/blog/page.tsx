@@ -6,6 +6,7 @@ import Image from "next/image";
 import { PageWrapper } from "@/components/layout/page-wrapper";
 import { Container } from "@/components/layout/container";
 import { Section } from "@/components/layout/section";
+import { PageHero } from "@/components/layout/page-hero";
 import { Card } from "@/components/ui/card";
 import { EmptyState } from "@/components/ui/empty-state";
 import { BookOpen } from "lucide-react";
@@ -44,9 +45,15 @@ export default function BlogPage() {
   return (
     <PageWrapper>
       <Navbar />
-      <h1 className="sr-only">Cricket Blogs & Articles — Match Analysis, Player Stories & News</h1>
+      <PageHero
+        title="Cricket Blogs & Articles"
+        subtitle="Match analysis, player stories, guides and fan culture — long-reads for the cricket obsessed."
+        icon={BookOpen}
+        orbA="bg-violet-500/40"
+        orbB="bg-fuchsia-500/25"
+      />
 
-      <Section className="flex-1 pt-4 pb-12 md:pt-12">
+      <Section className="flex-1 pt-10 pb-12 md:pt-12">
         <Container className="max-w-5xl">
           {posts.length === 0 ? (
             <EmptyState

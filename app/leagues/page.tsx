@@ -5,6 +5,7 @@ import Footer from "@/components/footer"
 import { PageWrapper } from "@/components/layout/page-wrapper"
 import { Container } from "@/components/layout/container"
 import { Section } from "@/components/layout/section"
+import { PageHero } from "@/components/layout/page-hero"
 import { LeagueCoverCard } from "@/components/league-cover-card"
 import { EmptyState } from "@/components/ui/empty-state"
 import { getAllLeagues } from "@/lib/supabase/league-queries"
@@ -40,10 +41,15 @@ export default async function LeaguesPage() {
   return (
     <PageWrapper>
       <Navbar />
-      <Section className="!pt-6 md:!pt-12">
+      <PageHero
+        title="Leagues & Tournaments"
+        subtitle="Explore T20 and franchise cricket leagues from around the world — schedules, points tables, stats and results."
+        icon={Trophy}
+        orbA="bg-indigo-500/40"
+        orbB="bg-fuchsia-500/25"
+      />
+      <Section className="!pt-10 md:!pt-12">
         <Container>
-          <h1 className="mb-8 flex items-center justify-center gap-0 text-h2 font-bold tracking-tight text-text-primary">Leagues & Tournaments<span aria-hidden="true">🏆</span></h1>
-
           {leagues.length === 0 ? (
             <EmptyState
               icon={<Trophy />}
@@ -51,7 +57,7 @@ export default async function LeaguesPage() {
               description="Leagues and tournaments will appear here once they're added."
             />
           ) : (
-            <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 lg:grid-cols-4">
               {leagues.map((league) => (
                 <LeagueCoverCard
                   key={league.id}
