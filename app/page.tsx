@@ -301,7 +301,7 @@ export default async function HomePage() {
   return (
     <PageWrapper>
       <Navbar />
-      <h1 className="text-h2 font-bold tracking-tight text-text-primary sm:text-h1">CricCity — Cricket Stats, Schedules & News</h1>
+      <h1 className="sr-only">CricCity — Cricket Stats, Schedules & News</h1>
 
       {/* Explore CricCity */}
       <Section id="explore" className="!pt-0 !pb-12 md:!pt-4 bg-background-secondary">
