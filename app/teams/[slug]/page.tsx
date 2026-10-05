@@ -61,8 +61,9 @@ function IconYouTube({ className }: { className?: string }) {
 
 function SectionHeading({ title, className }: { title: string; className?: string }) {
   return (
-    <div className={cn("flex items-center justify-between gap-4", className)}>
-      <h2 className="text-h3 font-bold tracking-tight text-text-primary sm:text-h2">{title}</h2>
+    <div className={cn("flex items-center gap-3", className)}>
+      <span className="h-7 w-1.5 rounded-full bg-grad-brand" aria-hidden="true" />
+      <h2 className="font-display text-h3 font-extrabold tracking-tight text-text-primary sm:text-h2">{title}</h2>
     </div>
   )
 }
@@ -172,49 +173,42 @@ export default async function TeamOverviewPage({
       {overallStats.matches > 0 && (
         <Section className="py-6 md:py-10">
           <Container>
-            <div className="flex flex-col items-center gap-1.5">
-              {/* Matches count */}
-              <p className="text-caption font-semibold uppercase tracking-wider text-text-muted">Matches</p>
-              <p className="text-xl font-bold tabular-nums text-text-primary">{overallStats.matches}</p>
-
-              {/* Won / Lost row */}
-              <div className="mt-3 flex items-center gap-5">
-                <div className="flex flex-col items-center">
-                  <span className="text-body font-bold tabular-nums text-emerald-500">{overallStats.wins}</span>
-                  <span className="text-[10px] font-semibold uppercase tracking-wider text-emerald-500/70">Won</span>
-                </div>
-                <div className="h-6 w-px bg-border" />
-                <div className="flex flex-col items-center">
-                  <span className="text-body font-bold tabular-nums text-red-500">{overallStats.losses}</span>
-                  <span className="text-[10px] font-semibold uppercase tracking-wider text-red-500/70">Lost</span>
-                </div>
+            <div className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-4">
+              <div className="rounded-2xl border border-border bg-surface p-4 shadow-soft">
+                <p className="text-caption font-semibold uppercase tracking-wider text-text-muted">Matches</p>
+                <p className="mt-1 font-display text-3xl font-extrabold tabular-nums text-text-primary">{overallStats.matches}</p>
               </div>
-
-              {/* Win percentage */}
-              {overallStats.winPercentage && (
-                <p className="mt-3 text-body-sm font-bold tabular-nums text-brand">
-                  {overallStats.winPercentage}% Win
-                </p>
-              )}
-
-              {/* Champion & runner-up badges */}
-              {(achievements.length > 0 || runnersUp.length > 0) && (
-                <div className="mt-2 flex flex-wrap items-center justify-center gap-2">
-                  {achievements.length > 0 && (
-                    <span className="inline-flex items-center rounded-full bg-amber-500/10 px-2.5 py-0.5 text-caption font-semibold text-amber-500">
-                      <Trophy className="mr-1 size-3" />
-                      {achievements.length}x Champion
-                    </span>
-                  )}
-                  {runnersUp.length > 0 && (
-                    <span className="inline-flex items-center rounded-full bg-slate-400/10 px-2.5 py-0.5 text-caption font-semibold text-slate-400">
-                      <Shield className="mr-1 size-3" />
-                      {runnersUp.length}x Runner-up
-                    </span>
-                  )}
-                </div>
-              )}
+              <div className="rounded-2xl border border-emerald-500/20 bg-emerald-500/5 p-4 shadow-soft">
+                <p className="text-caption font-semibold uppercase tracking-wider text-emerald-600">Won</p>
+                <p className="mt-1 font-display text-3xl font-extrabold tabular-nums text-emerald-600">{overallStats.wins}</p>
+              </div>
+              <div className="rounded-2xl border border-red-500/20 bg-red-500/5 p-4 shadow-soft">
+                <p className="text-caption font-semibold uppercase tracking-wider text-red-600">Lost</p>
+                <p className="mt-1 font-display text-3xl font-extrabold tabular-nums text-red-600">{overallStats.losses}</p>
+              </div>
+              <div className="rounded-2xl bg-grad-brand p-4 shadow-brand">
+                <p className="text-caption font-semibold uppercase tracking-wider text-white/80">Win rate</p>
+                <p className="mt-1 font-display text-3xl font-extrabold tabular-nums text-white">{overallStats.winPercentage ?? "—"}%</p>
+              </div>
             </div>
+
+            {/* Champion & runner-up badges */}
+            {(achievements.length > 0 || runnersUp.length > 0) && (
+              <div className="mt-4 flex flex-wrap items-center gap-2">
+                {achievements.length > 0 && (
+                  <span className="inline-flex items-center rounded-full bg-amber-500/10 px-3 py-1 text-caption font-semibold text-amber-600">
+                    <Trophy className="mr-1.5 size-3.5" />
+                    {achievements.length}x Champion
+                  </span>
+                )}
+                {runnersUp.length > 0 && (
+                  <span className="inline-flex items-center rounded-full bg-slate-400/10 px-3 py-1 text-caption font-semibold text-slate-500">
+                    <Shield className="mr-1.5 size-3.5" />
+                    {runnersUp.length}x Runner-up
+                  </span>
+                )}
+              </div>
+            )}
           </Container>
         </Section>
       )}

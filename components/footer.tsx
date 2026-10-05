@@ -71,7 +71,8 @@ import { CookiePrefsButton } from "@/components/cookie-prefs-button"
 
 export default function Footer() {
   return (
-    <footer className="border-t border-border bg-background-secondary" role="contentinfo">
+    <footer className="relative border-t border-border bg-background-secondary" role="contentinfo">
+      <div className="absolute inset-x-0 top-0 h-[3px] rule-grad" aria-hidden="true" />
       <Container>
         <div className="py-10 md:py-14">
           {/* Mobile: centered stack / Desktop: row layout */}

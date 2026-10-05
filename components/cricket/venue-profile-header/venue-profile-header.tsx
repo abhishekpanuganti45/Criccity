@@ -97,16 +97,21 @@ export function VenueProfileHeader({ venueName, venueLocation, basePath }: Props
 
         {/* Row 2: venue name + city */}
         <Container>
-          <div className="pb-3">
-            <p className="truncate text-h3 font-bold tracking-tight text-text-primary sm:text-h2" role="presentation">
-              {venueName}
-            </p>
-            {venueLocation && (
-              <div className="mt-1 flex items-center gap-1 text-body-sm text-text-muted">
-                <MapPin className="size-3.5" />
-                <span>{venueLocation}</span>
-              </div>
-            )}
+          <div className="flex items-center gap-3.5 pb-3">
+            <span className="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-grad-pitch text-white shadow-pitch sm:size-14" aria-hidden="true">
+              <MapPin className="size-6" />
+            </span>
+            <div className="min-w-0">
+              <p className="truncate font-display text-h3 font-extrabold tracking-tight text-text-primary sm:text-h2" role="presentation">
+                {venueName}
+              </p>
+              {venueLocation && (
+                <div className="mt-0.5 flex items-center gap-1 text-body-sm font-medium text-text-muted">
+                  <MapPin className="size-3.5" />
+                  <span className="truncate">{venueLocation}</span>
+                </div>
+              )}
+            </div>
           </div>
         </Container>
 
@@ -141,13 +146,14 @@ export function VenueProfileHeader({ venueName, venueLocation, basePath }: Props
                 >
                   {tab.label}
                   {active && (
-                    <span className="absolute inset-x-0 bottom-0 h-0.5 rounded-full bg-brand" />
+                    <span className="absolute inset-x-1 bottom-0 h-[3px] rounded-full rule-grad" />
                   )}
                 </Link>
               )
             })}
           </nav>
         </Container>
+        <div className="h-px w-full bg-border" />
       </div>
 
       <div style={{ height }} aria-hidden="true" />

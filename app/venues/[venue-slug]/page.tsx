@@ -30,8 +30,9 @@ function InfoRow({ label, value }: { label: string; value: React.ReactNode }) {
 
 function SectionHeading({ title }: { title: string }) {
   return (
-    <div className="flex items-center justify-between gap-4">
-      <h2 className="text-h3 font-bold tracking-tight text-text-primary sm:text-h2">{title}</h2>
+    <div className="flex items-center gap-3">
+      <span className="h-7 w-1.5 rounded-full bg-grad-pitch" aria-hidden="true" />
+      <h2 className="font-display text-h3 font-extrabold tracking-tight text-text-primary sm:text-h2">{title}</h2>
     </div>
   )
 }

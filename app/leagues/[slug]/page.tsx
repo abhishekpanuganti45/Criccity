@@ -119,7 +119,10 @@ function SectionHeading({
 }) {
   return (
     <div className={cn("flex items-center justify-between gap-4", className)}>
-      <h2 className="text-h3 font-bold tracking-tight text-text-primary sm:text-h2">{title}</h2>
+      <div className="flex items-center gap-3">
+        <span className="h-7 w-1.5 rounded-full bg-grad-brand" aria-hidden="true" />
+        <h2 className="font-display text-h3 font-extrabold tracking-tight text-text-primary sm:text-h2">{title}</h2>
+      </div>
       {href && <SectionLink href={href} label={linkLabel} className="hidden sm:inline-flex" />}
     </div>
   )

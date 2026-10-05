@@ -251,7 +251,7 @@ export function LeaguePinnedHeader({
         {/* Row 2: title + date + season selector */}
         <Container>
           <div className="pb-3 pt-1">
-            <p className="text-h3 font-bold tracking-tight text-white sm:text-h2" role="presentation">
+            <p className="font-display text-h3 font-extrabold tracking-tight text-white sm:text-h2" role="presentation">
               {displayName}
             </p>
             <div className="mt-1 flex items-center gap-3">
@@ -328,7 +328,7 @@ export function LeaguePinnedHeader({
                   >
                     {tab.label}
                     {active && (
-                      <span className="absolute inset-x-0 bottom-0 h-0.5 rounded-full bg-white" />
+                      <span className="absolute inset-x-1 bottom-0 h-[3px] rounded-full bg-white" />
                     )}
                   </Link>
                 )

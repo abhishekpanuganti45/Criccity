@@ -105,22 +105,22 @@ export function TeamProfileHeader({
 
         {/* Row 2: logo + team name */}
         <Container>
-          <div className="flex items-center gap-3 pb-3">
+          <div className="flex items-center gap-3.5 pb-3">
             {teamLogoUrl ? (
-              <div className="flex size-10 shrink-0 items-center justify-center overflow-hidden rounded-full">
+              <div className="flex size-12 shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-border bg-white shadow-soft sm:size-14">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={teamLogoUrl} alt={`${teamName} logo`} className="size-full object-contain" />
+                <img src={teamLogoUrl} alt={`${teamName} logo`} className="size-full object-contain p-1.5" />
               </div>
             ) : (
-              <div className="flex size-10 shrink-0 items-center justify-center rounded-full border border-border bg-background-secondary text-caption font-semibold text-text-muted">
+              <div className="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-grad-brand text-body font-bold text-white shadow-brand sm:size-14">
                 {teamShortName.slice(0, 3)}
               </div>
             )}
             <div className="min-w-0">
-              <p className="truncate text-h3 font-bold tracking-tight text-text-primary sm:text-h2" role="presentation">
+              <p className="truncate font-display text-h3 font-extrabold tracking-tight text-text-primary sm:text-h2" role="presentation">
                 {teamName}
               </p>
-              <p className="text-body-sm font-medium text-text-muted">{teamShortName}</p>
+              <p className="text-body-sm font-semibold uppercase tracking-wider text-text-muted">{teamShortName}</p>
             </div>
           </div>
         </Container>
@@ -156,13 +156,14 @@ export function TeamProfileHeader({
                 >
                   {tab.label}
                   {active && (
-                    <span className="absolute inset-x-0 bottom-0 h-0.5 rounded-full bg-brand" />
+                    <span className="absolute inset-x-1 bottom-0 h-[3px] rounded-full rule-grad" />
                   )}
                 </Link>
               )
             })}
           </nav>
         </Container>
+        <div className="h-px w-full bg-border" />
       </div>
 
       <div style={{ height }} aria-hidden="true" />
