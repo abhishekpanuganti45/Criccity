@@ -224,9 +224,9 @@ export default async function ScorecardPage({ params }: PageProps) {
 
   return (
     <>
-      <h1 className="text-h2 font-bold tracking-tight text-text-primary sm:text-h1">{match.team_a.name} vs {match.team_b.name} Full Scorecard — {ctx.league.name} {ctx.currentSeason?.label ?? ""}</h1>
+      <h1 className="sr-only">{match.team_a.name} vs {match.team_b.name} Full Scorecard — {ctx.league.name} {ctx.currentSeason?.label ?? ""}</h1>
 
-      <p className="mt-3 text-body text-text-secondary">
+      <p className="sr-only">
         {`Full scorecard of ${matchLabel}, ${ctx.league.name} ${ctx.currentSeason?.label ?? ""}, played between ${match.team_a.name} and ${match.team_b.name}${match.match_date ? ` on ${new Date(match.match_date).toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" })}` : ""}${match.venue?.name ? ` at ${match.venue.name}` : ""}.`}
         {teamAInn && ` ${match.team_a.short_name} scored ${teamAInn.total_runs}/${teamAInn.total_wickets}${teamAInn.total_overs_display ? ` in ${teamAInn.total_overs_display} overs` : ""}.`}
         {teamBInn && ` ${match.team_b.short_name} scored ${teamBInn.total_runs}/${teamBInn.total_wickets}${teamBInn.total_overs_display ? ` in ${teamBInn.total_overs_display} overs` : ""}.`}

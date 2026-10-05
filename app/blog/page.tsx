@@ -44,7 +44,7 @@ export default function BlogPage() {
   return (
     <PageWrapper>
       <Navbar />
-      <h1 className="text-h2 font-bold tracking-tight text-text-primary sm:text-h1">Cricket Blogs & Articles — Match Analysis, Player Stories & News</h1>
+      <h1 className="sr-only">Cricket Blogs & Articles — Match Analysis, Player Stories & News</h1>
 
       <Section className="flex-1 pt-4 pb-12 md:pt-12">
         <Container className="max-w-5xl">

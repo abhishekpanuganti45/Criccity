@@ -122,8 +122,8 @@ export default async function VenueOverviewPage({
 
   return (
     <>
-      <h1 className="text-h2 font-bold tracking-tight text-text-primary sm:text-h1">{venue.name} — Cricket Ground Details, Stats & Matches</h1>
-      <p className="mt-3 text-body text-text-secondary">
+      <h1 className="sr-only">{venue.name} — Cricket Ground Details, Stats & Matches</h1>
+      <p className="sr-only">
         {`${venue.name} is a cricket ground${venue.city ? ` located in ${venue.city}` : ""}${venue.country ? `, ${venue.country}` : ""}.`}
         {venue.capacity && ` The stadium has a seating capacity of ${Number(venue.capacity).toLocaleString("en-IN")}.`}
         {venue.opened && ` It was opened in ${venue.opened}.`}

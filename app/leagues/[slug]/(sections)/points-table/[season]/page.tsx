@@ -44,7 +44,7 @@ export default async function PointsTablePage({ params }: { params: Promise<{ sl
 
   return (
     <>
-    <h1 className="text-h2 font-bold tracking-tight text-text-primary sm:text-h1">{ctx.league.name} Points Table & Standings {ctx.currentSeason?.label ?? ""}</h1>
+    <h1 className="sr-only">{ctx.league.name} Points Table & Standings {ctx.currentSeason?.label ?? ""}</h1>
     <Section>
       <Container>
         <p className="sr-only">

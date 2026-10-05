@@ -177,8 +177,8 @@ export default async function MatchInfoPage({ params }: { params: Promise<{ slug
 
   return (
     <>
-      <h1 className="text-h2 font-bold tracking-tight text-text-primary sm:text-h1">{match.team_a.name} vs {match.team_b.name} — {match.match_number ? `Match ${match.match_number}` : (match.stage ?? "")} {ctx.league.name} {ctx.currentSeason?.label ?? ""}</h1>
-      <p className="mt-3 text-body text-text-secondary">
+      <h1 className="sr-only">{match.team_a.name} vs {match.team_b.name} — {match.match_number ? `Match ${match.match_number}` : (match.stage ?? "")} {ctx.league.name} {ctx.currentSeason?.label ?? ""}</h1>
+      <p className="sr-only">
         {`Match details for ${match.team_a.name} vs ${match.team_b.name}, ${match.match_number ? (String(match.match_number).startsWith("Match") ? match.match_number : `Match ${match.match_number}`) : (match.stage ?? match.format)} of the ${ctx.league.name} ${ctx.currentSeason?.label ?? ""}.`}
         {match.match_date && ` This ${match.format ?? "cricket"} match was played on ${formatDate(match.match_date)}${match.venue?.name ? ` at ${match.venue.name}${match.venue.city ? `, ${match.venue.city}` : ""}` : ""}.`}
         {match.toss_winner && ` ${match.toss_winner.short_name} won the toss and elected to ${match.toss_decision}.`}

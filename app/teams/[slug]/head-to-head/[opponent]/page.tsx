@@ -111,7 +111,7 @@ export default async function HeadToHeadPage({ params }: PageProps) {
 
   return (
     <>
-      <h1 className="text-h2 font-bold tracking-tight text-text-primary sm:text-h1">{teamA.name} vs {teamB.name} Head-to-Head Record & Stats</h1>
+      <h1 className="sr-only">{teamA.name} vs {teamB.name} Head-to-Head Record & Stats</h1>
       <Section className="py-4 md:py-6">
         <Container>
           <Breadcrumb items={breadcrumbs.map((b) => ({ label: b.name, href: b.href }))} />
@@ -130,7 +130,7 @@ export default async function HeadToHeadPage({ params }: PageProps) {
           <h2 className="mt-4 text-h2 font-bold tracking-tight text-text-primary sm:text-h1">
             {teamA.name} vs {teamB.name}
           </h2>
-          <p className="mt-1 text-body text-text-secondary">
+          <p className="sr-only">
             Head-to-head record and match history between {teamA.name} and {teamB.name}.
             {stats.totalMatches > 0
               ? ` These two teams have faced each other ${stats.totalMatches} time${stats.totalMatches !== 1 ? "s" : ""}. ${teamA.short_name} ${stats.teamAWins === 1 ? "has" : "have"} won ${stats.teamAWins} match${stats.teamAWins !== 1 ? "es" : ""} while ${teamB.short_name} ${stats.teamBWins === 1 ? "has" : "have"} won ${stats.teamBWins} match${stats.teamBWins !== 1 ? "es" : ""}${stats.noResult > 0 ? `, with ${stats.noResult} ending in no result or a tie` : ""}.${stats.teamAHighest ? ` ${teamA.short_name}'s highest score in these encounters is ${stats.teamAHighest}.` : ""}${stats.teamBHighest ? ` ${teamB.short_name}'s highest score is ${stats.teamBHighest}.` : ""}`

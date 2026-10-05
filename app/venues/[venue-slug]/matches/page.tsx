@@ -258,7 +258,7 @@ export default async function VenueMatchesPage({
 
   return (
     <>
-      <h1 className="text-h2 font-bold tracking-tight text-text-primary sm:text-h1">{venue.name} — Upcoming Fixtures & Recent Matches</h1>
+      <h1 className="sr-only">{venue.name} — Upcoming Fixtures & Recent Matches</h1>
       {/* Upcoming Fixtures */}
       <Section className="py-6 md:py-10">
         <Container>

@@ -148,7 +148,7 @@ export default async function LeagueH2HMatchupPage({ params }: PageProps) {
 
   return (
     <>
-      <h1 className="text-h2 font-bold tracking-tight text-text-primary sm:text-h1">{teamA.name} vs {teamB.name} Head-to-Head Record — {league.name}</h1>
+      <h1 className="sr-only">{teamA.name} vs {teamB.name} Head-to-Head Record — {league.name}</h1>
       <Section>
         <Container>
           <div>

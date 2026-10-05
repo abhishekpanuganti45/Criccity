@@ -130,7 +130,7 @@ export default async function TeamRecordsPage({
 
   return (
     <>
-    <h1 className="text-h2 font-bold tracking-tight text-text-primary sm:text-h1">{team.name} Records — All-Time Best Performances</h1>
+    <h1 className="sr-only">{team.name} Records — All-Time Best Performances</h1>
     <Section className="py-6 md:py-10">
       <Container>
         <h2 className="text-h3 font-bold tracking-tight text-text-primary sm:text-h2">Records</h2>

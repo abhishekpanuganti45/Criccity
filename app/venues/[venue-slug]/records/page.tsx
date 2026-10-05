@@ -45,7 +45,7 @@ export default async function VenueRecordsPage({
 
   return (
     <>
-    <h1 className="text-h2 font-bold tracking-tight text-text-primary sm:text-h1">{venue.name} Cricket Ground Records</h1>
+    <h1 className="sr-only">{venue.name} Cricket Ground Records</h1>
     <Section className="py-6 md:py-10">
       <Container>
         <h2 className="text-h3 font-bold tracking-tight text-text-primary sm:text-h2">

@@ -138,7 +138,7 @@ export default async function VenueDetailPage({ params }: { params: Promise<{ sl
 
   return (
     <>
-      <h1 className="text-h2 font-bold tracking-tight text-text-primary sm:text-h1">{venue.name} — {ctx.league.name} {ctx.currentSeason?.label ?? ""} Cricket Ground</h1>
+      <h1 className="sr-only">{venue.name} — {ctx.league.name} {ctx.currentSeason?.label ?? ""} Cricket Ground</h1>
       <Section>
         <Container>
           <BackButton label="Back to Venues" fallbackHref={`${ctx.basePath}/venues/${season}`} className="mb-4" />

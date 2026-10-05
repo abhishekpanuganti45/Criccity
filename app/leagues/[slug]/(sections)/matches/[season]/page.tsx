@@ -42,10 +42,10 @@ export default async function MatchesPage({ params }: { params: Promise<{ slug: 
 
   return (
     <>
-    <h1 className="text-h2 font-bold tracking-tight text-text-primary sm:text-h1">{ctx.league.name} Match Results & Scores {ctx.currentSeason?.label ?? ""}</h1>
+    <h1 className="sr-only">{ctx.league.name} Match Results & Scores {ctx.currentSeason?.label ?? ""}</h1>
     <Section>
       <Container>
-        <p className="mt-3 text-body text-text-secondary">
+        <p className="sr-only">
           {`Browse all ${matches.length > 0 ? `${matches.length} completed` : ""} match results and scores from the ${ctx.league.name} ${ctx.currentSeason?.label ?? ""} season. Each match includes full scorecards, team line-ups, toss details, and venue information.`}
         </p>
       </Container>

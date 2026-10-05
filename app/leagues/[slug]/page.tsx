@@ -259,7 +259,7 @@ export default async function LeagueOverviewPage({
 
   return (
     <>
-      <h1 className="text-h2 font-bold tracking-tight text-text-primary sm:text-h1">{league.name} {currentSeason?.label ?? ""} — Schedule, Points Table, Stats & Results</h1>
+      <h1 className="sr-only">{league.name} {currentSeason?.label ?? ""} — Schedule, Points Table, Stats & Results</h1>
       {/* ═══════ 2. TOURNAMENT STATS ═══════ */}
       {aggStats && (
         <Section className="py-6 md:py-10">

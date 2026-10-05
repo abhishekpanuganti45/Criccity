@@ -70,7 +70,7 @@ export default async function LeagueHistoryPage({
 
   return (
     <>
-      <h1 className="text-h2 font-bold tracking-tight text-text-primary sm:text-h1">{league.name} History — Champions, Records & Season Archive</h1>
+      <h1 className="sr-only">{league.name} History — Champions, Records & Season Archive</h1>
       <Section>
         <Container>
           <p className="sr-only">
