@@ -54,6 +54,7 @@ export function LeagueCard({
             width={64}
             height={64}
             className="size-full object-contain p-1.5"
+            unoptimized={logoUrl.endsWith(".svg")}
           />
         </div>
       )}

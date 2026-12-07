@@ -21,7 +21,7 @@ import { breadcrumbJsonLd } from "@/lib/seo"
 import { SectionHeader, formatDate } from "../../../../_lib/helpers"
 import { TeamLogo } from "@/components/cricket/team-logo/team-logo"
 
-export const revalidate = 259200
+export const revalidate = 2592000
 
 export function generateStaticParams() {
   return []

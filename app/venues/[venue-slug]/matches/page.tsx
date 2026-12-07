@@ -1,3 +1,4 @@
+import { Suspense } from "react"
 import type { Metadata } from "next"
 
 import { notFound } from "next/navigation"
@@ -11,13 +12,8 @@ import { breadcrumbJsonLd } from "@/lib/seo"
 import { SITE_URL, SITE_NAME, DEFAULT_OG_IMAGE, TWITTER_HANDLE } from "@/lib/constants"
 import {
   getVenueBySlug,
-  getVenueUpcomingMatches,
-  getVenueRecentMatches,
-  getVenueAllMatches,
+  getVenueMatches,
   getVenueMatchInnings,
-  getVenueMatchFormats,
-  getVenueSeasons,
-  getVenueLeagues,
   type VenueMatchRow,
 } from "@/lib/supabase/venue-queries"
 import { AllMatchesSection } from "./all-matches"
@@ -189,7 +185,11 @@ function MatchCard({
   )
 }
 
-export const revalidate = 259200
+export const revalidate = 604800
+
+export function generateStaticParams() {
+  return []
+}
 
 export async function generateMetadata({
   params,
@@ -213,41 +213,38 @@ export async function generateMetadata({
 
 export default async function VenueMatchesPage({
   params,
-  searchParams,
 }: {
   params: Promise<{ "venue-slug": string }>
-  searchParams: Promise<Record<string, string | string[] | undefined>>
 }) {
   const { "venue-slug": venueSlug } = await params
-  const sp = await searchParams
   const venue = await getVenueBySlug(venueSlug)
   if (!venue) notFound()
 
-  const formatFilter = typeof sp.format === "string" ? sp.format : undefined
-  const leagueFilter = typeof sp.league === "string" ? sp.league : undefined
-  const seasonFilter = typeof sp.season === "string" ? sp.season : undefined
-  const pageParam = typeof sp.page === "string" ? parseInt(sp.page, 10) : 1
-  const currentPage = Number.isNaN(pageParam) || pageParam < 1 ? 1 : pageParam
+  const allMatches = await getVenueMatches(venue.id, 500)
 
-  const [upcoming, recent, allResult, formats, leagues, seasons] = await Promise.all([
-    getVenueUpcomingMatches(venue.id),
-    getVenueRecentMatches(venue.id, 5),
-    getVenueAllMatches(venue.id, currentPage, 10, {
-      format: formatFilter,
-      leagueId: leagueFilter,
-      seasonId: seasonFilter,
-    }),
-    getVenueMatchFormats(venue.id),
-    getVenueLeagues(venue.id),
-    getVenueSeasons(venue.id),
-  ])
+  const upcoming = allMatches
+    .filter((m) => m.status === "upcoming")
+    .sort((a, b) => a.match_date.localeCompare(b.match_date))
 
-  const completedIds = [
-    ...recent.map((m) => m.id),
-    ...allResult.data.filter((m) => m.status === "completed").map((m) => m.id),
-  ]
-  const uniqueIds = [...new Set(completedIds)]
-  const innings = await getVenueMatchInnings(uniqueIds)
+  const recent = allMatches
+    .filter((m) => m.status === "completed")
+    .slice(0, 5)
+
+  const formatsSet = new Set<string>()
+  const leagueMap = new Map<string, string>()
+  const seasonMap = new Map<string, string>()
+  for (const m of allMatches) {
+    if (m.format) formatsSet.add(m.format)
+    if (m.league && !leagueMap.has(m.league.id)) leagueMap.set(m.league.id, m.league.name)
+    if (m.season && !seasonMap.has(m.season.id)) seasonMap.set(m.season.id, m.season.label)
+  }
+
+  const formats = Array.from(formatsSet).sort()
+  const leagues = Array.from(leagueMap.entries()).map(([id, name]) => ({ id, name }))
+  const seasons = Array.from(seasonMap.entries()).map(([id, label]) => ({ id, label }))
+
+  const completedIds = allMatches.filter((m) => m.status === "completed").map((m) => m.id)
+  const innings = await getVenueMatchInnings(completedIds)
 
   const inningsByMatch = new Map<string, InningsRow[]>()
   for (const inn of innings) {
@@ -327,20 +324,15 @@ export default async function VenueMatchesPage({
             All Matches
           </h2>
 
-          <AllMatchesSection
-            venueSlug={venueSlug}
-            matches={allResult.data}
-            inningsMap={Object.fromEntries(inningsByMatch)}
-            total={allResult.total}
-            page={allResult.page}
-            totalPages={allResult.totalPages}
-            formats={formats}
-            leagues={leagues.map((l) => ({ id: l.id, name: l.name }))}
-            seasons={seasons}
-            activeFormat={formatFilter ?? ""}
-            activeLeague={leagueFilter ?? ""}
-            activeSeason={seasonFilter ?? ""}
-          />
+          <Suspense fallback={null}>
+            <AllMatchesSection
+              matches={allMatches}
+              inningsMap={Object.fromEntries(inningsByMatch)}
+              formats={formats}
+              leagues={leagues}
+              seasons={seasons}
+            />
+          </Suspense>
         </Container>
       </Section>
       <script

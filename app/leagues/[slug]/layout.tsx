@@ -1,3 +1,4 @@
+import { Suspense } from "react"
 import Link from "next/link"
 import Navbar from "@/components/navbar"
 import Footer from "@/components/footer"
@@ -60,24 +61,26 @@ export default async function LeagueLayout({
 
   return (
     <PageWrapper>
-      <LeaguePinnedHeader
-        leagueName={league.name}
-        leagueSlug={league.slug}
-        seasonLabel={currentSeason?.label ?? ""}
-        seasonDates={
-          currentSeason?.start_date
-            ? formatSeasonDates(currentSeason.start_date, currentSeason.end_date)
-            : null
-        }
-        basePath={basePath}
-        rank={1}
-        seasonSlug={currentSeason?.slug ?? ""}
-        seasons={ctx.seasons.map((s) => ({
-          label: s.label,
-          slug: s.slug,
-          dates: s.start_date ? formatSeasonDates(s.start_date, s.end_date) : null,
-        }))}
-      />
+      <Suspense fallback={<div className="h-[188px]" aria-hidden="true" />}>
+        <LeaguePinnedHeader
+          leagueName={league.name}
+          leagueSlug={league.slug}
+          seasonLabel={currentSeason?.label ?? ""}
+          seasonDates={
+            currentSeason?.start_date
+              ? formatSeasonDates(currentSeason.start_date, currentSeason.end_date)
+              : null
+          }
+          basePath={basePath}
+          rank={1}
+          seasonSlug={currentSeason?.slug ?? ""}
+          seasons={ctx.seasons.map((s) => ({
+            label: s.label,
+            slug: s.slug,
+            dates: s.start_date ? formatSeasonDates(s.start_date, s.end_date) : null,
+          }))}
+        />
+      </Suspense>
 
       <LeagueSwipeNav basePath={basePath} season={currentSeason?.slug}>
         {children}

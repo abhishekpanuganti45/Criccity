@@ -281,7 +281,14 @@ export function SearchModal({ open, onClose }: { open: boolean; onClose: () => v
                           >
                             {r.imageUrl ? (
                               <div className="flex size-8 shrink-0 items-center justify-center overflow-hidden rounded-md border border-border bg-background-secondary">
-                                <Image src={r.imageUrl} alt={`${r.title} logo`} width={32} height={32} className="size-full object-contain p-0.5" />
+                                <Image
+                          src={r.imageUrl}
+                          alt={`${r.title} logo`}
+                          width={32}
+                          height={32}
+                          className="size-full object-contain p-0.5"
+                          unoptimized={r.imageUrl.endsWith(".svg")}
+                        />
                               </div>
                             ) : (
                               <div className="flex size-8 shrink-0 items-center justify-center rounded-md bg-background-secondary">

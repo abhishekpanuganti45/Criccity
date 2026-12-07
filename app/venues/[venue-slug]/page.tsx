@@ -10,6 +10,7 @@ import { cn, focusRing } from "@/lib/utils"
 import { breadcrumbJsonLd } from "@/lib/seo"
 import { SITE_URL, SITE_NAME, DEFAULT_OG_IMAGE, TWITTER_HANDLE } from "@/lib/constants"
 import {
+  getAllVenues,
   getVenueBySlug,
   getVenueMatches,
   getVenueMatchInnings,
@@ -57,10 +58,15 @@ function formatResult(match: {
   return `${match.winner.short_name} won`
 }
 
-export const revalidate = 259200
+export const revalidate = 2592000
 
-export function generateStaticParams() {
-  return []
+export async function generateStaticParams() {
+  try {
+    const venues = await getAllVenues()
+    return venues.map((v) => ({ "venue-slug": v.slug }))
+  } catch {
+    return []
+  }
 }
 
 export async function generateMetadata({

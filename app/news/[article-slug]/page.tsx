@@ -7,15 +7,20 @@ import { PageWrapper } from "@/components/layout/page-wrapper"
 import { BackButton } from "@/components/ui/back-button"
 import { ArticleLayout } from "@/components/article"
 import { ArticleBlocks } from "@/components/article"
-import { getArticleBySlug, getRelatedArticles } from "@/lib/supabase/news-queries"
+import { getArticleBySlug, getPublishedArticles, getRelatedArticles } from "@/lib/supabase/news-queries"
 import { parseArticleBody } from "@/lib/news-content"
 import { formatArticleDate } from "@/lib/article-date"
 import { breadcrumbJsonLd } from "@/lib/seo"
 
-export const revalidate = 259200
+export const revalidate = 2592000
 
-export function generateStaticParams() {
-  return []
+export async function generateStaticParams() {
+  try {
+    const articles = await getPublishedArticles(50)
+    return articles.map((a) => ({ "article-slug": a.slug }))
+  } catch {
+    return []
+  }
 }
 
 export async function generateMetadata({

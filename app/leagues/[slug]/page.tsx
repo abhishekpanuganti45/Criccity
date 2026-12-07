@@ -26,6 +26,7 @@ import { TeamLogo } from "@/components/cricket/team-logo/team-logo"
 import { cn, focusRing } from "@/lib/utils"
 import { Badge } from "@/components/ui/badge"
 import {
+  getAllLeagues,
   getSeasonMatches,
   getPointsTable,
   getSeasonPointsConfig,
@@ -46,10 +47,15 @@ import { getLeagueContext } from "./_lib/get-league-context"
 import { breadcrumbJsonLd } from "@/lib/seo"
 import { formatMatchResult, formatDate } from "./_lib/helpers"
 
-export const revalidate = 259200
+export const revalidate = 604800
 
-export function generateStaticParams() {
-  return []
+export async function generateStaticParams() {
+  try {
+    const leagues = await getAllLeagues()
+    return leagues.map((l) => ({ slug: l.slug }))
+  } catch {
+    return []
+  }
 }
 
 export async function generateMetadata({

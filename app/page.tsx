@@ -31,14 +31,14 @@ export const metadata: Metadata = {
     url: SITE_URL,
     siteName: SITE_NAME,
     type: 'website',
-    images: [{ url: `${SITE_URL}/opengraph-image.png`, width: 1200, height: 630, alt: 'CricCity — Cricket Stats, Insights & Fan Culture' }],
+    images: [{ url: `${SITE_URL}/opengraph-image`, width: 1200, height: 630, alt: 'CricCity — Cricket Stats, Insights & Fan Culture' }],
     locale: "en_IN",
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Cricket Stats, Leagues & Match Analysis | CricCity',
     description: 'Your home for cricket stats, league standings, match analysis, and fan culture.',
-    images: [`${SITE_URL}/opengraph-image.png`],
+    images: [`${SITE_URL}/opengraph-image`],
     site: TWITTER_HANDLE,
   },
 }
@@ -67,7 +67,7 @@ function pickDiverseTeams(teams: Awaited<ReturnType<typeof getAllTeams>>, count:
   return picked
 }
 
-export const revalidate = 259200
+export const revalidate = 604800
 
 /* ---------- Skeleton fallbacks ---------- */
 

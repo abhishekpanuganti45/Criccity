@@ -46,7 +46,7 @@ export const getPublishedArticles = unstable_cache(
     })) as NewsArticleListItem[]
   },
   ["published-articles"],
-  { revalidate: 60 }
+  { revalidate: 3600 }
 )
 
 export const getArticleBySlug = unstable_cache(
@@ -66,7 +66,7 @@ export const getArticleBySlug = unstable_cache(
     } as NewsArticle
   },
   ["article-by-slug"],
-  { revalidate: 60 }
+  { revalidate: 21600 }
 )
 
 export const getRelatedArticles = unstable_cache(
@@ -88,5 +88,5 @@ export const getRelatedArticles = unstable_cache(
     return (data ?? []) as unknown as NewsArticleListItem[]
   },
   ["related-articles"],
-  { revalidate: 120 }
+  { revalidate: 21600 }
 )

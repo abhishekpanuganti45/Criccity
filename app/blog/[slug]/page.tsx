@@ -11,7 +11,6 @@ import { ArticleLayout } from "@/components/article"
 import { breadcrumbJsonLd, articleJsonLd, faqJsonLd } from "@/lib/seo"
 import { SITE_URL, SITE_NAME } from "@/lib/constants"
 import { getAllSlugs, getPostMeta, getPostContent, getRelatedPosts } from "@/lib/posts"
-export const revalidate = 259200
 
 const mdxComponents = getMDXComponents({})
 
@@ -30,7 +29,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const ogCover = meta.coverImage && !meta.coverImage.endsWith(".svg") ? meta.coverImage : null
   const ogImageUrl = ogCover
     ? (ogCover.startsWith("http") ? ogCover : `${SITE_URL}${ogCover}`)
-    : `${SITE_URL}/opengraph-image.png`
+    : `${SITE_URL}/opengraph-image`
   const ogImages = [{ url: ogImageUrl, width: 1200, height: 630, alt: meta.title }]
 
   return {

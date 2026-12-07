@@ -51,6 +51,7 @@ export function TeamLogo({
             width={imgWidth ?? 40}
             height={imgHeight ?? 40}
             className={imgClassName}
+            unoptimized={logoUrl.endsWith(".svg")}
           />
         </div>
       )

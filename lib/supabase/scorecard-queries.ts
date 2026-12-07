@@ -96,7 +96,7 @@ export const getMatchForScorecard = unstable_cache(
     return (data as unknown as ScorecardMatch) ?? null
   },
   ["scorecard-match"],
-  { revalidate: 60 }
+  { revalidate: 86400 }
 )
 
 export const getScorecardInnings = unstable_cache(
@@ -110,7 +110,7 @@ export const getScorecardInnings = unstable_cache(
     return (data ?? []) as ScorecardInnings[]
   },
   ["scorecard-innings"],
-  { revalidate: 60 }
+  { revalidate: 86400 }
 )
 
 export const getBattingEntries = unstable_cache(
@@ -131,7 +131,7 @@ export const getBattingEntries = unstable_cache(
     return (data ?? []) as unknown as BattingEntry[]
   },
   ["scorecard-batting"],
-  { revalidate: 60 }
+  { revalidate: 86400 }
 )
 
 export const getBowlingEntries = unstable_cache(
@@ -150,7 +150,7 @@ export const getBowlingEntries = unstable_cache(
     return (data ?? []) as unknown as BowlingEntry[]
   },
   ["scorecard-bowling"],
-  { revalidate: 60 }
+  { revalidate: 86400 }
 )
 
 export interface MatchPlayer {
@@ -176,5 +176,5 @@ export const getMatchPlayers = unstable_cache(
     return (data ?? []) as unknown as MatchPlayer[]
   },
   ["match-players"],
-  { revalidate: 60 }
+  { revalidate: 86400 }
 )

@@ -16,7 +16,7 @@ import { PlayingXISection } from "./playing-xi"
 import { TeamCard } from "@/components/cricket/team-card"
 import { Users } from "lucide-react"
 
-export const revalidate = 259200
+export const revalidate = 2592000
 
 export function generateStaticParams() {
   return []

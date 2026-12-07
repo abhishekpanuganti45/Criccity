@@ -69,7 +69,7 @@ export const getH2HMatches = unstable_cache(
     return (data ?? []) as unknown as H2HMatch[]
   },
   ["h2h-matches"],
-  { revalidate: 60 }
+  { revalidate: 43200 }
 )
 
 export const getLeagueH2HMatches = unstable_cache(
@@ -87,7 +87,7 @@ export const getLeagueH2HMatches = unstable_cache(
     return (data ?? []) as unknown as H2HMatch[]
   },
   ["league-h2h-matches"],
-  { revalidate: 60 }
+  { revalidate: 43200 }
 )
 
 export interface LeagueH2HSummary {
@@ -138,18 +138,22 @@ export const getLeagueAllMatchups = unstable_cache(
     return Array.from(pairMap.values()).sort((a, b) => b.totalMatches - a.totalMatches)
   },
   ["league-all-matchups"],
-  { revalidate: 300 }
+  { revalidate: 86400 }
 )
 
-export async function getH2HInnings(matchIds: string[]): Promise<H2HInningsRow[]> {
-  if (matchIds.length === 0) return []
-  const supabase = createServerClient()
-  const { data } = await supabase
-    .from("innings")
-    .select("match_id, innings_number, batting_team_id, total_runs, total_wickets, total_overs_display, is_super_over")
-    .in("match_id", matchIds)
-  return (data ?? []) as H2HInningsRow[]
-}
+export const getH2HInnings = unstable_cache(
+  async (matchIds: string[]): Promise<H2HInningsRow[]> => {
+    if (matchIds.length === 0) return []
+    const supabase = createServerClient()
+    const { data } = await supabase
+      .from("innings")
+      .select("match_id, innings_number, batting_team_id, total_runs, total_wickets, total_overs_display, is_super_over")
+      .in("match_id", matchIds)
+    return (data ?? []) as H2HInningsRow[]
+  },
+  ["h2h-innings"],
+  { revalidate: 43200 }
+)
 
 export function computeH2HStats(
   matches: H2HMatch[],

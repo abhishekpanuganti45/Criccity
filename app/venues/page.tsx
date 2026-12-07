@@ -52,7 +52,7 @@ function VenuesLoadingSkeleton() {
 
 export type VenueWithHomeTeams = VenueListItem
 
-export const revalidate = 259200
+export const revalidate = 604800
 
 export default async function VenuesPage() {
   const venues = await getAllVenues()

@@ -25,7 +25,7 @@ import { breadcrumbJsonLd } from "@/lib/seo"
 import { StatsHub } from "./stats-hub"
 import { StatLeaderboard } from "./stat-leaderboard"
 
-export const revalidate = 259200
+export const revalidate = 604800
 
 export function generateStaticParams() {
   return []

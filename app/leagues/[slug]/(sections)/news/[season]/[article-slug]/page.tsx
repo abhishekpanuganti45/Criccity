@@ -2,7 +2,7 @@ import type { Metadata } from "next"
 import { SITE_URL } from "@/lib/constants"
 import { redirect } from "next/navigation"
 
-export const revalidate = 259200
+export const revalidate = 2592000
 
 export function generateStaticParams() {
   return []

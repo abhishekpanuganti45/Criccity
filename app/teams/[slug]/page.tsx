@@ -17,6 +17,7 @@ import { Tooltip } from "@/components/ui/tooltip"
 import { cn, focusRing } from "@/lib/utils"
 import { breadcrumbJsonLd } from "@/lib/seo"
 import {
+  getAllTeams,
   getTeamBySlug,
   getTeamCurrentSquad,
   getTeamSeasonHistory,
@@ -115,10 +116,15 @@ function getPositionSuffix(pos: number): string {
   return "th"
 }
 
-export const revalidate = 259200
+export const revalidate = 2592000
 
-export function generateStaticParams() {
-  return []
+export async function generateStaticParams() {
+  try {
+    const teams = await getAllTeams()
+    return teams.map((t) => ({ slug: t.slug }))
+  } catch {
+    return []
+  }
 }
 
 export async function generateMetadata({

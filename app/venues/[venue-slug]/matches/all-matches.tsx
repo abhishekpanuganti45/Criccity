@@ -1,7 +1,8 @@
 "use client"
 
 
-import { useRouter, usePathname } from "next/navigation"
+import { useMemo, useState } from "react"
+import { usePathname, useSearchParams } from "next/navigation"
 import { SearchX } from "lucide-react"
 import { TeamLogo } from "@/components/cricket/team-logo/team-logo"
 import { EmptyState } from "@/components/ui/empty-state"
@@ -128,66 +129,86 @@ function MatchCard({
   )
 }
 
+const PAGE_SIZE = 10
+
 interface AllMatchesSectionProps {
-  venueSlug: string
   matches: VenueMatchRow[]
   inningsMap: Record<string, InningsRow[]>
-  total: number
-  page: number
-  totalPages: number
   formats: string[]
   leagues: { id: string; name: string }[]
   seasons: { id: string; label: string }[]
-  activeFormat: string
-  activeLeague: string
-  activeSeason: string
 }
 
 export function AllMatchesSection({
-  matches,
+  matches: allMatches,
   inningsMap,
-  total,
-  page,
-  totalPages,
   formats,
   leagues,
   seasons,
-  activeFormat,
-  activeLeague,
-  activeSeason,
 }: AllMatchesSectionProps) {
-  const router = useRouter()
   const pathname = usePathname()
+  const searchParams = useSearchParams()
 
-  function buildUrl(overrides: Record<string, string>) {
+  const [activeFormat, setActiveFormat] = useState(() => searchParams.get("format") ?? "")
+  const [activeLeague, setActiveLeague] = useState(() => searchParams.get("league") ?? "")
+  const [activeSeason, setActiveSeason] = useState(() => searchParams.get("season") ?? "")
+  const [page, setPage] = useState(() => {
+    const p = parseInt(searchParams.get("page") ?? "1", 10)
+    return Number.isNaN(p) || p < 1 ? 1 : p
+  })
+
+  const filteredMatches = useMemo(() => {
+    return allMatches.filter((m) => {
+      if (activeFormat && m.format !== activeFormat) return false
+      if (activeLeague && m.league?.id !== activeLeague) return false
+      if (activeSeason && m.season?.id !== activeSeason) return false
+      return true
+    })
+  }, [allMatches, activeFormat, activeLeague, activeSeason])
+
+  const total = filteredMatches.length
+  const totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE))
+  const safePage = Math.min(page, totalPages)
+  const matches = useMemo(() => {
+    const start = (safePage - 1) * PAGE_SIZE
+    return filteredMatches.slice(start, start + PAGE_SIZE)
+  }, [filteredMatches, safePage])
+
+  function syncUrl(next: { format: string; league: string; season: string; page: number }) {
     const params = new URLSearchParams()
-    const merged = {
-      format: activeFormat,
-      league: activeLeague,
-      season: activeSeason,
-      page: String(page),
-      ...overrides,
-    }
-    for (const [k, v] of Object.entries(merged)) {
-      if (v && v !== "1" || k !== "page") {
-        if (v) params.set(k, v)
-      }
-    }
-    if (params.get("page") === "1") params.delete("page")
+    if (next.format) params.set("format", next.format)
+    if (next.league) params.set("league", next.league)
+    if (next.season) params.set("season", next.season)
+    if (next.page > 1) params.set("page", String(next.page))
     const qs = params.toString()
-    return `${pathname}${qs ? `?${qs}` : ""}#all-matches`
+    window.history.replaceState(null, "", `${pathname}${qs ? `?${qs}` : ""}#all-matches`)
   }
 
-  function handleFilter(key: string, value: string) {
-    router.push(buildUrl({ [key]: value, page: "1" }), { scroll: false })
+  function handleFilter(key: "format" | "league" | "season", value: string) {
+    const next = {
+      format: key === "format" ? value : activeFormat,
+      league: key === "league" ? value : activeLeague,
+      season: key === "season" ? value : activeSeason,
+      page: 1,
+    }
+    setActiveFormat(next.format)
+    setActiveLeague(next.league)
+    setActiveSeason(next.season)
+    setPage(1)
+    syncUrl(next)
   }
 
   function handlePage(p: number) {
-    router.push(buildUrl({ page: String(p) }), { scroll: false })
+    setPage(p)
+    syncUrl({ format: activeFormat, league: activeLeague, season: activeSeason, page: p })
   }
 
   function resetFilters() {
-    router.push(buildUrl({ format: "", league: "", season: "", page: "1" }), { scroll: false })
+    setActiveFormat("")
+    setActiveLeague("")
+    setActiveSeason("")
+    setPage(1)
+    syncUrl({ format: "", league: "", season: "", page: 1 })
   }
 
   const formatOptions = ["All", ...formats]
@@ -287,11 +308,11 @@ export function AllMatchesSection({
         <div className="mt-6 flex items-center justify-center gap-2">
           <button
             type="button"
-            disabled={page <= 1}
-            onClick={() => handlePage(page - 1)}
+            disabled={safePage <= 1}
+            onClick={() => handlePage(safePage - 1)}
             className={cn(
               "rounded-lg px-3 py-1.5 text-caption font-semibold transition-colors",
-              page <= 1
+              safePage <= 1
                 ? "cursor-not-allowed text-text-muted"
                 : "bg-surface-hover text-text-primary hover:bg-brand hover:text-white"
             )}
@@ -306,7 +327,7 @@ export function AllMatchesSection({
               onClick={() => handlePage(p)}
               className={cn(
                 "flex size-8 items-center justify-center rounded-lg text-caption font-semibold transition-colors",
-                p === page
+                p === safePage
                   ? "bg-brand text-white"
                   : "bg-surface-hover text-text-secondary hover:text-text-primary"
               )}
@@ -317,11 +338,11 @@ export function AllMatchesSection({
 
           <button
             type="button"
-            disabled={page >= totalPages}
-            onClick={() => handlePage(page + 1)}
+            disabled={safePage >= totalPages}
+            onClick={() => handlePage(safePage + 1)}
             className={cn(
               "rounded-lg px-3 py-1.5 text-caption font-semibold transition-colors",
-              page >= totalPages
+              safePage >= totalPages
                 ? "cursor-not-allowed text-text-muted"
                 : "bg-surface-hover text-text-primary hover:bg-brand hover:text-white"
             )}

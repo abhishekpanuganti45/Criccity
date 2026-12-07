@@ -129,7 +129,7 @@ export const getAllLeagues = unstable_cache(
     return data ?? []
   },
   ["all-leagues"],
-  { revalidate: 300 }
+  { revalidate: 86400 }
 )
 
 export const getLeagueBySlug = unstable_cache(
@@ -143,7 +143,7 @@ export const getLeagueBySlug = unstable_cache(
     return data
   },
   ["league-by-slug"],
-  { revalidate: 300 }
+  { revalidate: 86400 }
 )
 
 export const getLeagueSeasons = unstable_cache(
@@ -162,7 +162,7 @@ export const getLeagueSeasons = unstable_cache(
     return rows
   },
   ["league-seasons"],
-  { revalidate: 300 }
+  { revalidate: 86400 }
 )
 
 export const getSeasonMatches = unstable_cache(
@@ -197,24 +197,28 @@ export const getSeasonMatches = unstable_cache(
     return (data ?? []) as unknown as MatchRow[]
   },
   ["season-matches"],
-  { revalidate: 30 }
+  { revalidate: 21600 }
 )
 
-export async function getSeasonInnings(seasonId: string) {
-  const supabase = createServerClient()
-  const { data: matches } = await supabase
-    .from("matches")
-    .select("id")
-    .eq("season_id", seasonId)
-    .eq("status", "completed")
-  const matchIds = (matches ?? []).map((m) => (m as { id: string }).id)
-  if (matchIds.length === 0) return []
-  const { data } = await supabase
-    .from("innings")
-    .select("match_id, innings_number, batting_team_id, total_runs, total_wickets, total_overs_display, is_super_over")
-    .in("match_id", matchIds)
-  return data ?? []
-}
+export const getSeasonInnings = unstable_cache(
+  async (seasonId: string) => {
+    const supabase = createServerClient()
+    const { data: matches } = await supabase
+      .from("matches")
+      .select("id")
+      .eq("season_id", seasonId)
+      .eq("status", "completed")
+    const matchIds = (matches ?? []).map((m) => (m as { id: string }).id)
+    if (matchIds.length === 0) return []
+    const { data } = await supabase
+      .from("innings")
+      .select("match_id, innings_number, batting_team_id, total_runs, total_wickets, total_overs_display, is_super_over")
+      .in("match_id", matchIds)
+    return data ?? []
+  },
+  ["season-innings"],
+  { revalidate: 21600 }
+)
 
 export const getPointsTable = unstable_cache(
   async (seasonId: string) => {
@@ -230,7 +234,7 @@ export const getPointsTable = unstable_cache(
     return (data ?? []) as unknown as PointsRow[]
   },
   ["points-table"],
-  { revalidate: 60 }
+  { revalidate: 21600 }
 )
 
 export interface PointsConfig {
@@ -257,7 +261,7 @@ export const getSeasonPointsConfig = unstable_cache(
     return (data?.[0] as unknown as PointsConfig) ?? null
   },
   ["season-points-config"],
-  { revalidate: 300 }
+  { revalidate: 86400 }
 )
 
 export const getMostRunsEntries = unstable_cache(
@@ -276,7 +280,7 @@ export const getMostRunsEntries = unstable_cache(
     return (data ?? []) as unknown as BattingStatRow[]
   },
   ["most-runs"],
-  { revalidate: 60 }
+  { revalidate: 21600 }
 )
 export const getOrangeCapEntries = getMostRunsEntries
 
@@ -296,7 +300,7 @@ export const getMostWicketsEntries = unstable_cache(
     return (data ?? []) as unknown as BowlingStatRow[]
   },
   ["most-wickets"],
-  { revalidate: 60 }
+  { revalidate: 21600 }
 )
 export const getPurpleCapEntries = getMostWicketsEntries
 
@@ -310,7 +314,7 @@ export const getSeasonTeams = unstable_cache(
     return (data ?? []).map((row) => (row as unknown as { team: TeamRow }).team)
   },
   ["season-teams"],
-  { revalidate: 300 }
+  { revalidate: 86400 }
 )
 
 export const getAllLeagueTeams = unstable_cache(
@@ -333,7 +337,7 @@ export const getAllLeagueTeams = unstable_cache(
     return Array.from(teamMap.values()).sort((a, b) => a.name.localeCompare(b.name))
   },
   ["all-league-teams"],
-  { revalidate: 300 }
+  { revalidate: 86400 }
 )
 
 export const getSeasonVenues = unstable_cache(
@@ -352,7 +356,7 @@ export const getSeasonVenues = unstable_cache(
     return Array.from(venueMap.values())
   },
   ["season-venues"],
-  { revalidate: 300 }
+  { revalidate: 86400 }
 )
 
 export const getLeagueNews = unstable_cache(
@@ -374,7 +378,7 @@ export const getLeagueNews = unstable_cache(
     return (data ?? []) as NewsRow[]
   },
   ["league-news"],
-  { revalidate: 60 }
+  { revalidate: 21600 }
 )
 
 export const getSeasonAllMatches = unstable_cache(
@@ -396,7 +400,7 @@ export const getSeasonAllMatches = unstable_cache(
     return (data ?? []) as unknown as MatchRow[]
   },
   ["season-all-matches"],
-  { revalidate: 30 }
+  { revalidate: 21600 }
 )
 
 export interface InningsRow {
@@ -442,7 +446,7 @@ export const getCompletedMatchesWithInnings = unstable_cache(
     return { matches, innings: allInnings }
   },
   ["completed-matches-with-innings"],
-  { revalidate: 30 }
+  { revalidate: 21600 }
 )
 
 export const getSeasonMatchCount = unstable_cache(
@@ -455,7 +459,7 @@ export const getSeasonMatchCount = unstable_cache(
     return count ?? 0
   },
   ["season-match-count"],
-  { revalidate: 60 }
+  { revalidate: 21600 }
 )
 
 export const getSeasonPlayerCount = unstable_cache(
@@ -468,7 +472,7 @@ export const getSeasonPlayerCount = unstable_cache(
     return count ?? 0
   },
   ["season-player-count"],
-  { revalidate: 300 }
+  { revalidate: 86400 }
 )
 
 export const getChampionTeam = unstable_cache(
@@ -482,7 +486,7 @@ export const getChampionTeam = unstable_cache(
     return data
   },
   ["champion-team"],
-  { revalidate: 300 }
+  { revalidate: 86400 }
 )
 
 export interface SeasonAggregateStats {
@@ -550,7 +554,7 @@ export const getSeasonAggregateStats = unstable_cache(
   }
   },
   ["season-aggregate-stats"],
-  { revalidate: 60 }
+  { revalidate: 21600 }
 )
 
 export interface TournamentLeader {
@@ -620,31 +624,14 @@ export const getSeasonLeaders = unstable_cache(async (seasonId: string): Promise
   if (be) leaders.push({ playerName: be.player.full_name, teamShortName: be.team.short_name, teamLogoUrl: be.team.logo_url, value: Number(be.economy).toFixed(2), label: "Best Economy" })
 
   return leaders
-}, ["season-leaders"], { revalidate: 60 })
+}, ["season-leaders"], { revalidate: 21600 })
 
-export async function getFeaturedMatch(seasonId: string) {
-  const supabase = createServerClient()
+export const getFeaturedMatch = unstable_cache(
+  async (seasonId: string) => {
+    const supabase = createServerClient()
 
-  const today = new Date().toISOString().split("T")[0]
-  const { data: todayMatch } = await supabase
-    .from("matches")
-    .select(`
-      id, slug, match_number, stage, match_date, match_time, format, status,
-      toss_decision, win_by_runs, win_by_wickets, result_type,
-      venue:venues!venue_id(name, city),
-      team_a:teams!team_a_id(id, name, short_name, logo_url),
-      team_b:teams!team_b_id(id, name, short_name, logo_url),
-      winner:teams!winner_id(id, name, short_name),
-      player_of_match:players!player_of_match_id(full_name)
-    `)
-    .eq("season_id", seasonId)
-    .eq("match_date", today)
-    .limit(1)
-
-  let match = (todayMatch?.[0] ?? null) as unknown as MatchRow | null
-
-  if (!match) {
-    const { data: latest } = await supabase
+    const today = new Date().toISOString().split("T")[0]
+    const { data: todayMatch } = await supabase
       .from("matches")
       .select(`
         id, slug, match_number, stage, match_date, match_time, format, status,
@@ -656,21 +643,42 @@ export async function getFeaturedMatch(seasonId: string) {
         player_of_match:players!player_of_match_id(full_name)
       `)
       .eq("season_id", seasonId)
-      .eq("status", "completed")
-      .order("match_date", { ascending: false })
+      .eq("match_date", today)
       .limit(1)
-    match = (latest?.[0] ?? null) as unknown as MatchRow | null
-  }
 
-  if (!match) return null
+    let match = (todayMatch?.[0] ?? null) as unknown as MatchRow | null
 
-  const { data: innings } = await supabase
-    .from("innings")
-    .select("match_id, innings_number, batting_team_id, total_runs, total_wickets, total_overs_display, is_super_over")
-    .eq("match_id", match.id)
+    if (!match) {
+      const { data: latest } = await supabase
+        .from("matches")
+        .select(`
+          id, slug, match_number, stage, match_date, match_time, format, status,
+          toss_decision, win_by_runs, win_by_wickets, result_type,
+          venue:venues!venue_id(name, city),
+          team_a:teams!team_a_id(id, name, short_name, logo_url),
+          team_b:teams!team_b_id(id, name, short_name, logo_url),
+          winner:teams!winner_id(id, name, short_name),
+          player_of_match:players!player_of_match_id(full_name)
+        `)
+        .eq("season_id", seasonId)
+        .eq("status", "completed")
+        .order("match_date", { ascending: false })
+        .limit(1)
+      match = (latest?.[0] ?? null) as unknown as MatchRow | null
+    }
 
-  return { match, innings: (innings ?? []) as unknown as InningsRow[] }
-}
+    if (!match) return null
+
+    const { data: innings } = await supabase
+      .from("innings")
+      .select("match_id, innings_number, batting_team_id, total_runs, total_wickets, total_overs_display, is_super_over")
+      .eq("match_id", match.id)
+
+    return { match, innings: (innings ?? []) as unknown as InningsRow[] }
+  },
+  ["featured-match"],
+  { revalidate: 21600 }
+)
 
 // ─── Stats page queries ─────────────────────────────────────────────
 
@@ -795,57 +803,50 @@ export const getSeasonStatLeaders = unstable_cache(async (seasonId: string): Pro
   const m4w = most4wh?.[0] as (PR & { four_wicket_hauls: number }) | undefined
   const m5w = most5wh?.[0] as (PR & { five_wicket_hauls: number }) | undefined
 
-  // Maidens: aggregate from innings_bowling_entries
-  const { data: maidenRows } = await supabase
-    .from("innings_bowling_entries")
-    .select(`maidens, player:players!player_id(id, full_name, slug)`)
-    .gt("maidens", 0)
-
+  // Maidens: aggregate from innings_bowling_entries scoped directly to this season's matches
   let topMaiden: StatLeaderRow | null = null
-  if (maidenRows && maidenRows.length > 0) {
-    const { data: seasonMatchIds } = await supabase
-      .from("matches")
+  const { data: seasonMatchIds } = await supabase
+    .from("matches")
+    .select("id")
+    .eq("season_id", seasonId)
+    .eq("status", "completed")
+  const matchIds = (seasonMatchIds ?? []).map((m) => (m as { id: string }).id)
+  if (matchIds.length > 0) {
+    const { data: inningsIds } = await supabase
+      .from("innings")
       .select("id")
-      .eq("season_id", seasonId)
-      .eq("status", "completed")
-    const matchIds = (seasonMatchIds ?? []).map((m) => (m as { id: string }).id)
-    if (matchIds.length > 0) {
-      const { data: inningsIds } = await supabase
-        .from("innings")
-        .select("id")
-        .in("match_id", matchIds)
-      const iIds = (inningsIds ?? []).map((i) => (i as { id: string }).id)
-      if (iIds.length > 0) {
-        const { data: maidenAgg } = await supabase
-          .from("innings_bowling_entries")
-          .select(`maidens, player_id, player:players!player_id(id, full_name, slug)`)
-          .in("innings_id", iIds)
-          .gt("maidens", 0)
+      .in("match_id", matchIds)
+    const iIds = (inningsIds ?? []).map((i) => (i as { id: string }).id)
+    if (iIds.length > 0) {
+      const { data: maidenAgg } = await supabase
+        .from("innings_bowling_entries")
+        .select(`maidens, player_id, player:players!player_id(id, full_name, slug)`)
+        .in("innings_id", iIds)
+        .gt("maidens", 0)
 
-        if (maidenAgg && maidenAgg.length > 0) {
-          const maidenMap = new Map<string, { total: number; player: StatLeaderRow["player"] }>()
-          for (const row of maidenAgg as unknown as { maidens: number; player_id: string; player: StatLeaderRow["player"] }[]) {
-            const existing = maidenMap.get(row.player_id)
-            if (existing) {
-              existing.total += row.maidens
-            } else {
-              maidenMap.set(row.player_id, { total: row.maidens, player: row.player })
-            }
+      if (maidenAgg && maidenAgg.length > 0) {
+        const maidenMap = new Map<string, { total: number; player: StatLeaderRow["player"] }>()
+        for (const row of maidenAgg as unknown as { maidens: number; player_id: string; player: StatLeaderRow["player"] }[]) {
+          const existing = maidenMap.get(row.player_id)
+          if (existing) {
+            existing.total += row.maidens
+          } else {
+            maidenMap.set(row.player_id, { total: row.maidens, player: row.player })
           }
-          let best: { total: number; player: StatLeaderRow["player"] } | null = null
-          for (const entry of maidenMap.values()) {
-            if (!best || entry.total > best.total) best = entry
-          }
-          if (best && best.total > 0) {
-            const { data: teamRow } = await supabase
-              .from("player_season_bowling_stats")
-              .select("team:teams!team_id(short_name, logo_url)")
-              .eq("season_id", seasonId)
-              .eq("player_id", best.player.id)
-              .limit(1)
-            const team = teamRow?.[0] ? (teamRow[0] as unknown as { team: StatLeaderRow["team"] }).team : null
-            topMaiden = { value: best.total, player: best.player, team }
-          }
+        }
+        let best: { total: number; player: StatLeaderRow["player"] } | null = null
+        for (const entry of maidenMap.values()) {
+          if (!best || entry.total > best.total) best = entry
+        }
+        if (best && best.total > 0) {
+          const { data: teamRow } = await supabase
+            .from("player_season_bowling_stats")
+            .select("team:teams!team_id(short_name, logo_url)")
+            .eq("season_id", seasonId)
+            .eq("player_id", best.player.id)
+            .limit(1)
+          const team = teamRow?.[0] ? (teamRow[0] as unknown as { team: StatLeaderRow["team"] }).team : null
+          topMaiden = { value: best.total, player: best.player, team }
         }
       }
     }
@@ -870,7 +871,7 @@ export const getSeasonStatLeaders = unstable_cache(async (seasonId: string): Pro
       mostMaidens: topMaiden,
     },
   }
-}, ["season-stat-leaders"], { revalidate: 60 })
+}, ["season-stat-leaders"], { revalidate: 21600 })
 
 // ─── Full leaderboard queries ───────────────────────────────────────
 
@@ -896,7 +897,7 @@ export const getBattingLeaderboard = unstable_cache(
     return (data ?? []) as unknown as BattingLeaderboardRow[]
   },
   ["batting-leaderboard"],
-  { revalidate: 60 }
+  { revalidate: 21600 }
 )
 
 export const getBowlingLeaderboard = unstable_cache(
@@ -921,7 +922,7 @@ export const getBowlingLeaderboard = unstable_cache(
     return (data ?? []) as unknown as BowlingLeaderboardRow[]
   },
   ["bowling-leaderboard"],
-  { revalidate: 60 }
+  { revalidate: 21600 }
 )
 
 export const getMaidensLeaderboard = unstable_cache(async (seasonId: string, limit = 25) => {
@@ -981,7 +982,7 @@ export const getMaidensLeaderboard = unstable_cache(async (seasonId: string, lim
     player: s.player,
     team: teamMap.get(s.player.id) ?? null,
   }))
-}, ["maidens-leaderboard"], { revalidate: 60 })
+}, ["maidens-leaderboard"], { revalidate: 21600 })
 
 // ─── Team detail page queries ──────────────────────────────────────
 
@@ -1023,7 +1024,7 @@ export const getTeamBySlug = unstable_cache(
     } satisfies TeamDetailRow
   },
   ["team-by-slug"],
-  { revalidate: 300 }
+  { revalidate: 86400 }
 )
 
 export interface TeamStandingRow {
@@ -1050,7 +1051,7 @@ export const getTeamStanding = unstable_cache(
     return data
   },
   ["team-standing"],
-  { revalidate: 60 }
+  { revalidate: 21600 }
 )
 
 export interface TeamSeasonStatsRow {
@@ -1075,7 +1076,7 @@ export const getTeamSeasonStatistics = unstable_cache(
     return data
   },
   ["team-season-statistics"],
-  { revalidate: 60 }
+  { revalidate: 21600 }
 )
 
 export interface TeamBatterRow {
@@ -1105,7 +1106,7 @@ export const getTeamBatters = unstable_cache(
     return (data ?? []) as unknown as TeamBatterRow[]
   },
   ["team-batters"],
-  { revalidate: 60 }
+  { revalidate: 21600 }
 )
 
 export interface TeamBowlerRow {
@@ -1133,7 +1134,7 @@ export const getTeamBowlers = unstable_cache(
     return (data ?? []) as unknown as TeamBowlerRow[]
   },
   ["team-bowlers"],
-  { revalidate: 60 }
+  { revalidate: 21600 }
 )
 
 export interface TeamMatchRow {
@@ -1177,7 +1178,7 @@ export const getTeamMatches = unstable_cache(
     return (data ?? []) as unknown as TeamMatchRow[]
   },
   ["team-matches"],
-  { revalidate: 30 }
+  { revalidate: 21600 }
 )
 
 // ─── Venue Detail queries ───────────────────────────────────────────
@@ -1246,7 +1247,7 @@ export const getVenueBySlug = unstable_cache(
     return data
   },
   ["venue-by-slug"],
-  { revalidate: 300 }
+  { revalidate: 86400 }
 )
 
 export const getVenueStats = unstable_cache(
@@ -1260,7 +1261,7 @@ export const getVenueStats = unstable_cache(
     return data
   },
   ["venue-stats"],
-  { revalidate: 60 }
+  { revalidate: 86400 }
 )
 
 export const getVenueRecords = unstable_cache(
@@ -1278,7 +1279,7 @@ export const getVenueRecords = unstable_cache(
     return (data ?? []) as unknown as VenueRecordRow[]
   },
   ["venue-records"],
-  { revalidate: 60 }
+  { revalidate: 86400 }
 )
 
 export const getVenueMatches = unstable_cache(
@@ -1302,5 +1303,5 @@ export const getVenueMatches = unstable_cache(
     return (data ?? []) as unknown as VenueMatchRow[]
   },
   ["venue-matches"],
-  { revalidate: 30 }
+  { revalidate: 21600 }
 )

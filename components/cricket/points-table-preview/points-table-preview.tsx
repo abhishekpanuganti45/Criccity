@@ -74,7 +74,14 @@ export function PointsTablePreview({
                   <div className="flex items-center gap-2">
                     {row.team.logoUrl ? (
                       <div className="flex size-6 shrink-0 items-center justify-center overflow-hidden rounded border border-border bg-background-secondary">
-                        <Image src={row.team.logoUrl} alt={`${row.team.shortName} logo`} width={24} height={24} className="size-full object-contain" />
+                        <Image
+                          src={row.team.logoUrl}
+                          alt={`${row.team.shortName} logo`}
+                          width={24}
+                          height={24}
+                          className="size-full object-contain"
+                          unoptimized={row.team.logoUrl.endsWith(".svg")}
+                        />
                       </div>
                     ) : (
                       <div className="flex size-6 shrink-0 items-center justify-center rounded border border-border bg-background-secondary text-[10px] font-semibold text-text-muted">

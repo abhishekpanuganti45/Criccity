@@ -69,6 +69,7 @@ export function TeamCoverCard({
               fill
               sizes="128px"
               className="object-contain"
+              unoptimized={logoUrl.endsWith(".svg")}
             />
           </div>
         ) : (

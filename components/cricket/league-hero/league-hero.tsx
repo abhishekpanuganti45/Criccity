@@ -56,6 +56,7 @@ export function LeagueHero({
           src={backgroundImageUrl}
           alt={`${name} background`}
           fill
+          sizes="100vw"
           className="object-cover opacity-10 dark:opacity-5"
           priority
         />
@@ -71,6 +72,7 @@ export function LeagueHero({
                 width={96}
                 height={96}
                 className="size-full object-contain p-2"
+                unoptimized={logoUrl.endsWith(".svg")}
               />
             </div>
           )}

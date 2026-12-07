@@ -5,6 +5,7 @@ import { Award } from "lucide-react"
 import { Container } from "@/components/layout/container"
 import { Section } from "@/components/layout/section"
 import { EmptyState } from "@/components/ui/empty-state"
+import { unstable_cache } from "next/cache"
 import { getTeamBySlug } from "@/lib/supabase/team-queries"
 import { createServerClient } from "@/lib/supabase/server"
 import { breadcrumbJsonLd } from "@/lib/seo"
@@ -37,47 +38,59 @@ interface BowlingRecord {
   season: { label: string } | null
 }
 
-async function getTeamRecords(teamId: string) {
-  const supabase = createServerClient()
-  const { data } = await supabase
-    .from("team_records")
-    .select(`
-      id, record_type, value_display, value_numeric, achieved_on,
-      season:seasons!season_id(label),
-      match:matches!match_id(match_number)
-    `)
-    .eq("team_id", teamId)
-    .order("record_type")
-  return (data ?? []) as unknown as TeamRecord[]
-}
+const getTeamRecords = unstable_cache(
+  async (teamId: string) => {
+    const supabase = createServerClient()
+    const { data } = await supabase
+      .from("team_records")
+      .select(`
+        id, record_type, value_display, value_numeric, achieved_on,
+        season:seasons!season_id(label),
+        match:matches!match_id(match_number)
+      `)
+      .eq("team_id", teamId)
+      .order("record_type")
+    return (data ?? []) as unknown as TeamRecord[]
+  },
+  ["team-records-list"],
+  { revalidate: 86400 }
+)
 
-async function getTeamBattingRecords(teamId: string) {
-  const supabase = createServerClient()
-  const { data } = await supabase
-    .from("batting_records")
-    .select(`
-      id, record_type, value_display, value_numeric,
-      player:players!player_id(full_name, slug),
-      season:seasons!season_id(label)
-    `)
-    .eq("team_id", teamId)
-    .order("record_type")
-  return (data ?? []) as unknown as BattingRecord[]
-}
+const getTeamBattingRecords = unstable_cache(
+  async (teamId: string) => {
+    const supabase = createServerClient()
+    const { data } = await supabase
+      .from("batting_records")
+      .select(`
+        id, record_type, value_display, value_numeric,
+        player:players!player_id(full_name, slug),
+        season:seasons!season_id(label)
+      `)
+      .eq("team_id", teamId)
+      .order("record_type")
+    return (data ?? []) as unknown as BattingRecord[]
+  },
+  ["team-batting-records-list"],
+  { revalidate: 86400 }
+)
 
-async function getTeamBowlingRecords(teamId: string) {
-  const supabase = createServerClient()
-  const { data } = await supabase
-    .from("bowling_records")
-    .select(`
-      id, record_type, value_display, value_numeric,
-      player:players!player_id(full_name, slug),
-      season:seasons!season_id(label)
-    `)
-    .eq("team_id", teamId)
-    .order("record_type")
-  return (data ?? []) as unknown as BowlingRecord[]
-}
+const getTeamBowlingRecords = unstable_cache(
+  async (teamId: string) => {
+    const supabase = createServerClient()
+    const { data } = await supabase
+      .from("bowling_records")
+      .select(`
+        id, record_type, value_display, value_numeric,
+        player:players!player_id(full_name, slug),
+        season:seasons!season_id(label)
+      `)
+      .eq("team_id", teamId)
+      .order("record_type")
+    return (data ?? []) as unknown as BowlingRecord[]
+  },
+  ["team-bowling-records-list"],
+  { revalidate: 86400 }
+)
 
 function formatRecordType(type: string): string {
   return type
@@ -85,7 +98,7 @@ function formatRecordType(type: string): string {
     .replace(/\b\w/g, (c) => c.toUpperCase())
 }
 
-export const revalidate = 259200
+export const revalidate = 2592000
 
 export function generateStaticParams() {
   return []

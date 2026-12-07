@@ -34,6 +34,7 @@ export function LeagueCompactHeader({
                 width={36}
                 height={36}
                 className="size-full object-contain p-1"
+                unoptimized={logoUrl.endsWith(".svg")}
               />
             </div>
           ) : (

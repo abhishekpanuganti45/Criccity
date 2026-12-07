@@ -46,6 +46,7 @@ export function LeagueNewsCard({
             src={imageUrl}
             alt={imageAlt ?? headline}
             fill
+            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
             className="object-cover transition-transform duration-moderate ease-default group-hover:scale-[1.02]"
             loading="lazy"
           />

@@ -81,7 +81,7 @@ export const getLeagueChampions = unstable_cache(
     }))
   },
   ["league-champions"],
-  { revalidate: 300 }
+  { revalidate: 86400 }
 )
 
 export const getTrophyCabinet = unstable_cache(
@@ -130,7 +130,7 @@ export const getTrophyCabinet = unstable_cache(
     }))
   },
   ["trophy-cabinet"],
-  { revalidate: 300 }
+  { revalidate: 86400 }
 )
 
 export const getChampionshipLeaderboard = unstable_cache(
@@ -190,7 +190,7 @@ export const getChampionshipLeaderboard = unstable_cache(
       .sort((a, b) => b.titles - a.titles || b.finalsAppearances - a.finalsAppearances)
   },
   ["championship-leaderboard"],
-  { revalidate: 300 }
+  { revalidate: 86400 }
 )
 
 export const getLeagueAllTimeRecords = unstable_cache(
@@ -393,7 +393,7 @@ export const getLeagueAllTimeRecords = unstable_cache(
     return records
   },
   ["league-all-time-records"],
-  { revalidate: 300 }
+  { revalidate: 86400 }
 )
 
 export const getSeasonHistories = unstable_cache(
@@ -489,5 +489,5 @@ export const getSeasonHistories = unstable_cache(
     }))
   },
   ["season-histories"],
-  { revalidate: 300 }
+  { revalidate: 86400 }
 )

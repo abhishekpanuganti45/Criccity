@@ -9,7 +9,7 @@ import { getLeagueContext } from "../../../_lib/get-league-context"
 import { breadcrumbJsonLd } from "@/lib/seo"
 import { FixturesContent, FixturesLoadingSkeleton } from "./fixtures-content"
 
-export const revalidate = 259200
+export const revalidate = 604800
 
 export function generateStaticParams() {
   return []

@@ -10,7 +10,7 @@ import { getPointsTable, getSeasonPointsConfig } from "@/lib/supabase/league-que
 import { getLeagueContext } from "../../../_lib/get-league-context"
 import { breadcrumbJsonLd } from "@/lib/seo"
 
-export const revalidate = 259200
+export const revalidate = 604800
 
 export function generateStaticParams() {
   return []

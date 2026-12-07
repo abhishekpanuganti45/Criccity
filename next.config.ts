@@ -9,6 +9,8 @@ const withMDX = createMDX({
 export default withMDX({
   pageExtensions: ['ts', 'tsx', 'md', 'mdx'],
   images: {
+    formats: ['image/avif', 'image/webp'],
+    minimumCacheTTL: 2592000,
     remotePatterns: [
       { hostname: 'upload.wikimedia.org' },
       { hostname: 'bcciplayerimages.s3.ap-south-1.amazonaws.com' },
@@ -45,6 +47,14 @@ export default withMDX({
         headers: [
           { key: 'Cache-Control', value: 'public, max-age=31536000, immutable' },
         ],
+      },
+    ]
+  },
+  async rewrites() {
+    return [
+      {
+        source: '/opengraph-image.png',
+        destination: '/opengraph-image',
       },
     ]
   },

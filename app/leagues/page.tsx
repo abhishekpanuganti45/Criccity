@@ -12,7 +12,7 @@ import { getAllLeagues } from "@/lib/supabase/league-queries"
 import { breadcrumbJsonLd } from "@/lib/seo"
 import { Trophy } from "lucide-react"
 
-export const revalidate = 259200
+export const revalidate = 604800
 
 export const metadata: Metadata = {
   title: "Cricket Leagues & Tournaments | CricCity",

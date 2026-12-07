@@ -21,7 +21,7 @@ import {
 } from "@/components/cricket/match-scorecard"
 import { formatDismissalLabel } from "@/lib/cricket-utils"
 
-export const revalidate = 259200
+export const revalidate = 2592000
 
 export function generateStaticParams() {
   return []

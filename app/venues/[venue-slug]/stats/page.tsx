@@ -8,7 +8,7 @@ import { getVenueBySlug, getVenueStats } from "@/lib/supabase/venue-queries"
 import { breadcrumbJsonLd } from "@/lib/seo"
 import { SITE_URL, SITE_NAME, DEFAULT_OG_IMAGE, TWITTER_HANDLE } from "@/lib/constants"
 
-export const revalidate = 259200
+export const revalidate = 2592000
 
 export function generateStaticParams() {
   return []
